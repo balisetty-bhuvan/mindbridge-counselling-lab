@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 — Focus, Self-Control & Friendship Boundaries | MindBridge Counselling Lab</title>
+  <style>
+
+    :root {
+      --bg-deep: #071324;
+      --bg-mid: #0d213d;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-strong: rgba(255, 255, 255, 0.13);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --text-light: #f8fafc;
+      --text-dim: rgba(226, 232, 240, 0.84);
+      --accent-1: #7c3aed;
+      --accent-2: #db2777;
+      --accent-glow: rgba(168, 85, 247, 0.36);
+      --grad: linear-gradient(135deg, #7c3aed, #db2777);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { min-height: 100%; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
+      background:
+        radial-gradient(ellipse at 15% 15%, var(--accent-glow) 0%, transparent 48%),
+        radial-gradient(ellipse at 88% 20%, rgba(139, 92, 246, 0.28) 0%, transparent 46%),
+        radial-gradient(ellipse at 50% 95%, rgba(14, 165, 233, 0.22) 0%, transparent 50%),
+        linear-gradient(155deg, #06101f 0%, #0d203a 52%, #0a2936 100%);
+      background-attachment: fixed;
+      color: var(--text-light);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+
+    /* Top Smartboard Bar */
+    .topbar {
+      position: relative; z-index: 90;
+      background: rgba(6, 16, 31, 0.86);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 9px 20px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .top-title h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.2px; }
+    .top-title p { font-size: 0.78rem; color: var(--text-dim); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff; text-decoration: none;
+      padding: 8px 15px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .pill-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+    .pill-btn.lang-active { background: #fbbf24; color: #0f172a; border-color: #fbbf24; }
+
+    /* Interactive Stage Stepper */
+    .stepper-wrap {
+      max-width: 1120px; width: 100%; margin: 12px auto 0; padding: 0 20px;
+    }
+    .stepper {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px; padding: 6px;
+      overflow-x: auto;
+    }
+    .step-tab {
+      flex: 1; min-width: 110px;
+      background: transparent; border: none; color: rgba(226,232,240,0.72);
+      padding: 9px 12px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .step-tab:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .step-tab.active {
+      background: var(--grad); color: #fff;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+    .step-tab.done { color: #6ee7b7; }
+    .step-dot {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 800;
+    }
+    .step-tab.active .step-dot { background: rgba(255,255,255,0.28); }
+
+    /* Stage Container */
+    .stage-shell {
+      flex: 1;
+      max-width: 1120px; width: 100%;
+      margin: 14px auto 16px; padding: 0 20px;
+    }
+    .stage {
+      display: none;
+      animation: stageFade 0.35s cubic-bezier(.22,1,.36,1);
+    }
+    .stage.active { display: block; }
+    @keyframes stageFade {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .glass-panel {
+      background: rgba(15, 29, 52, 0.66);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: var(--radius-xl);
+      padding: 22px 26px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.34);
+    }
+
+    .stage-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 5px 14px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px;
+      color: #fde68a; margin-bottom: 10px;
+    }
+    .stage-title {
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      font-weight: 900; line-height: 1.18; letter-spacing: -0.4px;
+      margin-bottom: 6px;
+      background: linear-gradient(95deg, #ffffff 0%, #e0f2fe 70%, #fde68a 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stage-prompt {
+      font-size: clamp(0.96rem, 1.5vw, 1.12rem);
+      color: var(--text-dim); margin-bottom: 16px; max-width: 860px;
+    }
+
+    /* Setup Pills & Fields (Big Smartboard Friendly) */
+    .setup-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+      margin-top: 12px;
+    }
+    .field-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px; padding: 12px 14px;
+    }
+    .field-box label {
+      display: block; font-size: 0.82rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.6px; color: #93c5fd; margin-bottom: 8px;
+    }
+    .field-box input, .field-box select {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      background: rgba(6, 16, 31, 0.72); color: #fff;
+      font-size: 1.05rem; font-weight: 600;
+    }
+    .field-box select option { background: #0f172a; color: #fff; }
+    .big-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+    .big-pill {
+      flex: 1; min-width: 82px;
+      padding: 9px 12px; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.07); color: #e2e8f0;
+      font-size: 1rem; font-weight: 800; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .big-pill.active {
+      background: var(--grad); color: #fff; border-color: transparent;
+      box-shadow: 0 8px 20px var(--accent-glow);
+    }
+
+    /* Visual Rising Thermometer / Mood Scale (0–10) */
+    .thermo-legend {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 14px; font-size: 1.02rem; font-weight: 700; color: #e2e8f0;
+    }
+    .thermo-stage {
+      display: grid; grid-template-columns: repeat(11, 1fr); gap: 8px;
+      align-items: end; padding: 14px 12px 10px;
+      background: rgba(6, 16, 31, 0.55);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 20px; min-height: 196px;
+    }
+    @media (max-width: 820px) { .thermo-stage { grid-template-columns: repeat(6, 1fr); min-height: auto; } }
+    .thermo-col {
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      cursor: pointer; user-select: none; position: relative;
+      padding: 8px 4px 10px; border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 2px solid rgba(255,255,255,0.1);
+      transition: transform 0.12s ease, border-color 0.2s, background 0.2s;
+    }
+    .thermo-col:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); border-color: rgba(255,255,255,0.38); }
+    .thermo-col:active { transform: scale(0.94); }
+    .bar-track {
+      width: 26px; height: 80px; border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: flex-end; overflow: hidden; margin-bottom: 8px;
+    }
+    .bar-fill {
+      width: 100%; height: 0%; border-radius: 999px;
+      transition: height 0.35s cubic-bezier(.22,1,.36,1);
+    }
+    .col-count {
+      font-size: 0.95rem; font-weight: 900; color: #fff;
+      background: rgba(255,255,255,0.16); padding: 2px 9px; border-radius: 999px;
+      margin-bottom: 6px; min-width: 30px; text-align: center;
+    }
+    .col-num { font-size: 1.45rem; font-weight: 900; line-height: 1; }
+    .col-emoji { font-size: 1.15rem; margin-top: 4px; }
+    .pop-plus {
+      position: absolute; top: 8px; font-weight: 900; font-size: 1.1rem; color: #fde047;
+      pointer-events: none; animation: floatUp 0.7s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-34px) scale(1.3); }
+    }
+
+    .live-strip {
+      margin-top: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 14px; padding: 11px 16px;
+    }
+    .live-metrics { display: flex; flex-wrap: wrap; gap: 22px; font-size: 1.05rem; }
+    .live-metrics strong { color: #fde68a; font-size: 1.25rem; }
+
+    /* Interactive Somatic Body Map (Module 01) */
+    .bodymap-grid {
+      display: grid; grid-template-columns: 280px 1fr; gap: 22px; align-items: center;
+    }
+    @media (max-width: 800px) { .bodymap-grid { grid-template-columns: 1fr; } }
+    .body-canvas {
+      background: radial-gradient(circle at 50% 45%, rgba(20, 184, 166, 0.2), rgba(6, 16, 31, 0.78));
+      border: 1.5px solid rgba(255,255,255,0.18);
+      border-radius: 24px; padding: 18px; text-align: center;
+    }
+    .body-hotspot { cursor: pointer; transition: all 0.22s ease; }
+    .body-hotspot:hover { filter: brightness(1.22); }
+    .race-list { display: flex; flex-direction: column; gap: 13px; }
+    .race-card {
+      position: relative; overflow: hidden;
+      background: rgba(255,255,255,0.07);
+      border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: 16px; padding: 12px 16px;
+      cursor: pointer; user-select: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      transition: transform 0.14s ease, border-color 0.2s;
+    }
+    .race-card:hover { transform: translateX(4px); border-color: rgba(255,255,255,0.4); }
+    .race-card:active { transform: scale(0.98); }
+    .race-bg {
+      position: absolute; inset: 0 auto 0 0; width: 0%; opacity: 0.28;
+      transition: width 0.4s cubic-bezier(.22,1,.36,1); pointer-events: none;
+    }
+    .race-info { position: relative; z-index: 1; }
+    .race-info strong { display: block; font-size: 1.2rem; font-weight: 800; color: #fff; }
+    .race-info span { font-size: 0.92rem; color: var(--text-dim); }
+    .race-badge {
+      position: relative; z-index: 1;
+      min-width: 46px; height: 46px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; font-weight: 900; color: #fff;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+    }
+
+    /* Interactive Skill Flip Cards (Modules 02, 03, 04) */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px;
+      margin-top: 22px;
+    }
+    .skill-tile {
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(255,255,255,0.18);
+      border-radius: 20px; padding: 20px; cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .skill-tile:hover { background: rgba(255,255,255,0.13); transform: translateY(-3px); }
+    .skill-tile.revealed {
+      background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.08));
+      border-color: var(--accent-2);
+    }
+    .skill-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .skill-head h3 { font-size: 1.15rem; font-weight: 800; color: #fff; }
+    .skill-body {
+      margin-top: 12px; font-size: 0.98rem; color: #e2e8f0; display: none;
+      border-top: 1px solid rgba(255,255,255,0.14); padding-top: 10px;
+    }
+    .skill-tile.revealed .skill-body { display: block; animation: stageFade 0.25s ease; }
+
+    /* =====================================================================
+       SINGLE-CARD ANIMATED DRAG & DROP DECK (CORE SMARTBOARD MECHANIC)
+       ===================================================================== */
+    .deck-header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .deck-progress-bar {
+      width: 100%; height: 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.12); overflow: hidden; margin-bottom: 24px;
+    }
+    .deck-progress-fill {
+      height: 100%; width: 0%; background: var(--grad);
+      transition: width 0.35s cubic-bezier(.22,1,.36,1);
+    }
+    .deck-arena {
+      display: flex; flex-direction: column; align-items: center; gap: 22px;
+    }
+    .card-stack-wrap {
+      position: relative; width: 100%; max-width: 680px; min-height: 185px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* Visual deck depth behind the active card */
+    .stack-shadow-1, .stack-shadow-2 {
+      position: absolute; inset: 10px 18px -10px;
+      border-radius: 24px; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1); pointer-events: none;
+    }
+    .stack-shadow-2 { inset: 18px 34px -18px; opacity: 0.55; }
+
+    .hero-drag-card {
+      position: relative; z-index: 15; width: 100%;
+      background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
+      border-radius: 24px; padding: 30px 28px;
+      text-align: center;
+      box-shadow: 0 22px 48px rgba(0,0,0,0.42);
+      cursor: grab; user-select: none; touch-action: none;
+      transition: transform 0.25s cubic-bezier(.22,1,.36,1), opacity 0.25s ease;
+    }
+    .hero-drag-card.dragging {
+      cursor: grabbing; transition: none;
+      box-shadow: 0 32px 64px rgba(0,0,0,0.55);
+      z-index: 40;
+    }
+    .hero-drag-card.fly-left { transform: translate(-240px, 80px) rotate(-18deg) scale(0.75); opacity: 0; }
+    .hero-drag-card.fly-right { transform: translate(240px, 80px) rotate(18deg) scale(0.75); opacity: 0; }
+    .hero-drag-card.enter-pop { animation: cardPopIn 0.36s cubic-bezier(.22,1,.36,1); }
+    @keyframes cardPopIn {
+      0% { opacity: 0; transform: scale(0.86) translateY(24px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .card-counter-pill {
+      display: inline-block; background: #0f172a; color: #fde68a;
+      font-size: 0.8rem; font-weight: 800; padding: 4px 13px; border-radius: 999px;
+      margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.7px;
+    }
+    .hero-card-text {
+      font-size: clamp(1.3rem, 2.5vw, 1.72rem);
+      font-weight: 800; line-height: 1.35; color: #0f172a;
+    }
+    .drag-hint {
+      margin-top: 14px; font-size: 0.88rem; font-weight: 700; color: #64748b;
+    }
+
+    .drop-zones-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%;
+    }
+    @media (max-width: 680px) { .drop-zones-row { grid-template-columns: 1fr; } }
+    .drop-target {
+      border-radius: 22px; padding: 24px 20px; text-align: center;
+      cursor: pointer; user-select: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .drop-left {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.14));
+      border: 2.5px dashed #34d399;
+    }
+    .drop-right {
+      background: linear-gradient(145deg, rgba(239, 68, 68, 0.22), rgba(220, 38, 38, 0.14));
+      border: 2.5px dashed #f87171;
+    }
+    .drop-target:hover, .drop-target.hover-glow {
+      transform: scale(1.03);
+      box-shadow: 0 0 0 5px rgba(255,255,255,0.22), 0 18px 36px rgba(0,0,0,0.3);
+    }
+    .drop-left.hover-glow { background: rgba(16, 185, 129, 0.42); border-style: solid; }
+    .drop-right.hover-glow { background: rgba(239, 68, 68, 0.42); border-style: solid; }
+    .drop-icon { font-size: 2rem; margin-bottom: 6px; display: block; }
+    .drop-title { font-size: 1.25rem; font-weight: 900; color: #fff; display: block; }
+    .drop-sub { font-size: 0.9rem; color: var(--text-dim); margin-top: 4px; display: block; }
+    .drop-tally {
+      display: inline-block; margin-top: 10px; background: rgba(0,0,0,0.32);
+      padding: 4px 14px; border-radius: 999px; font-weight: 800; font-size: 0.9rem;
+    }
+
+    .feedback-toast {
+      width: 100%; max-width: 720px; min-height: 54px;
+      border-radius: 16px; padding: 13px 20px;
+      font-size: 1.05rem; font-weight: 700; text-align: center;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: translateY(8px);
+      transition: all 0.25s ease;
+    }
+    .feedback-toast.show { opacity: 1; transform: translateY(0); }
+    .feedback-toast.good { background: rgba(16, 185, 129, 0.26); border: 1.5px solid #34d399; color: #d1fae5; }
+    .feedback-toast.oops { background: rgba(245, 158, 11, 0.26); border: 1.5px solid #fbbf24; color: #fef3c7; }
+
+    .deck-complete-box {
+      width: 100%; max-width: 680px;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.22), rgba(14, 165, 233, 0.2));
+      border: 2px solid #34d399; border-radius: 24px; padding: 32px; text-align: center;
+      animation: cardPopIn 0.4s ease;
+    }
+    .deck-complete-box h3 { font-size: 1.8rem; font-weight: 900; margin-bottom: 8px; }
+    .deck-complete-box p { font-size: 1.1rem; color: #e2e8f0; margin-bottom: 18px; }
+
+    /* Cinematic Breathing Stage (Module 01) */
+    .breath-arena {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 26px 16px;
+      background: radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.22), rgba(6, 16, 31, 0.5));
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 24px; margin-bottom: 24px;
+    }
+    .halo-orb {
+      width: 146px; height: 146px; border-radius: 50%;
+      background: var(--grad);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.25rem; color: #fff;
+      box-shadow: 0 0 0 14px rgba(45, 212, 191, 0.16), 0 0 42px var(--accent-glow);
+      transition: transform 3.8s ease-in-out, box-shadow 3.8s ease-in-out;
+      margin: 14px 0 22px;
+    }
+    .halo-orb.inhale { transform: scale(1.26); box-shadow: 0 0 0 28px rgba(45, 212, 191, 0.25), 0 0 60px var(--accent-glow); }
+    .halo-orb.exhale { transform: scale(0.92); box-shadow: 0 0 0 8px rgba(45, 212, 191, 0.12); }
+
+    /* Big 3-Tap Acceptability Cards */
+    .fb-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 20px; }
+    .fb-tile {
+      background: rgba(255,255,255,0.09); border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 18px; padding: 18px; color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      text-align: left; transition: all 0.15s;
+    }
+    .fb-tile:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+    .fb-tile:active { transform: scale(0.97); }
+    .fb-tile strong { font-size: 1.05rem; }
+    .fb-num { background: var(--grad); padding: 6px 14px; border-radius: 999px; font-size: 1.15rem; font-weight: 900; }
+
+    /* Bottom Stage Navigation Bar (Normal Flow — Never Covers Content) */
+    .stage-footer {
+      max-width: 1120px; width: 100%;
+      margin: 6px auto 54px; padding: 0 20px;
+    }
+    .footer-inner {
+      background: rgba(15, 29, 52, 0.78);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: 20px;
+      padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    .nav-cta {
+      padding: 12px 24px; border-radius: 999px; border: none;
+      font-size: 1rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .nav-cta:hover { transform: translateY(-1px); }
+    .nav-prev { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+    .nav-next { background: var(--grad); color: #fff; box-shadow: 0 8px 22px var(--accent-glow); }
+
+    /* Guide Modal Drawer */
+    .guide-drawer {
+      display: none; max-width: 1120px; margin: 14px auto 0; padding: 0 20px;
+    }
+    .guide-drawer.open { display: block; }
+    .guide-inner {
+      background: rgba(15, 29, 52, 0.94); border: 1.5px solid rgba(147, 197, 253, 0.4);
+      border-radius: 20px; padding: 20px;
+    }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 12px; }
+    .guide-card { background: rgba(255,255,255,0.06); border-radius: 14px; padding: 14px; font-size: 0.9rem; color: #e2e8f0; }
+    .guide-card h4 { color: #fde68a; margin-bottom: 5px; }
+
+    /* Stage 6: Crisp Light Executive Statistical Report */
+    .report-paper {
+      background: #ffffff; color: #0f172a;
+      border-radius: var(--radius-xl); padding: 30px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+    }
+    .alert-redflag {
+      display: none; background: #fef2f2; border: 2px solid #dc2626;
+      border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; color: #991b1b; font-size: 0.95rem;
+    }
+    .vault-banner {
+      background: #dcfce7; border: 1px solid #86efac; color: #166534;
+      padding: 11px 16px; border-radius: 12px; font-size: 0.92rem; font-weight: 700;
+      margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 16px 0; }
+    .kpi-card { background: #f1f5f9; border-radius: 14px; padding: 15px; border-left: 4px solid var(--accent-1); }
+    .kpi-card.good { background: #f0fdf4; border-left-color: #16a34a; }
+    .kpi-label { font-size: 0.74rem; font-weight: 800; color: #64748b; text-transform: uppercase; }
+    .kpi-val { font-size: 1.45rem; font-weight: 900; color: #0f172a; margin: 3px 0; }
+    .kpi-sub { font-size: 0.82rem; color: #334155; }
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 16px; margin: 18px 0; }
+    .chart-card { border: 1px solid #e2e8f0; border-radius: 16px; padding: 15px; background: #fff; }
+    .chart-card h4 { font-size: 0.95rem; color: #0f172a; margin-bottom: 8px; }
+    .stats-table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 0.88rem; overflow-x: auto; display: block; }
+    .stats-table th, .stats-table td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; white-space: nowrap; }
+    .stats-table th { background: #0f172a; color: #fff; }
+    .stats-table tr:nth-child(even) { background: #f8fafc; }
+    .narrative-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 18px; margin-top: 12px; font-size: 0.95rem; }
+    .report-btn {
+      padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      border: 1.5px solid #0f172a; background: #fff; color: #0f172a;
+    }
+    .report-btn.solid { background: #0f172a; color: #fff; }
+    .print-only-header { display: none; }
+
+    @media print {
+      body { background: #fff !important; color: #000; }
+      .topbar, .stepper-wrap, .stage-footer, .guide-drawer, .no-print { display: none !important; }
+      .stage-shell { margin: 0; padding: 0; max-width: 100%; }
+      .stage { display: none !important; }
+      #stage-6 { display: block !important; }
+      .report-paper { box-shadow: none; padding: 0; border-radius: 0; }
+      .print-only-header { display: block; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header class="topbar no-print">
+    <div class="top-left">
+      <a href="../index.html" id="backHomeLink" class="pill-btn">← Home</a>
+      <div class="top-title">
+        <h1 data-en="Module 04: Focus, Self-Control & Friendship Boundaries" data-te="మాడ్యూల్ 04: ఏకాగ్రత, ఆత్మ నియంత్రణ & స్నేహ హద్దులు">Module 04: Focus, Self-Control & Friendship Boundaries</h1>
+        <p data-en="Classroom Concentration, Attraction Self-Control & Friend Trust" data-te="తరగతి ఏకాగ్రత, ఆకర్షణ నియంత్రణ & స్నేహ విభేదాల పరిష్కారం">Classroom Concentration, Attraction Self-Control & Friend Trust</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="pill-btn" onclick="toggleGuide()">📘 <span data-en="Guide" data-te="మార్గదర్శి">Guide</span></button>
+      <button type="button" class="pill-btn" id="langBtn" onclick="toggleLanguage()">తెలుగు / EN</button>
+      <button type="button" class="pill-btn" id="fsBtn" onclick="togglePageFullscreen()">⛶ <span data-en="Full Screen" data-te="ఫుల్ స్క్రీన్">Full Screen</span></button>
+      <a href="../dashboard.html" id="dashLink" class="pill-btn">📊 <span data-en="Records" data-te="రికార్డులు">Records</span></a>
+    </div>
+  </header>
+
+  <section class="guide-drawer no-print" id="guideDrawer">
+    <div class="guide-inner">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:1.05rem; color:#fde68a;">Facilitator Guide, Clinical Basis &amp; Child Safety</strong>
+        <button type="button" class="pill-btn" onclick="toggleGuide()">Close ✕</button>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card"><h4>Theoretical Basis</h4><p>Executive Attention Anchoring (Thought Parking Lot), non-shaming adolescent neurobiology (Feelings vs. Choices), and DBT Circles of Trust.</p></div>
+        <div class="guide-card"><h4>Smartboard Flow (40 mins)</h4><p>Stage 2 Confidence Check (5m) → Stage 3 Distraction Poll & 3-Skill Reveal (11m) → Stage 4 One-Card Decision Deck (13m) → Stage 5 Post-Check (6m) → Stage 6 Report (5m).</p></div>
+        <div class="guide-card"><h4>Zero-PII &amp; Support Safety</h4><p>Never shame normal teenage attraction or hurt feelings—build calm agency and goal protection. Post-scores ≤ 3/10 trigger a private check-in.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE STAGE STEPPER + TOP QUICK NEXT BUTTON -->
+  <div class="stepper-wrap no-print">
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+    <div class="stepper" style="flex:1;">
+      <button type="button" class="step-tab active" id="tab-1" onclick="goStage(1)"><span class="step-dot">1</span> <span data-en="Setup" data-te="ప్రారంభం">Setup</span></button>
+      <button type="button" class="step-tab" id="tab-2" onclick="goStage(2)"><span class="step-dot">2</span> <span data-en="Pre-Check" data-te="ముందు స్థాయి">Pre-Check</span></button>
+      <button type="button" class="step-tab" id="tab-3" onclick="goStage(3)"><span class="step-dot">3</span> <span data-en="Focus & Skills" data-te="ఏకాగ్రత & నైపుణ్యాలు">Focus & Skills</span></button>
+      <button type="button" class="step-tab" id="tab-4" onclick="goStage(4)"><span class="step-dot">4</span> <span data-en="Card Deck" data-te="కార్డు ఆట">Card Deck</span></button>
+      <button type="button" class="step-tab" id="tab-5" onclick="goStage(5)"><span class="step-dot">5</span> <span data-en="Post-Check" data-te="తర్వాత స్థాయి">Post-Check</span></button>
+      <button type="button" class="step-tab" id="tab-6" onclick="declareAndOpenReport()"><span class="step-dot">6</span> <span data-en="Report" data-te="నివేదిక">Report</span></button>
+    </div>
+    <button type="button" class="nav-cta nav-next" id="topNextBtn" style="padding:10px 18px; font-size:0.9rem; white-space:nowrap;" onclick="stepStage(1)">Start Check-In →</button>
+    </div>
+  </div>
+
+  <main class="stage-shell">
+
+    <!-- STAGE 1: SETUP -->
+    <section class="stage active" id="stage-1">
+      <div class="glass-panel">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div>
+            <span class="stage-kicker" data-en="Stage 1 of 6 • Session Launch" data-te="దశ 1 / 6 • సెషన్ ప్రారంభం">Stage 1 of 6 • Session Launch</span>
+            <h2 class="stage-title" data-en="Module 04: Focus, Self-Control & Friendship Boundaries" data-te="మాడ్యూల్ 04: ఏకాగ్రత, ఆత్మ నియంత్రణ & స్నేహ హద్దులు">Module 04: Focus, Self-Control & Friendship Boundaries</h2>
+            <p class="stage-prompt" data-en="Co-designed around real adolescent questions: staying focused in class, handling peer attraction thoughtfully, and responding calmly when a friend breaks trust." data-te="విద్యార్థుల నిజమైన సమస్యల ఆధారంగా: క్లాస్ ఏకాగ్రత, ఆకర్షణ నియంత్రణ & స్నేహితుల నమ్మకద్రోహాన్ని ప్రశాంతంగా ఎదుర్కోవడం.">Co-designed around real adolescent questions: staying focused in class, handling peer attraction thoughtfully, and responding calmly when a friend breaks trust.</p>
+          </div>
+          <button type="button" class="pill-btn" onclick="loadDemoBatch()">⚡ Load Demo Batch (N=30)</button>
+        </div>
+
+        <div class="setup-grid">
+          <div class="field-box">
+            <label data-en="School Category" data-te="పాఠశాల రకం">School Category</label>
+            <select id="schoolType">
+              <option value="EMRS / Central Residential">EMRS / Central Residential</option>
+              <option value="AP Residential (APREIS / Gurukulam)">AP Residential (APREIS / Gurukulam)</option>
+              <option value="Central Day School (KVS / CBSE)">Central Day School (KVS / CBSE)</option>
+              <option value="State Govt. / ZPHS">State Govt. / ZPHS</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label data-en="School Name" data-te="పాఠశాల పేరు">School Name</label>
+            <input type="text" id="schoolName" value="EMRS, Gangaraju Madugula" />
+          </div>
+          <div class="field-box">
+            <label data-en="Class / Grade" data-te="తరగతి">Class / Grade</label>
+            <select id="classGrade">
+              <option value="Class 6">Class 6</option>
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8">Class 8</option>
+              <option value="Class 9" selected>Class 9</option>
+              <option value="Class 10">Class 10</option>
+              <option value="Class 11">Class 11</option>
+              <option value="Class 12">Class 12</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label data-en="Student Cohort" data-te="విద్యార్థుల గ్రూప్">Student Cohort</label>
+            <div class="big-pills">
+              <button type="button" class="big-pill " id="btnBoys" onclick="setCohort('Boys')" data-en="Boys" data-te="బాలురు">Boys</button>
+              <button type="button" class="big-pill active" id="btnGirls" onclick="setCohort('Girls')" data-en="Girls" data-te="బాలికలు">Girls</button>
+              <button type="button" class="big-pill" id="btnMixed" onclick="setCohort('Mixed')" data-en="Mixed" data-te="మిశ్రమం">Mixed</button>
+            </div>
+          </div>
+          <div class="field-box">
+            <label data-en="Counsellor / Facilitator" data-te="కౌన్సెలర్">Counsellor / Facilitator</label>
+            <input type="text" id="facilitatorName" value="B. Bhuvan, School Counsellor" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: PRE-SESSION VISUAL THERMOMETER -->
+    <section class="stage" id="stage-2">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 2 of 6 • Live Baseline Check-In" data-te="దశ 2 / 6 • ప్రారంభ పరిశీలన">Stage 2 of 6 • Live Baseline Check-In</span>
+        <h2 class="stage-title" data-en="How Confident Do You Feel Managing Focus & Peer Boundaries?" data-te="ఏకాగ్రత & స్నేహ హద్దులను నియంత్రించడంలో మీ ఆత్మవిశ్వాసం ఎంత?">How Confident Do You Feel Managing Focus & Peer Boundaries?</h2>
+        <p class="stage-prompt" data-en="Tap each student's rating right now from 0 (struggling to stay focused/calm) to 10 (fully in control of my choices)." data-te="0 (చాలా కష్టంగా ఉంది) నుండి 10 (పూర్తి నియంత్రణ ఉంది) మధ్య మీ స్థాయిని నొక్కండి.">Tap each student's rating right now from 0 (struggling to stay focused/calm) to 10 (fully in control of my choices).</p>
+
+        <div class="thermo-legend">
+          <span data-en="😟 0 — Struggling Right Now" data-te="😟 0 — చాలా కష్టంగా ఉంది">😟 0 — Struggling Right Now</span>
+          <span data-en="10 — Fully In Control 🌟" data-te="10 — పూర్తి నియంత్రణ ఉంది 🌟">10 — Fully In Control 🌟</span>
+        </div>
+        <div class="thermo-stage" id="preThermo"></div>
+
+        <div class="live-strip">
+          <div class="live-metrics">
+            <span><span data-en="Students Recorded:" data-te="నమోదైన విద్యార్థులు:">Students Recorded:</span> <strong id="preCount">0</strong></span>
+            <span><span data-en="Live Class Mean:" data-te="తరగతి సగటు:">Live Class Mean:</span> <strong id="preMean">—</strong></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="pill-btn" onclick="undoScore('pre')">↩ Undo</button>
+            <button type="button" class="pill-btn" onclick="clearScore('pre')">Clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: INTERACTIVE VISUAL ACTIVITY (BODY MAP OR LIVE POLL + FLIP SKILLS) -->
+    <section class="stage" id="stage-3">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 3 of 6 • Interactive Exploration" data-te="దశ 3 / 6 • ఇంటరాక్టివ్ కృత్యం">Stage 3 of 6 • Interactive Exploration</span>
+        <h2 class="stage-title" data-en="What Pulls Your Attention Away Most in Class?" data-te="తరగతిలో మీ ఏకాగ్రతను ఎక్కువగా దెబ్బతీసేది ఏమిటి?">What Pulls Your Attention Away Most in Class?</h2>
+        <p class="stage-prompt" data-en="Tap student votes on the live race bars, then tap each of the 3 Skill Cards below to reveal practical classroom & hostel tools." data-te="మీ ఏకాగ్రతను ఆపే అంశాన్ని నొక్కండి, ఆపై క్రింది 3 నైపుణ్య కార్డులను తెరవండి.">Tap student votes on the live race bars, then tap each of the 3 Skill Cards below to reveal practical classroom & hostel tools.</p>
+        
+          <div class="race-list" id="categoryList"></div>
+          <div class="live-strip">
+            <div class="live-metrics"><span><span data-en="Total Classroom Votes:" data-te="మొత్తం తరగతి ఓట్లు:">Total Classroom Votes:</span> <strong id="catTotalLabel">0</strong></span></div>
+            <button type="button" class="pill-btn" onclick="resetCategories()">Reset Poll</button>
+          </div>
+          <div class="skills-grid">
+              <div class="skill-tile" onclick="this.classList.toggle('revealed')">
+                <div class="skill-head">
+                  <h3 data-en="🅿️ Skill 1: Thought Parking Lot (Focus)" data-te="🅿️ నైపుణ్యం 1: ఆలోచనల పార్కింగ్ బాక్స్">🅿️ Skill 1: Thought Parking Lot (Focus)</h3>
+                  <span style="font-size:0.8rem; color:#fde68a; font-weight:800;">Tap to Reveal ▾</span>
+                </div>
+                <div class="skill-body" data-en="Draw a small box at the top-right of your rough notebook. Park stray worries in 2 words ('after class') and return immediately to the board. Underline 1 keyword every 10 minutes." data-te="నోట్‌బుక్ మూలలో చిన్న బాక్స్ గీసి, వేరే ఆలోచన రాగానే 2 పదాల్లో అక్కడ రాసి తిరిగి పాఠంపై దృష్టి పెట్టండి. ప్రతి 10 నిమిషాలకు ఒక పదాన్ని అండర్‌లైన్ చేయండి.">Draw a small box at the top-right of your rough notebook. Park stray worries in 2 words ('after class') and return immediately to the board. Underline 1 keyword every 10 minutes.</div>
+              </div>
+            
+              <div class="skill-tile" onclick="this.classList.toggle('revealed')">
+                <div class="skill-head">
+                  <h3 data-en="🔭 Skill 2: Zoom Out 2 Years (Attraction)" data-te="🔭 నైపుణ్యం 2: 2 ఏళ్ల తర్వాత ఆలోచించండి (ఆకర్షణ)">🔭 Skill 2: Zoom Out 2 Years (Attraction)</h3>
+                  <span style="font-size:0.8rem; color:#fde68a; font-weight:800;">Tap to Reveal ▾</span>
+                </div>
+                <div class="skill-body" data-en="Feeling flattered is a normal teenage brain response—no shame. Attraction is a feeling; Action is your choice. Ask: 'Does this protect my studies and self-respect?' Use a calm exit line and inform the counsellor if anyone persists." data-te="ఆకర్షణ కలగడం టీనేజ్‌లో సహజం—కానీ ప్రవర్తన పూర్తిగా మీ నిర్ణయం. 'ఇది నా చదువును, ఆత్మగౌరవాన్ని కాపాడుతుందా?' అని ఆలోచించి స్పష్టంగా 'వద్దు' చెప్పండి.">Feeling flattered is a normal teenage brain response—no shame. Attraction is a feeling; Action is your choice. Ask: 'Does this protect my studies and self-respect?' Use a calm exit line and inform the counsellor if anyone persists.</div>
+              </div>
+            
+              <div class="skill-tile" onclick="this.classList.toggle('revealed')">
+                <div class="skill-head">
+                  <h3 data-en="⭕ Skill 3: Circles of Trust (Friend Betrayal)" data-te="⭕ నైపుణ్యం 3: నమ్మక వలయాలు (స్నేహ ద్రోహం)">⭕ Skill 3: Circles of Trust (Friend Betrayal)</h3>
+                  <span style="font-size:0.8rem; color:#fde68a; font-weight:800;">Tap to Reveal ▾</span>
+                </div>
+                <div class="skill-body" data-en="Wait 24 hours before reacting—never fight on the same day. Use a calm I-Statement, then move that person quietly from your Inner Trust Circle to Polite Distance without drama." data-te="24 గంటలు ప్రశాంతపడి, గొడవ లేకుండానే వారిని 'దగ్గరి నమ్మక వలయం' నుండి 'మర్యాదపూర్వక దూరం'లోకి మార్చండి.">Wait 24 hours before reacting—never fight on the same day. Use a calm I-Statement, then move that person quietly from your Inner Trust Circle to Polite Distance without drama.</div>
+              </div>
+            </div>
+        
+      </div>
+    </section>
+
+    <!-- STAGE 4: ONE-CARD-AT-A-TIME ANIMATED DRAG & DROP DECK -->
+    <section class="stage" id="stage-4">
+      <div class="glass-panel">
+        <div class="deck-header">
+          <div>
+            <span class="stage-kicker" data-en="Stage 4 of 6 • Interactive Card Challenge" data-te="దశ 4 / 6 • ఇంటరాక్టివ్ కార్డు ఆట">Stage 4 of 6 • Interactive Card Challenge</span>
+            <h2 class="stage-title" data-en="Protects My Goals & Peace vs. Drains Focus / Risky" data-te="లక్ష్యాన్ని కాపాడే నిర్ణయం vs. నష్టం కలిగించే ప్రతిస్పందన">Protects My Goals & Peace vs. Drains Focus / Risky</h2>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="pill-btn" style="cursor:default;"><span data-en="Accuracy:" data-te="ఖచ్చితత్వం:">Accuracy:</span> <strong id="deckAccLive" style="color:#fde68a;">—</strong></span>
+            <button type="button" class="pill-btn" onclick="resetDeck()">↻ Restart Deck</button>
+          </div>
+        </div>
+
+        <div class="deck-progress-bar"><div class="deck-progress-fill" id="deckProgressFill"></div></div>
+
+        <div class="deck-arena">
+          <div class="card-stack-wrap" id="cardStackWrap"></div>
+
+          <div class="feedback-toast" id="deckToast"></div>
+
+          <div class="drop-zones-row" id="dropZonesRow">
+            <div class="drop-target drop-left" id="dropLeft" onclick="handleDropChoice('left')">
+              <span class="drop-icon">🛡️</span>
+              <span class="drop-title" data-en="Protects My Goals" data-te="నా లక్ష్యాన్ని కాపాడుతుంది">Protects My Goals</span>
+              <span class="drop-sub" data-en="Wise boundary & self-control" data-te="తెలివైన ఆత్మ నియంత్రణ">Wise boundary & self-control</span>
+              <span class="drop-tally"><span id="leftCount">0</span> cards</span>
+            </div>
+            <div class="drop-target drop-right" id="dropRight" onclick="handleDropChoice('right')">
+              <span class="drop-icon">⚠️</span>
+              <span class="drop-title" data-en="Drains Peace / Risky" data-te="శాంతిని దెబ్బతీస్తుంది">Drains Peace / Risky</span>
+              <span class="drop-sub" data-en="Creates distraction or trouble" data-te="సమస్యలు తెచ్చిపెడుతుంది">Creates distraction or trouble</span>
+              <span class="drop-tally"><span id="rightCount">0</span> cards</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: RESET, POST-CHECK & 3-TAP FEEDBACK -->
+    <section class="stage" id="stage-5">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 5 of 6 • Reflection & Check-Out" data-te="దశ 5 / 6 • సెషన్ తర్వాత పరిశీలన">Stage 5 of 6 • Reflection &amp; Check-Out</span>
+        <h2 class="stage-title" data-en="Check Your Focus & Boundary Confidence Now (0–10)" data-te="సెషన్ తర్వాత మీ ఏకాగ్రత & ఆత్మవిశ్వాస స్థాయి (0–10)">Check Your Focus & Boundary Confidence Now (0–10)</h2>
+        <p class="stage-prompt" data-en="Tap each student's updated confidence score after exploring the 3 practical tools and real-life decision cards." data-te="ఈ 3 నైపుణ్యాలు నేర్చుకున్నాక ఇప్పుడు మీ ఆత్మవిశ్వాస స్థాయిని (0–10) నొక్కండి.">Tap each student's updated confidence score after exploring the 3 practical tools and real-life decision cards.</p>
+
+        
+
+        <div class="thermo-legend">
+          <span data-en="😟 0 — Struggling Right Now" data-te="😟 0 — చాలా కష్టంగా ఉంది">😟 0 — Struggling Right Now</span>
+          <span data-en="10 — Fully In Control 🌟" data-te="10 — పూర్తి నియంత్రణ ఉంది 🌟">10 — Fully In Control 🌟</span>
+        </div>
+        <div class="thermo-stage" id="postThermo"></div>
+
+        <div class="live-strip">
+          <div class="live-metrics">
+            <span><span data-en="Post Responses:" data-te="నమోదైనవి:">Post Responses:</span> <strong id="postCount">0</strong></span>
+            <span><span data-en="Post Mean:" data-te="తర్వాత సగటు:">Post Mean:</span> <strong id="postMean">—</strong></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="pill-btn" onclick="undoScore('post')">↩ Undo</button>
+            <button type="button" class="pill-btn" onclick="clearScore('post')">Clear</button>
+          </div>
+        </div>
+
+        <div style="margin-top:26px;">
+          <h3 style="font-size:1.18rem; font-weight:800; color:#fde68a;" data-en="Quick Classroom Feedback (Show of Hands — Tap Count)" data-te="విద్యార్థుల అభిప్రాయం (చేతులు ఎత్తి సంఖ్యను నొక్కండి)">Quick Classroom Feedback (Show of Hands — Tap Count)</h3>
+          <div class="fb-row">
+            <button type="button" class="fb-tile" onclick="tapFb('safe')"><strong data-en="😊 Felt Safe & Respected" data-te="😊 సురక్షితంగా, గౌరవంగా అనిపించింది">😊 Felt Safe & Respected</strong><span class="fb-num" id="fbSafe">0</span></button>
+            <button type="button" class="fb-tile" onclick="tapFb('skill')"><strong data-en="🛠️ Learned a Practical Strategy" data-te="🛠️ ఉపయోగకరమైన పరిష్కారం దొరికింది">🛠️ Learned a Practical Strategy</strong><span class="fb-num" id="fbSkill">0</span></button>
+            <button type="button" class="fb-tile" onclick="tapFb('more')"><strong data-en="🌟 Want More Student-Choice Topics" data-te="🌟 మా సమస్యలపై ఇలాంటి సెషన్లు ఇంకా కావాలి">🌟 Want More Student-Choice Topics</strong><span class="fb-num" id="fbMore">0</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 6: EXECUTIVE STATISTICAL REPORT -->
+    <section class="stage" id="stage-6">
+      <div class="report-paper">
+        <div class="print-only-header">
+          <h2 style="font-size:1.3rem;">MINDBRIDGE COUNSELLING LAB — STATISTICAL OUTCOME REPORT</h2>
+          <p id="printMetaLine" style="font-size:0.9rem; color:#334155;"></p>
+        </div>
+
+        <div class="alert-redflag" id="redFlagBox"></div>
+
+        <div class="vault-banner no-print">
+          <span>✅ Session saved automatically to this device's Session Records (Zero PII).</span>
+          <a href="../dashboard.html" id="vaultDashBtn" style="color:#166534; font-weight:800;">Open Multi-Batch Dashboard →</a>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:10px;">
+          <div>
+            <h2 style="font-size:1.45rem; font-weight:900; color:#0f172a;">Module 04: Focus, Self-Control & Friendship Boundaries — Session Report</h2>
+            <p id="reportMetaBanner" style="font-size:0.9rem; color:#475569;"></p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="report-btn solid" onclick="window.print()">🖨️ Print / Save PDF</button>
+            <button type="button" class="report-btn" onclick="exportCurrentCSV()">⬇️ Download CSV</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="charts-grid">
+          <div class="chart-card"><h4>1. Pre vs. Post Comparison (Mean ± 1 SD)</h4><div id="chartErrorBars"></div></div>
+          <div class="chart-card"><h4>2. Score Distribution Histogram (0–10)</h4><div id="chartHistogram"></div></div>
+          <div class="chart-card"><h4>3. Classroom Focus Blockers (Chi-Square χ²)</h4><div id="chartCategoryChi"></div></div>
+          <div class="chart-card"><h4>4. Interactive Card Deck Mastery</h4><div id="chartMasteryDonut"></div></div>
+        </div>
+
+        <h3 style="font-size:1.05rem; margin-top:14px;">Table 1: Comprehensive Descriptives</h3>
+        <table class="stats-table">
+          <thead><tr><th>Variable</th><th>N</th><th>Mean (M)</th><th>Median</th><th>Mode</th><th>SD</th><th>Variance</th><th>Min–Max (Range)</th><th>IQR</th></tr></thead>
+          <tbody id="descTableBody"></tbody>
+        </table>
+
+        <h3 style="font-size:1.05rem; margin-top:14px;">Table 2: Inferential Statistics (Paired t-Test, 95% CI, Cohen's d &amp; Chi-Square χ²)</h3>
+        <table class="stats-table">
+          <thead><tr><th>Statistical Test</th><th>Statistic</th><th>df</th><th>p-value</th><th>Effect Size / 95% CI</th><th>Interpretation</th></tr></thead>
+          <tbody id="infTableBody"></tbody>
+        </table>
+
+        <div class="narrative-box" id="narrativeBox"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="stage-footer no-print">
+    <div class="footer-inner">
+      <button type="button" class="nav-cta nav-prev" id="prevBtn" onclick="stepStage(-1)">← Previous</button>
+      <span id="stageStatusLabel" style="font-weight:700; color:#cbd5e1; font-size:0.95rem;">Stage 1 of 6</span>
+      <button type="button" class="nav-cta nav-next" id="nextBtn" onclick="stepStage(1)">Start Session →</button>
+    </div>
+  </footer>
+
+  <script src="../mindbridge-engine.js"></script>
+  <script>
+    if (!window.MindBridgeEngine) document.write('<script src="mindbridge-engine.js"><\/script>');
+  </script>
+  <script>
+    if (!window.location.pathname.includes("/worksheets/")) {
+      document.getElementById("backHomeLink").href = "index.html";
+      document.getElementById("dashLink").href = "dashboard.html";
+      document.getElementById("vaultDashBtn").href = "dashboard.html";
+    }
+
+    const MODULE_CFG = {"moduleId": "04_focus_boundaries_trust", "moduleName": "04 \u2014 Focus, Self-Control & Boundaries", "higherIsBetter": true, "stage3Type": "poll_skills", "csvName": "04_Focus_Boundaries_Trust", "demoPre": [4, 3, 5, 4, 6, 3, 4, 5, 4, 3, 5, 4, 6, 3, 4, 5, 4, 3, 5, 4, 4, 5, 3, 4, 5, 4, 3, 5, 4, 4], "demoPost": [8, 7, 9, 8, 9, 7, 8, 8, 7, 8, 9, 8, 9, 7, 8, 9, 8, 7, 8, 8, 8, 9, 7, 8, 9, 8, 7, 8, 8, 9], "demoCats": [12, 6, 5, 4, 3], "preChartLabel": "Pre-Confidence", "postChartLabel": "Post-Confidence", "preColor": "#f59e0b", "postColor": "#10b981", "redFlagHigh": false};
+
+    let lang = "en";
+    let currentStage = 1;
+    let cohort = "Girls";
+    let preScores = [];
+    let postScores = [];
+    let feedback = { safe: 0, skill: 0, more: 0 };
+    let currentSessionId = null;
+
+    const categories = [{"key": "overthink", "icon": "💭", "en": "Worry / Overthinking", "te": "ఆందోళన / అతిగా ఆలోచించడం", "desc_en": "Mind wandering to personal or home thoughts", "desc_te": "మనసు వేరే ఆలోచనల్లోకి వెళ్లిపోవడం", "count": 0, "color": "#7c3aed"}, {"key": "peers", "icon": "💬", "en": "Peer Talk / Classroom Noise", "te": "పక్కవారి మాటలు / శబ్దం", "desc_en": "Side conversations breaking attention", "desc_te": "పక్కవారి కబుర్ల వల్ల దృష్టి మళ్లడం", "count": 0, "color": "#2563eb"}, {"key": "conflict", "icon": "💔", "en": "Friend Hurt / Anger", "te": "స్నేహితుల గొడవ / బాధ", "desc_en": "Replaying a friend's betrayal or argument", "desc_te": "స్నేహితులతో జరిగిన గొడవ గుర్తుకు రావడం", "count": 0, "color": "#dc2626"}, {"key": "attraction", "icon": "✨", "en": "Crush / Peer Attention", "te": "ఆకర్షణ / ఇతరుల దృష్టి", "desc_en": "Feeling distracted when someone tries to impress", "desc_te": "ఎవరైనా దృష్టి ఆకర్షించడానికి ప్రయత్నించడం", "count": 0, "color": "#db2777"}, {"key": "fatigue", "icon": "😴", "en": "Sleepiness / Low Energy", "te": "నిద్రమత్తు / అలసట", "desc_en": "Passive sitting in afternoon periods", "desc_te": "మధ్యాహ్నం పీరియడ్లలో నిద్రమత్తు", "count": 0, "color": "#d97706"}];
+    const deckCards = [{"id": "f1", "en": "Writing a stray thought in my 'Parking Lot' box and returning to the lesson", "te": "వేరే ఆలోచనను 'పార్కింగ్ బాక్స్'లో రాసి తిరిగి పాఠంపై దృష్టి పెట్టడం", "ans": "left", "fb_en": "Clears working memory instantly so your brain stays sharp in class.", "fb_te": "మనసులోని గందరగోళాన్ని తగ్గించి క్లాస్‌లో ఏకాగ్రతను పెంచుతుంది."}, {"id": "f2", "en": "Secretly passing notes back when someone tries to flirt during study hour", "te": "చదువు సమయంలో ఎవరైనా ఫ్లర్ట్ చేస్తుంటే రహస్యంగా చీటీలు ఇవ్వడం", "ans": "right", "fb_en": "Momentary excitement risks both your concentration and residential discipline.", "fb_te": "క్షణిక ఆకర్షణ వల్ల చదువు & క్రమశిక్షణ రెండూ దెబ్బతింటాయి."}, {"id": "f3", "en": "Saying calmly: 'I am focused on my exams, please don't follow me' and walking away", "te": "'నేను చదువుపై దృష్టి పెట్టాను, దయచేసి ఇబ్బంది పెట్టకండి' అని ప్రశాంతంగా వెళ్లడం", "ans": "left", "fb_en": "A firm, calm exit line shows high self-respect without creating an argument.", "fb_te": "ప్రశాంతమైన & దృఢమైన మాట మీ ఆత్మగౌరవాన్ని కాపాడుతుంది."}, {"id": "f4", "en": "Starting a loud hostel fight the same evening when a friend leaks your secret", "te": "స్నేహితురాలు రహస్యం చెప్పేసిందని అదే సాయంత్రం హాస్టల్‌లో పెద్ద గొడవ చేయడం", "ans": "right", "fb_en": "Hot anger gives the other person power and invites disciplinary trouble.", "fb_te": "కోపంతో గొడవపడితే సమస్య ఇంకా పెద్దదవుతుంది తప్ప శాంతి రాదు."}, {"id": "f5", "en": "Waiting 24 hours, then moving an untrustworthy friend to 'Polite Distance'", "te": "24 గంటలు ఆగి, నమ్మకం కోల్పోయిన స్నేహితుడిని 'మర్యాదపూర్వక దూరం'లో ఉంచడం", "ans": "left", "fb_en": "Quietly resetting your trust circle protects your dignity with zero drama.", "fb_te": "గొడవ లేకుండా దూరం పాటించడం పరిణతి గల ఉత్తమ నిర్ణయం."}, {"id": "f6", "en": "Hiding persistent teasing out of fear instead of informing the school counsellor", "te": "నన్నే తిడతారేమో అన్న భయంతో వేధింపులను కౌన్సెలర్‌కు చెప్పకుండా దాచడం", "ans": "right", "fb_en": "Reporting early protects you before small teasing turns into pressure.", "fb_te": "ముందే కౌన్సెలర్‌కు చెబితే సమస్య పెరగకుండా పూర్తి రక్షణ లభిస్తుంది."}, {"id": "f7", "en": "Underlining 1 keyword every 10 minutes to stay awake during long classes", "te": "ప్రతి 10 నిమిషాలకు ఒక ముఖ్య పదాన్ని అండర్‌లైన్ చేస్తూ చురుగ్గా ఉండటం", "ans": "left", "fb_en": "Active micro-anchors stop daydreaming and boost memory recall.", "fb_te": "ఇది మనసును చురుగ్గా ఉంచి పాఠం బాగా గుర్తుండేలా చేస్తుంది."}, {"id": "f8", "en": "Spreading a counter-rumour about a friend to take revenge after feeling hurt", "te": "నమ్మకద్రోహం చేసిన స్నేహితుడిపై ప్రతీకారంగా ఎదురు పుకార్లు పుట్టించడం", "ans": "right", "fb_en": "Revenge traps you in endless hostel conflict instead of healing.", "fb_te": "ప్రతీకారం మనశ్శాంతిని చెడగొట్టి అనవసర గొడవలకు దారితీస్తుంది."}];
+
+    let deckIndex = 0;
+    let deckResults = []; // { id, placed, correct }
+    let isAnimatingCard = false;
+
+    // -------------------------------------------------------------------------
+    // STAGE NAVIGATION
+    // -------------------------------------------------------------------------
+    function goStage(n) {
+      if (n < 1 || n > 6) return;
+      if (n === 6) { declareAndOpenReport(); return; }
+      currentStage = n;
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      document.getElementById("stage-" + n).classList.add("active");
+      for (let i = 1; i <= 6; i++) {
+        const tab = document.getElementById("tab-" + i);
+        tab.classList.toggle("active", i === n);
+        tab.classList.toggle("done", i < n);
+      }
+      document.getElementById("prevBtn").style.visibility = n === 1 ? "hidden" : "visible";
+      const nextBtn = document.getElementById("nextBtn");
+      const topNextBtn = document.getElementById("topNextBtn");
+      const label = (n === 1)
+        ? (lang === "en" ? "Start Check-In →" : "ప్రారంభించండి →")
+        : (n === 5)
+          ? (lang === "en" ? "📊 Finish & Declare Results →" : "📊 ఫలితాలను ప్రకటించండి →")
+          : (lang === "en" ? "Next Stage →" : "తదుపరి దశ →");
+      nextBtn.textContent = label;
+      if (topNextBtn) { topNextBtn.textContent = label; topNextBtn.style.display = "inline-flex"; }
+
+      document.getElementById("stageStatusLabel").textContent = `Stage ${n} of 6`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stepStage(delta) {
+      if (currentStage === 5 && delta === 1) { declareAndOpenReport(); return; }
+      if (currentStage === 6 && delta === -1) { goStage(5); return; }
+      goStage(currentStage + delta);
+    }
+
+    
+    // Bulletproof Full Screen Toggle (Works online, offline, Edge, Chrome & Smartboards)
+    function togglePageFullscreen() {
+      const doc = document;
+      const el = doc.documentElement;
+      const fsEl = doc.fullscreenElement || doc.webkitFullscreenElement || doc.msFullscreenElement;
+      // Detect if user entered browser F11 fullscreen (JS cannot exit F11 directly)
+      const isF11Mode = !fsEl && (window.innerHeight >= screen.height - 2 && window.innerWidth >= screen.width - 2);
+      if (isF11Mode) {
+        alert("You are in browser F11 Full Screen. Press F11 or Esc on your keyboard to exit.");
+        return;
+      }
+      if (!fsEl) {
+        const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+        if (req) {
+          Promise.resolve(req.call(el)).catch(() => {
+            alert("Browser blocked automatic Full Screen. Press F11 on your keyboard to enter Full Screen.");
+          });
+        } else {
+          alert("Press F11 on your keyboard to enter Full Screen.");
+        }
+      } else {
+        const exit = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+        if (exit) Promise.resolve(exit.call(doc)).catch(() => {});
+      }
+    }
+
+    function syncFullscreenButton() {
+      const btn = document.getElementById("fsBtn");
+      if (!btn) return;
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+      btn.classList.toggle("lang-active", isFs);
+      const span = btn.querySelector("span");
+      if (span) {
+        span.setAttribute("data-en", isFs ? "Exit Full Screen" : "Full Screen");
+        span.setAttribute("data-te", isFs ? "ఫుల్ స్క్రీన్ మూసివేయి" : "ఫుల్ స్క్రీన్");
+        span.textContent = lang === "en" ? (isFs ? "Exit Full Screen" : "Full Screen") : (isFs ? "ఫుల్ స్క్రీన్ మూసివేయి" : "ఫుల్ స్క్రీన్");
+      }
+    }
+    document.addEventListener("fullscreenchange", syncFullscreenButton);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenButton);
+
+    function toggleGuide() { document.getElementById("guideDrawer").classList.toggle("open"); }
+
+    function toggleLanguage() {
+      lang = lang === "en" ? "te" : "en";
+      document.getElementById("langBtn").classList.toggle("lang-active", lang === "te");
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-te");
+      });
+      renderCategories();
+      renderDeckCard();
+    }
+
+    function setCohort(c) {
+      cohort = c;
+      ["Boys", "Girls", "Mixed"].forEach(k => document.getElementById("btn" + k).classList.toggle("active", k === c));
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 2 & 5: VISUAL RISING THERMOMETER (0-10)
+    // -------------------------------------------------------------------------
+    function scoreColor(i) {
+      const goodHigh = MODULE_CFG.higherIsBetter;
+      if (goodHigh) {
+        if (i <= 3) return "#f87171";
+        if (i <= 6) return "#fbbf24";
+        return "#34d399";
+      } else {
+        if (i <= 3) return "#34d399";
+        if (i <= 6) return "#fbbf24";
+        return "#f87171";
+      }
+    }
+
+    function scoreEmoji(i) {
+      const goodHigh = MODULE_CFG.higherIsBetter;
+      if (goodHigh) {
+        if (i <= 2) return "😟"; if (i <= 4) return "😕"; if (i <= 6) return "😐"; if (i <= 8) return "🙂"; return "🌟";
+      } else {
+        if (i <= 2) return "😌"; if (i <= 4) return "🙂"; if (i <= 6) return "😐"; if (i <= 8) return "😟"; return "😣";
+      }
+    }
+
+    function renderThermo(phase) {
+      const container = document.getElementById(phase === "pre" ? "preThermo" : "postThermo");
+      const arr = phase === "pre" ? preScores : postScores;
+      const counts = Array(11).fill(0);
+      arr.forEach(v => counts[v]++);
+      const maxC = Math.max(1, ...counts);
+
+      container.innerHTML = "";
+      for (let i = 0; i <= 10; i++) {
+        const col = document.createElement("div");
+        col.className = "thermo-col";
+        const pct = counts[i] ? Math.max(12, Math.round((counts[i] / maxC) * 100)) : 0;
+        const color = scoreColor(i);
+        col.innerHTML = `
+          <div class="col-count" style="background:${counts[i] ? color : 'rgba(255,255,255,0.14)'}; color:${counts[i] ? '#0f172a' : '#fff'};">${counts[i]}</div>
+          <div class="bar-track"><div class="bar-fill" style="height:${pct}%; background:${color};"></div></div>
+          <div class="col-num" style="color:${color}">${i}</div>
+          <div class="col-emoji">${scoreEmoji(i)}</div>
+        `;
+        col.onclick = () => {
+          arr.push(i);
+          renderThermo(phase);
+          const freshCol = container.children[i];
+          if (freshCol) {
+            const pop = document.createElement("span");
+            pop.className = "pop-plus"; pop.textContent = "+1";
+            freshCol.appendChild(pop);
+            setTimeout(() => pop.remove(), 700);
+          }
+        };
+        container.appendChild(col);
+      }
+
+      const d = MindBridgeEngine.descriptives(arr);
+      document.getElementById(phase === "pre" ? "preCount" : "postCount").textContent = d.n;
+      document.getElementById(phase === "pre" ? "preMean" : "postMean").textContent = d.n ? d.mean.toFixed(2) + " / 10" : "—";
+    }
+
+    function undoScore(p) { const a = p === "pre" ? preScores : postScores; if (a.length) a.pop(); renderThermo(p); }
+    function clearScore(p) { if (p === "pre") preScores = []; else postScores = []; renderThermo(p); }
+
+    // -------------------------------------------------------------------------
+    // STAGE 3: GLOWING BODY MAP / LIVE POLL RACE BARS
+    // -------------------------------------------------------------------------
+    function tapCategory(key) {
+      const item = categories.find(c => c.key === key);
+      if (item) item.count++;
+      renderCategories();
+    }
+
+    function resetCategories() {
+      categories.forEach(c => c.count = 0);
+      renderCategories();
+    }
+
+    function renderCategories() {
+      const list = document.getElementById("categoryList");
+      const total = categories.reduce((s, c) => s + c.count, 0);
+      const maxC = Math.max(1, ...categories.map(c => c.count));
+      list.innerHTML = "";
+      categories.forEach(c => {
+        const pct = total ? Math.round((c.count / total) * 100) : 0;
+        const fillW = c.count ? Math.round((c.count / maxC) * 100) : 0;
+        const card = document.createElement("div");
+        card.className = "race-card";
+        card.onclick = () => tapCategory(c.key);
+        card.innerHTML = `
+          <div class="race-bg" style="width:${fillW}%; background:${c.color};"></div>
+          <div class="race-info">
+            <strong>${c.icon || "•"} ${lang === "en" ? c.en : c.te}</strong>
+            <span>${lang === "en" ? (c.desc_en || "") : (c.desc_te || "")} ${total ? `• ${pct}%` : ""}</span>
+          </div>
+          <div class="race-badge" style="background:${c.color}">${c.count}</div>
+        `;
+        list.appendChild(card);
+
+        // Update SVG thermal heat glow if Body Map
+        if (MODULE_CFG.stage3Type === "bodymap") {
+          const svgEl = document.getElementById("svg-" + c.key);
+          if (svgEl) {
+            const op = c.count === 0 ? 0.3 : Math.min(0.95, 0.38 + (c.count / maxC) * 0.58);
+            svgEl.setAttribute("fill-opacity", op.toFixed(2));
+          }
+        }
+      });
+      document.getElementById("catTotalLabel").textContent = total;
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 4: SINGLE-CARD ANIMATED POINTER DRAG & DROP DECK
+    // -------------------------------------------------------------------------
+    function resetDeck() {
+      deckIndex = 0;
+      deckResults = [];
+      isAnimatingCard = false;
+      document.getElementById("deckToast").className = "feedback-toast";
+      document.getElementById("dropZonesRow").style.display = "grid";
+      renderDeckCard();
+    }
+
+    function updateDeckMetrics() {
+      const done = deckResults.length;
+      const total = deckCards.length;
+      const corr = deckResults.filter(r => r.correct).length;
+      const leftC = deckResults.filter(r => r.placed === "left").length;
+      const rightC = deckResults.filter(r => r.placed === "right").length;
+      document.getElementById("deckProgressFill").style.width = `${Math.round((done / total) * 100)}%`;
+      document.getElementById("leftCount").textContent = leftC;
+      document.getElementById("rightCount").textContent = rightC;
+      document.getElementById("deckAccLive").textContent = done ? `${Math.round((corr / done) * 100)}% (${corr}/${done})` : "—";
+    }
+
+    function renderDeckCard() {
+      updateDeckMetrics();
+      const wrap = document.getElementById("cardStackWrap");
+      if (deckIndex >= deckCards.length) {
+        const corr = deckResults.filter(r => r.correct).length;
+        const pct = Math.round((corr / deckCards.length) * 100);
+        document.getElementById("dropZonesRow").style.display = "none";
+        wrap.innerHTML = `
+          <div class="deck-complete-box">
+            <div style="font-size:2.6rem; margin-bottom:6px;">🎉</div>
+            <h3>${lang === "en" ? "All Cards Completed!" : "అన్ని కార్డులు పూర్తయ్యాయి!"}</h3>
+            <p>${lang === "en" ? `Your class sorted <b>${corr} out of ${deckCards.length}</b> accurately (<b>${pct}% Mastery</b>).` : `మీ తరగతి <b>${deckCards.length} లో ${corr}</b> సరిగ్గా గుర్తించింది (<b>${pct}%</b>).`}</p>
+            <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="pill-btn" onclick="resetDeck()">↻ Play Again</button>
+              <button type="button" class="nav-cta nav-next" onclick="goStage(5)">Continue to Check-Out →</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const card = deckCards[deckIndex];
+      const rem = deckCards.length - deckIndex;
+      wrap.innerHTML = `
+        ${rem > 2 ? '<div class="stack-shadow-2"></div>' : ''}
+        ${rem > 1 ? '<div class="stack-shadow-1"></div>' : ''}
+        <div class="hero-drag-card enter-pop" id="activeHeroCard">
+          <div class="card-counter-pill">Card ${deckIndex + 1} of ${deckCards.length}</div>
+          <div class="hero-card-text">${lang === "en" ? card.en : card.te}</div>
+          <div class="drag-hint">${lang === "en" ? "👆 Drag this card into either box below — or tap a box directly" : "👆 ఈ కార్డును క్రింది పెట్టెలోకి లాగండి — లేదా నేరుగా పెట్టెను నొక్కండి"}</div>
+        </div>
+      `;
+      attachPointerDrag(document.getElementById("activeHeroCard"));
+    }
+
+    function attachPointerDrag(el) {
+      let startX = 0, startY = 0, dx = 0, dy = 0, dragging = false;
+      const dropL = document.getElementById("dropLeft");
+      const dropR = document.getElementById("dropRight");
+
+      el.addEventListener("pointerdown", e => {
+        if (isAnimatingCard) return;
+        dragging = true;
+        startX = e.clientX; startY = e.clientY;
+        el.setPointerCapture(e.pointerId);
+        el.classList.remove("enter-pop");
+        el.classList.add("dragging");
+      });
+
+      el.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        dx = e.clientX - startX;
+        dy = e.clientY - startY;
+        const rot = Math.max(-18, Math.min(18, dx * 0.06));
+        el.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg)`;
+
+        const hit = detectZone(e.clientX, e.clientY, dx);
+        dropL.classList.toggle("hover-glow", hit === "left");
+        dropR.classList.toggle("hover-glow", hit === "right");
+      });
+
+      const endDrag = e => {
+        if (!dragging) return;
+        dragging = false;
+        el.classList.remove("dragging");
+        dropL.classList.remove("hover-glow");
+        dropR.classList.remove("hover-glow");
+
+        const hit = detectZone(e.clientX, e.clientY, dx);
+        if (hit) {
+          handleDropChoice(hit);
+        } else {
+          el.style.transform = "translate(0, 0) rotate(0deg)";
+        }
+        dx = 0; dy = 0;
+      };
+
+      el.addEventListener("pointerup", endDrag);
+      el.addEventListener("pointercancel", endDrag);
+    }
+
+    function detectZone(x, y, dx) {
+      const lRect = document.getElementById("dropLeft").getBoundingClientRect();
+      const rRect = document.getElementById("dropRight").getBoundingClientRect();
+      if (x >= lRect.left && x <= lRect.right && y >= lRect.top && y <= lRect.bottom) return "left";
+      if (x >= rRect.left && x <= rRect.right && y >= rRect.top && y <= rRect.bottom) return "right";
+      if (dx < -130) return "left";
+      if (dx > 130) return "right";
+      return null;
+    }
+
+    function handleDropChoice(side) {
+      if (isAnimatingCard || deckIndex >= deckCards.length) return;
+      isAnimatingCard = true;
+      const card = deckCards[deckIndex];
+      const isCorrect = card.ans === side;
+      deckResults.push({ id: card.id, placed: side, correct: isCorrect });
+
+      const el = document.getElementById("activeHeroCard");
+      if (el) {
+        el.style.transform = "";
+        el.classList.add(side === "left" ? "fly-left" : "fly-right");
+      }
+
+      const toast = document.getElementById("deckToast");
+      const msg = isCorrect
+        ? (lang === "en" ? "✓ Spot On! " + card.fb_en : "✓ అద్భుతం! " + card.fb_te)
+        : (lang === "en" ? "💡 Good discussion! " + card.fb_en : "💡 మంచి చర్చ! " + card.fb_te);
+      toast.textContent = msg;
+      toast.className = "feedback-toast show " + (isCorrect ? "good" : "oops");
+
+      setTimeout(() => {
+        deckIndex++;
+        isAnimatingCard = false;
+        renderDeckCard();
+      }, 360);
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 5: BREATHING & FEEDBACK
+    // -------------------------------------------------------------------------
+    let breathTimer = null;
+    function toggleBreathing() {
+      const orb = document.getElementById("haloOrb");
+      const txt = document.getElementById("breathPrompt");
+      const btn = document.getElementById("breathBtn");
+      if (!orb) return;
+      if (breathTimer) {
+        clearInterval(breathTimer); breathTimer = null;
+        orb.className = "halo-orb"; orb.innerHTML = "<span>READY</span>";
+        btn.textContent = "▶ Start Breathing Halo";
+        return;
+      }
+      btn.textContent = "⏹ Stop Pacer";
+      let step = 0;
+      const tick = () => {
+        if (step % 3 === 0) { orb.className = "halo-orb inhale"; orb.innerHTML = "<span>INHALE</span><small>4 sec</small>"; txt.textContent = lang === "en" ? "Breathe in slowly through your nose (1... 2... 3... 4...)" : "ముక్కు ద్వారా నెమ్మదిగా గాలి పీల్చుకోండి (1.. 2.. 3.. 4..)"; }
+        else if (step % 3 === 1) { orb.className = "halo-orb inhale"; orb.innerHTML = "<span>HOLD</span><small>4 sec</small>"; txt.textContent = lang === "en" ? "Hold softly and relax your shoulders (1... 2... 3... 4...)" : "4 సెకన్లు నెమ్మదిగా ఆపండి.. భుజాలను వదులుగా ఉంచండి"; }
+        else { orb.className = "halo-orb exhale"; orb.innerHTML = "<span>EXHALE</span><small>6 sec</small>"; txt.textContent = lang === "en" ? "Breathe out slowly like blowing a candle (1... 2... 3... 4... 5... 6...)" : "నోటి ద్వారా 6 సెకన్లు నెమ్మదిగా గాలి వదలండి"; }
+        step++;
+      };
+      tick();
+      breathTimer = setInterval(tick, 4400);
+    }
+
+    function tapFb(k) {
+      feedback[k]++;
+      document.getElementById("fbSafe").textContent = feedback.safe;
+      document.getElementById("fbSkill").textContent = feedback.skill;
+      document.getElementById("fbMore").textContent = feedback.more;
+    }
+
+    // -------------------------------------------------------------------------
+    // DEMO LOADER & STAGE 6 STATISTICAL ENGINE REPORT
+    // -------------------------------------------------------------------------
+    function loadDemoBatch() {
+      preScores = [...MODULE_CFG.demoPre];
+      postScores = [...MODULE_CFG.demoPost];
+      categories.forEach((c, idx) => c.count = MODULE_CFG.demoCats[idx] || 2);
+      deckResults = deckCards.map((c, idx) => ({ id: c.id, placed: idx === 3 ? (c.ans === "left" ? "right" : "left") : c.ans, correct: idx !== 3 }));
+      deckIndex = deckCards.length;
+      feedback = { safe: 28, skill: 27, more: 29 };
+      document.getElementById("fbSafe").textContent = 28;
+      document.getElementById("fbSkill").textContent = 27;
+      document.getElementById("fbMore").textContent = 29;
+      renderThermo("pre"); renderThermo("post"); renderCategories(); renderDeckCard();
+      declareAndOpenReport();
+    }
+
+    function declareAndOpenReport() {
+      if (preScores.length < 2) {
+        alert("Please record at least 2 student responses in Stage 2 (Pre-Check), or click '⚡ Load Demo Batch' in Stage 1 to preview.");
+        goStage(2);
+        return;
+      }
+      const E = MindBridgeEngine;
+      const schoolType = document.getElementById("schoolType").value;
+      const school = document.getElementById("schoolName").value || "EMRS, Gangaraju Madugula";
+      const grade = document.getElementById("classGrade").value;
+      const facilitator = document.getElementById("facilitatorName").value || "School Counsellor";
+      const dateStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+      const preD = E.descriptives(preScores);
+      const postD = E.descriptives(postScores);
+      const paired = E.pairedTTest(preScores, postScores, MODULE_CFG.higherIsBetter);
+
+      const catSorted = categories.map(c => ({ label: c.en, count: c.count, color: c.color })).sort((a, b) => b.count - a.count);
+      const chiRes = E.chiSquareGoodnessOfFit(catSorted.map(c => c.count));
+
+      const totS = deckResults.length;
+      const corrS = deckResults.filter(r => r.correct).length;
+      const masteryPct = totS ? (corrS / totS) * 100 : null;
+      const avgFb = preD.n ? Math.min(100, Math.round(((feedback.safe + feedback.skill + feedback.more) / (3 * preD.n)) * 100)) : 0;
+
+      // Red flag safety check
+      const flagged = MODULE_CFG.redFlagHigh
+        ? postScores.filter(v => v >= 8).length
+        : postScores.filter(v => v <= 3).length;
+      const rfBox = document.getElementById("redFlagBox");
+      if (flagged > 0) {
+        rfBox.style.display = "block";
+        rfBox.innerHTML = `<strong>⚠️ Follow-Up Safety Notice:</strong> ${flagged} student(s) remained in the high-need range post-session. Offer a quiet private 1-on-1 check-in after class. National Helplines: <b>Tele-MANAS 14416</b> | <b>Childline 1098</b>.`;
+      } else { rfBox.style.display = "none"; }
+
+      const metaText = `${school} (${schoolType}) | ${grade} — ${cohort} Cohort | Date: ${dateStr} | Facilitator: ${facilitator}`;
+      document.getElementById("reportMetaBanner").textContent = metaText;
+      document.getElementById("printMetaLine").textContent = metaText;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Batch Sample</div><div class="kpi-val">N = ${preD.n}</div><div class="kpi-sub">${grade} • ${cohort}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Pre-Session (M ± SD)</div><div class="kpi-val">${preD.mean.toFixed(2)} ± ${preD.sd.toFixed(2)}</div><div class="kpi-sub">Median: ${preD.median.toFixed(1)} | Mode: ${preD.mode.label}</div></div>
+        <div class="kpi-card ${paired && paired.meanDiff > 0 ? 'good' : ''}"><div class="kpi-label">Post-Session (M ± SD)</div><div class="kpi-val">${postD.n ? postD.mean.toFixed(2) + " ± " + postD.sd.toFixed(2) : "Pending"}</div><div class="kpi-sub">${paired ? `${paired.improvedPct.toFixed(0)}% students improved` : "Complete Stage 5"}</div></div>
+        <div class="kpi-card ${paired && paired.p < 0.05 ? 'good' : ''}"><div class="kpi-label">Paired t-Test & Effect</div><div class="kpi-val">${paired ? "p " + E.formatP(paired.p) : "—"}</div><div class="kpi-sub">${paired ? `d = ${paired.cohenD.toFixed(2)} (${paired.effectLabel})` : "—"}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Acceptability</div><div class="kpi-val">${avgFb ? avgFb + "%" : "—"}</div><div class="kpi-sub">Card Deck Mastery: ${masteryPct !== null ? Math.round(masteryPct) + "%" : "—"}</div></div>
+      `;
+
+      E.drawPrePostErrorBarChart(document.getElementById("chartErrorBars"), preD, postD, {
+        preLabel: MODULE_CFG.preChartLabel, postLabel: MODULE_CFG.postChartLabel,
+        preColor: MODULE_CFG.preColor, postColor: MODULE_CFG.postColor
+      });
+      E.drawDistributionHistogram(document.getElementById("chartHistogram"), preScores, postScores, {
+        preColor: MODULE_CFG.preColor, postColor: MODULE_CFG.postColor
+      });
+      E.drawChiSquareBarChart(document.getElementById("chartCategoryChi"), catSorted, chiRes);
+      E.drawDonutChart(document.getElementById("chartMasteryDonut"), masteryPct || 0, "Accurate", "Review", corrS, totS - corrS);
+
+      const fmtRow = (l, d) => d.n ? `<tr><td><strong>${l}</strong></td><td>${d.n}</td><td>${d.mean.toFixed(2)}</td><td>${d.median.toFixed(2)}</td><td>${d.mode.label}</td><td>${d.sd.toFixed(2)}</td><td>${d.variance.toFixed(2)}</td><td>${d.min}–${d.max} (${d.range})</td><td>${d.iqr.toFixed(2)}</td></tr>` : "";
+      document.getElementById("descTableBody").innerHTML = fmtRow("Pre-Session Rating (0–10)", preD) + fmtRow("Post-Session Rating (0–10)", postD);
+
+      let inf = "";
+      if (paired) inf += `<tr><td><strong>Paired-Samples t-Test</strong></td><td>t = ${paired.t.toFixed(2)}</td><td>${paired.df}</td><td>${E.formatP(paired.p)}</td><td>d = ${paired.cohenD.toFixed(2)} | 95% CI [${paired.ciLow.toFixed(2)}, ${paired.ciHigh.toFixed(2)}]</td><td>${paired.p < 0.05 ? "Statistically Significant (" + paired.effectLabel + ")" : "Not statistically significant"}</td></tr>`;
+      if (chiRes) inf += `<tr><td><strong>Chi-Square Goodness-of-Fit</strong></td><td>χ² = ${chiRes.chi2.toFixed(2)}</td><td>${chiRes.df}</td><td>${E.formatP(chiRes.p)}</td><td>Expected = ${chiRes.expected.toFixed(1)} (Total = ${chiRes.total})</td><td>${chiRes.significant ? "Significantly concentrated in " + catSorted[0].label : "Evenly distributed"}</td></tr>`;
+      document.getElementById("infTableBody").innerHTML = inf || `<tr><td colspan="6">Complete Stages 3 and 5 to compute inferential statistics.</td></tr>`;
+
+      const dirWord = MODULE_CFG.higherIsBetter ? "increase" : "reduction";
+      let nar = `<h4 style="margin-bottom:6px;">Automated Session Summary (NCERT DCGC &amp; School Record Format)</h4><p>`;
+      nar += `An interactive smartboard group counselling session (<b>${MODULE_CFG.moduleName}</b>) was conducted for <b>${grade} (${cohort} Cohort, N = ${preD.n})</b> at <b>${school}</b>. `;
+      if (paired) {
+        nar += `Scores shifted from <i>M</i> = ${preD.mean.toFixed(2)} (<i>SD</i> = ${preD.sd.toFixed(2)}, <i>Mdn</i> = ${preD.median.toFixed(1)}) at baseline to <i>M</i> = ${postD.mean.toFixed(2)} (<i>SD</i> = ${postD.sd.toFixed(2)}, <i>Mdn</i> = ${postD.median.toFixed(1)}) post-session, demonstrating a mean ${dirWord} of <b>${Math.abs(paired.meanDiff).toFixed(2)} points</b> (95% CI [${paired.ciLow.toFixed(2)}, ${paired.ciHigh.toFixed(2)}]), <i>t</i>(${paired.df}) = ${paired.t.toFixed(2)}, <i>p</i> ${E.formatP(paired.p)}, Cohen's <i>d</i> = ${paired.cohenD.toFixed(2)} (${paired.effectLabel}), with <b>${paired.improvedPct.toFixed(0)}%</b> of students improving. `;
+      }
+      if (chiRes) {
+        nar += `In the live interactive poll (${chiRes.total} taps), students most frequently marked <b>${catSorted[0].label} (${catSorted[0].count} responses)</b>, χ²(${chiRes.df}) = ${chiRes.chi2.toFixed(2)}, <i>p</i> ${E.formatP(chiRes.p)}. `;
+      }
+      if (masteryPct !== null) nar += `On the interactive scenario card deck, the class achieved <b>${Math.round(masteryPct)}% accuracy (${corrS}/${totS})</b>.`;
+      nar += `</p>`;
+      document.getElementById("narrativeBox").innerHTML = nar;
+
+      const saveRes = E.saveSession({
+        id: currentSessionId || undefined,
+        moduleId: MODULE_CFG.moduleId, moduleName: MODULE_CFG.moduleName,
+        higherIsBetter: MODULE_CFG.higherIsBetter,
+        schoolType, school, classGrade: grade, genderCohort: cohort, facilitator,
+        dateISO: new Date().toISOString().slice(0, 10),
+        preScores: [...preScores], postScores: [...postScores],
+        categories: catSorted, masteryPct, feedback: { ...feedback }
+      });
+      if (saveRes.ok) currentSessionId = saveRes.id;
+
+      // Activate Stage 6
+      currentStage = 6;
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      document.getElementById("stage-6").classList.add("active");
+      for (let i = 1; i <= 6; i++) {
+        const tab = document.getElementById("tab-" + i);
+        tab.classList.toggle("active", i === 6);
+        tab.classList.toggle("done", i < 6);
+      }
+      document.getElementById("prevBtn").style.visibility = "visible";
+      document.getElementById("nextBtn").style.visibility = "hidden";
+      const tnb = document.getElementById("topNextBtn"); if (tnb) tnb.style.display = "none";
+      document.getElementById("stageStatusLabel").textContent = "Stage 6 of 6 • Report Ready";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Ensure nextBtn returns when moving back from Stage 6
+    const origGo = goStage;
+    goStage = function(n) {
+      document.getElementById("nextBtn").style.visibility = "visible";
+      origGo(n);
+    };
+
+    function exportCurrentCSV() {
+      const school = (document.getElementById("schoolName").value || "EMRS").replace(/,/g, " ");
+      const schoolType = document.getElementById("schoolType").value.replace(/,/g, " ");
+      const grade = document.getElementById("classGrade").value;
+      const dateISO = new Date().toISOString().slice(0, 10);
+      const n = Math.max(preScores.length, postScores.length, 1);
+      const totS = deckResults.length, corrS = deckResults.filter(r => r.correct).length;
+      const masteryPct = totS ? Math.round((corrS / totS) * 100) : "";
+
+      let csv = "session_date,school_type,school,module,class_grade,gender_cohort,student_index,pre_score,post_score,change_score,mastery_pct\n";
+      for (let i = 0; i < n; i++) {
+        const pre = preScores[i] !== undefined ? preScores[i] : "";
+        const post = postScores[i] !== undefined ? postScores[i] : "";
+        const diff = (pre !== "" && post !== "") ? (MODULE_CFG.higherIsBetter ? (post - pre) : (pre - post)) : "";
+        csv += `${dateISO},"${schoolType}","${school}",${MODULE_CFG.csvName},"${grade}",${cohort},${i+1},${pre},${post},${diff},${masteryPct}\n`;
+      }
+      MindBridgeEngine.triggerDownload(new Blob([csv], { type: "text/csv;charset=utf-8;" }), `MindBridge_${MODULE_CFG.csvName}_${grade.replace(/\s+/g,"")}_${cohort}_${dateISO}.csv`);
+    }
+
+    // Initialize All Stages
+    renderThermo("pre");
+    renderThermo("post");
+    renderCategories();
+    renderDeckCard();
+  </script>
+</body>
+</html>
