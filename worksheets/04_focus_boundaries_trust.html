@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 — Focus, Self-Control &amp; Friendship Boundaries | MindBridge Counselling Lab</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3fa;
+      --primary: #1b4965;
+      --primary-light: #2c6e91;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --warm: #d97706;
+      --warm-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 64px;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #312e81 0%, #1b4965 100%);
+      color: #fff;
+      padding: 13px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.16);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-pill {
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-pill:hover { background: rgba(255,255,255,0.28); }
+    .nav-pill.lang-active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+    .topbar-title h1 { font-size: 1.12rem; font-weight: 800; }
+    .topbar-title p { font-size: 0.78rem; opacity: 0.88; }
+
+    .container { max-width: 1100px; margin: 22px auto; padding: 0 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--surface-alt);
+      padding-bottom: 10px;
+    }
+    .step-pill {
+      display: inline-block;
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .card-header h2 { font-size: 1.24rem; color: var(--primary); }
+    .cue-box {
+      background: var(--warm-soft);
+      border-left: 4px solid var(--warm);
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+      color: #78350f;
+    }
+
+    .guide-drawer {
+      display: none;
+      background: #f5f3ff;
+      border: 1.5px solid #c4b5fd;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+    .guide-drawer.open { display: block; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 10px; }
+    .guide-box { background: #fff; border: 1px solid #ddd6fe; border-radius: 10px; padding: 12px; }
+    .guide-box h4 { color: var(--purple); font-size: 0.92rem; margin-bottom: 5px; }
+
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 13px; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 9px; font-size: 0.94rem; }
+    .cohort-toggle { display: flex; gap: 8px; }
+    .cohort-btn { flex: 1; padding: 10px; border: 1.5px solid var(--border); background: var(--surface-alt); border-radius: 9px; font-weight: 700; cursor: pointer; }
+    .cohort-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .scale-grid { display: grid; grid-template-columns: repeat(11, 1fr); gap: 7px; margin: 14px 0; }
+    @media (max-width: 740px) { .scale-grid { grid-template-columns: repeat(6, 1fr); } }
+    .scale-btn { border: 2px solid var(--border); border-radius: 11px; padding: 12px 4px; text-align: center; cursor: pointer; background: #fff; user-select: none; }
+    .scale-btn:active { transform: scale(0.94); }
+    .scale-num { font-size: 1.25rem; font-weight: 800; display: block; }
+    .scale-cnt { display: inline-block; margin-top: 4px; background: var(--primary); color: #fff; font-size: 0.8rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .tier-low { border-color: #fca5a5; background: #fef2f2; }
+    .tier-mid { border-color: #fde047; background: #fefce8; }
+    .tier-high { border-color: #86efac; background: #f0fdf4; }
+
+    .tally-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: var(--surface-alt); padding: 10px 14px; border-radius: 10px; font-size: 0.92rem; }
+    .btn-sm { padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; font-size: 0.84rem; color: var(--primary); }
+
+    /* Distraction Trigger Cards */
+    .poll-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .poll-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .poll-card:hover { border-color: var(--purple); background: var(--purple-soft); }
+    .poll-badge { color: #fff; font-weight: 800; font-size: 1.05rem; min-width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+    /* Skill Toolkits (Thought Parking Lot, Exit Lines, Circles of Trust) */
+    .toolkit-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; }
+    .toolkit-card {
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      border: 1.5px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .toolkit-card h4 { color: var(--primary); margin-bottom: 6px; font-size: 0.98rem; }
+    .toolkit-card ul { padding-left: 18px; font-size: 0.88rem; color: #334155; }
+    .toolkit-card li { margin-bottom: 5px; }
+
+    /* Scenario Sorter */
+    .sort-pool { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px; background: var(--surface-alt); border-radius: 12px; min-height: 74px; margin-bottom: 16px; }
+    .scenario-chip { background: #fff; border: 2px solid var(--purple); color: #3b0764; padding: 9px 14px; border-radius: 11px; font-weight: 700; font-size: 0.9rem; cursor: grab; user-select: none; }
+    .scenario-chip.selected { background: var(--warm); color: #fff; border-color: var(--warm); transform: scale(1.03); }
+    .buckets-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 680px) { .buckets-grid { grid-template-columns: 1fr; } }
+    .bucket { border: 2.5px dashed var(--border); border-radius: 14px; padding: 14px; min-height: 170px; cursor: pointer; }
+    .bucket.safe-choice { background: #f0fdf4; border-color: #22c55e; }
+    .bucket.risk-choice { background: #fef2f2; border-color: #ef4444; }
+    .bucket h3 { font-size: 1rem; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .bucket-items { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .sorted-pill { padding: 6px 11px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .sorted-correct { background: var(--success-soft); color: var(--success); border: 1px solid #86efac; }
+    .sorted-wrong { background: var(--danger-soft); color: var(--danger); border: 1px solid #fca5a5; }
+
+    /* Feedback & Actions */
+    .feedback-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+    .fb-btn { border: 2px solid var(--border); border-radius: 12px; padding: 14px; background: #fff; cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left; }
+    .fb-count { background: var(--primary); color: #fff; font-weight: 800; padding: 5px 12px; border-radius: 999px; }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .btn-primary { background: var(--primary); color: #fff; border: none; padding: 13px 22px; border-radius: 10px; font-size: 1rem; font-weight: 800; cursor: pointer; }
+    .btn-secondary { background: var(--accent); color: #fff; border: none; padding: 13px 20px; border-radius: 10px; font-size: 0.96rem; font-weight: 700; cursor: pointer; }
+    .btn-outline { background: #fff; color: var(--primary); border: 2px solid var(--primary); padding: 11px 18px; border-radius: 10px; font-size: 0.94rem; font-weight: 700; cursor: pointer; }
+
+    /* Report */
+    #reportSection { display: none; border: 2px solid var(--primary); }
+    .alert-redflag { display: none; background: #fef2f2; border: 2px solid #dc2626; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; color: #991b1b; }
+    .vault-banner { background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 10px 14px; border-radius: 10px; font-size: 0.9rem; font-weight: 700; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 16px 0; }
+    .kpi-card { background: var(--surface-alt); border-radius: 12px; padding: 14px; border-left: 4px solid var(--primary); }
+    .kpi-card.good { border-left-color: var(--success); background: #f0fdf4; }
+    .kpi-label { font-size: 0.74rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font-size: 1.4rem; font-weight: 800; color: var(--primary); margin: 3px 0; }
+    .kpi-sub { font-size: 0.8rem; }
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 16px; margin: 18px 0; }
+    .chart-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: #fff; }
+    .chart-card h4 { font-size: 0.94rem; color: var(--primary); margin-bottom: 8px; }
+    .stats-table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 0.88rem; overflow-x: auto; display: block; }
+    .stats-table th, .stats-table td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; white-space: nowrap; }
+    .stats-table th { background: var(--primary); color: #fff; }
+    .stats-table tr:nth-child(even) { background: #f8fafc; }
+    .narrative-box { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 12px; }
+    .print-only-header { display: none; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .topbar, .no-print, .action-bar, .guide-drawer { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #94a3b8; }
+      #setupCard, #step1Card, #step2Card, #step3Card, #step4Card { display: none !important; }
+      #reportSection { display: block !important; border: none; padding: 0; }
+      .print-only-header { display: block; border-bottom: 2px solid #1b4965; padding-bottom: 10px; margin-bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <a href="../index.html" id="backHomeLink" class="nav-pill">← Home</a>
+      <div class="topbar-title">
+        <h1 data-en="Module 04: Focus, Self-Control & Friendship Boundaries" data-te="మాడ్యూల్ 04: ఏకాగ్రత, ఆత్మ నియంత్రణ & స్నేహ హద్దులు">Module 04: Focus, Self-Control &amp; Friendship Boundaries</h1>
+        <p data-en="Student-Co-Designed Module • Built From Real Adolescent Needs" data-te="విద్యార్థుల నిజమైన సమస్యల ఆధారంగా రూపొందించబడిన మాడ్యూల్">Student-Co-Designed Module • Built From Real Adolescent Needs</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="nav-pill" onclick="toggleGuide()">📘 <span data-en="Validity & Guide" data-te="మార్గదర్శి">Validity &amp; Guide</span></button>
+      <button type="button" class="nav-pill" id="langBtn" onclick="toggleLanguage()">తెలుగు / EN</button>
+      <button type="button" class="nav-pill" onclick="MindBridgeEngine.toggleFullscreen()">⛶ <span data-en="Smartboard" data-te="ఫుల్ స్క్రీన్">Smartboard</span></button>
+      <a href="../dashboard.html" id="dashLink" class="nav-pill">📂 <span data-en="Vault" data-te="రికార్డులు">Vault</span></a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- CLINICAL VALIDITY & GUIDE -->
+    <section class="guide-drawer no-print" id="guideDrawer">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:var(--purple); font-size:1rem;">Student-Needs Origin, Clinical Basis &amp; 40-Minute Pacing</strong>
+        <button type="button" class="btn-sm" onclick="toggleGuide()">Close ✕</button>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-box">
+          <h4>Student-Co-Designed Origin</h4>
+          <p>Created directly from a needs-assessment group session with Class 9 residential students who raised four real challenges: <b>anger/stress</b>, <b>classroom distraction</b>, <b>managing peer attraction</b>, and <b>handling friend betrayal</b>.</p>
+        </div>
+        <div class="guide-box">
+          <h4>Psychological Constructs</h4>
+          <p><b>Executive Attention Anchoring</b> (Thought Parking Lot), <b>Adolescent Neurobiology</b> (separating normal attraction feelings from deliberate choices), <b>DBT Interpersonal Effectiveness</b>, and <b>Circles of Trust</b>.</p>
+        </div>
+        <div class="guide-box">
+          <h4>Non-Shaming Safety Protocol</h4>
+          <p>Never shame normal adolescent feelings. Emphasize agency, goal protection, and safe adult help-seeking. Any post-session confidence score <b>≤ 3/10</b> triggers a quiet 1-on-1 check-in alert (<b>Tele-MANAS 14416</b> | <b>Childline 1098</b>).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETUP -->
+    <section class="card" id="setupCard">
+      <div class="card-header">
+        <div>
+          <span class="step-pill" data-en="Facilitator Setup" data-te="సెషన్ వివరాలు">Facilitator Setup</span>
+          <h2 data-en="School Context & Classroom Batch" data-te="పాఠశాల & తరగతి వివరాలు">School Context &amp; Classroom Batch</h2>
+        </div>
+        <button class="btn-sm" type="button" onclick="loadDemoData()">⚡ Load Demo Batch (N=28)</button>
+      </div>
+      <div class="meta-grid">
+        <div class="field">
+          <label data-en="School Category" data-te="పాఠశాల రకం">School Category</label>
+          <select id="schoolType">
+            <option value="EMRS / Central Residential">EMRS / Central Residential</option>
+            <option value="AP Residential (APREIS / Gurukulam)">AP Residential (APREIS / Gurukulam)</option>
+            <option value="Central Day School (KVS / CBSE)">Central Day School (KVS / CBSE)</option>
+            <option value="State Govt. / ZPHS">State Govt. / ZPHS</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-en="School Name" data-te="పాఠశాల పేరు">School Name</label>
+          <input type="text" id="schoolName" value="EMRS, Gangaraju Madugula" />
+        </div>
+        <div class="field">
+          <label data-en="Class / Grade" data-te="తరగతి">Class / Grade</label>
+          <select id="classGrade">
+            <option value="Class 8">Class 8</option>
+            <option value="Class 9" selected>Class 9</option>
+            <option value="Class 10">Class 10</option>
+            <option value="Class 11">Class 11</option>
+            <option value="Class 12">Class 12</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-en="Cohort" data-te="గ్రూప్">Cohort</label>
+          <div class="cohort-toggle">
+            <button type="button" class="cohort-btn active" id="btnGirls" onclick="setCohort('Girls')" data-en="Girls" data-te="బాలికలు">Girls</button>
+            <button type="button" class="cohort-btn" id="btnBoys" onclick="setCohort('Boys')" data-en="Boys" data-te="బాలురు">Boys</button>
+            <button type="button" class="cohort-btn" id="btnMixed" onclick="setCohort('Mixed')" data-en="Mixed" data-te="మిశ్రమం">Mixed</button>
+          </div>
+        </div>
+        <div class="field">
+          <label data-en="Facilitator" data-te="కౌన్సెలర్">Facilitator</label>
+          <input type="text" id="facilitatorName" value="B. Bhuvan, School Counsellor" />
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1: BASELINE CONFIDENCE / FOCUS SELF-RATING -->
+    <section class="card" id="step1Card">
+      <div class="card-header">
+        <div>
+          <span class="step-pill" data-en="Activity 01 • Baseline Self-Control Meter" data-te="కృత్యం 01 • ప్రారంభ ఆత్మవిశ్వాస స్థాయి">Activity 01 • Baseline Self-Control Meter</span>
+          <h2 data-en="Pre-Session Confidence Rating (0 = Struggling, 10 = Fully In Control)" data-te="సెషన్ ముందు మీ ఏకాగ్రత & ఆత్మ నియంత్రణ స్థాయి (0–10)">Pre-Session Confidence Rating (0 = Struggling, 10 = Fully In Control)</h2>
+        </div>
+      </div>
+      <div class="cue-box"
+           data-en="Ask students: 'Right now, how confident do you feel about staying focused in class and handling peer distractions, attraction, or friend conflicts calmly?' (0 = Very hard, 10 = Very confident)."
+           data-te="ప్రస్తుతం తరగతిలో ఏకాగ్రతగా ఉండటంలో, ఆకర్షణ లేదా స్నేహితుల గొడవలను ప్రశాంతంగా ఎదుర్కోవడంలో మీకు ఎంత ఆత్మవిశ్వాసం ఉంది? (0 = చాలా కష్టం, 10 = పూర్తిగా నియంత్రణ ఉంది).">
+        Ask students: "Right now, how confident do you feel about staying focused in class and handling peer distractions, attraction, or friend conflicts calmly?" (0 = Very hard, 10 = Very confident).
+      </div>
+      <div class="scale-grid" id="preScaleGrid"></div>
+      <div class="tally-bar">
+        <span><strong data-en="Recorded:" data-te="నమోదైనవి:">Recorded:</strong> <strong id="preCountLabel">0</strong> | <strong data-en="Mean:" data-te="సగటు:">Mean:</strong> <strong id="preMeanLive">—</strong></span>
+        <div>
+          <button type="button" class="btn-sm" onclick="undoScore('pre')">Undo</button>
+          <button type="button" class="btn-sm" onclick="resetScore('pre')">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: CLASSROOM FOCUS & DISTRACTION POLL + THOUGHT PARKING LOT -->
+    <section class="card" id="step2Card">
+      <div class="card-header">
+        <div>
+          <span class="step-pill" data-en="Activity 02 • Classroom Focus Lab" data-te="కృత్యం 02 • తరగతిలో ఏకాగ్రత ల్యాబ్">Activity 02 • Classroom Focus Lab</span>
+          <h2 data-en="What Pulls Your Attention Away in Class? (Live Chi-Square Poll)" data-te="తరగతిలో మీ ఏకాగ్రతను ఎక్కువగా దెబ్బతీసేది ఏమిటి?">What Pulls Your Attention Away in Class? (Live Chi-Square Poll)</h2>
+        </div>
+        <button type="button" class="btn-sm" onclick="resetDistractions()">Reset Poll</button>
+      </div>
+      <div class="cue-box"
+           data-en="Normalize that losing focus is not laziness—the brain drops attention when working memory gets crowded. Have students tap their #1 classroom focus blocker below."
+           data-te="ఏకాగ్రత తగ్గడం అంటే బద్ధకం కాదు—మనసులో చాలా ఆలోచనలు ఒకేసారి తిరగడం వల్ల అలా జరుగుతుంది. మీ ఏకాగ్రతను ఎక్కువగా ఆపే అంశాన్ని నొక్కండి.">
+        Normalize that losing focus is not laziness—the brain drops attention when working memory gets crowded. Have students tap their #1 classroom focus blocker below.
+      </div>
+      <div class="poll-grid" id="distractionGrid"></div>
+      <div class="tally-bar">
+        <span><strong data-en="Total Votes:" data-te="మొత్తం ఓట్లు:">Total Votes:</strong> <strong id="distTotalLabel">0</strong></span>
+      </div>
+
+      <div class="toolkit-row">
+        <div class="toolkit-card">
+          <h4 data-en="🅿️ Skill 1: The Thought Parking Lot" data-te="🅿️ నైపుణ్యం 1: ఆలోచనల పార్కింగ్ బాక్స్">🅿️ Skill 1: The Thought Parking Lot</h4>
+          <ul>
+            <li data-en="Draw a small box at the top-right corner of your rough notebook." data-te="మీ రఫ్ నోట్‌బుక్ కుడి పై మూలలో ఒక చిన్న బాక్స్ గీయండి.">Draw a small box at the top-right corner of your rough notebook.</li>
+            <li data-en="When a worry or stray thought pops up, write 2 words inside it ('parked for later') and look right back at the board." data-te="క్లాస్‌లో వేరే ఆలోచన వచ్చినప్పుడు దాన్ని 2 పదాల్లో ఆ బాక్స్‌లో రాసి, వెంటనే బోర్డు వైపు దృష్టి పెట్టండి.">When a worry or stray thought pops up, write 2 words inside it ("parked for later") and look right back at the board.</li>
+            <li data-en="10-Minute Anchor: Underline 1 keyword every 10 minutes to keep your brain active." data-te="ప్రతి 10 నిమిషాలకు ఒక ముఖ్య పదాన్ని అండర్‌లైన్ చేస్తూ ఉండండి.">10-Minute Anchor: Underline 1 keyword every 10 minutes to keep your brain active.</li>
+          </ul>
+        </div>
+        <div class="toolkit-card">
+          <h4 data-en="🔭 Skill 2: Attraction Self-Control ('Zoom Out 2 Years')" data-te="🔭 నైపుణ్యం 2: ఆకర్షణ & ఆత్మ నియంత్రణ ('2 ఏళ్ల తర్వాత ఆలోచించండి')">🔭 Skill 2: Attraction Self-Control ("Zoom Out 2 Years")</h4>
+          <ul>
+            <li data-en="Feeling flattered is a normal teenage brain response—no shame. Attraction is a feeling; Action is your choice." data-te="ఆకర్షణ కలగడం టీనేజ్ వయసులో సహజం. కానీ ఆ భావన ప్రకారం ప్రవర్తించాలా వద్దా అనేది పూర్తిగా మీ నిర్ణయం.">Feeling flattered is a normal teenage brain response—no shame. Attraction is a feeling; Action is your choice.</li>
+            <li data-en="Ask: 'Does this protect my studies, self-respect, and residential seat—or risk them?'" data-te="మిమ్మల్ని మీరు అడగండి: 'ఇది నా చదువుకు, ఆత్మగౌరవానికి రక్షణనిస్తుందా లేక నష్టం చేస్తుందా?'">Ask: "Does this protect my studies, self-respect, and residential seat—or risk them?"</li>
+            <li data-en="Calm Exit Line: 'I am focused on my studies, please don't follow or message me.' If it persists, tell the counsellor early." data-te="స్పష్టంగా చెప్పండి: 'నేను నా చదువుపై దృష్టి పెట్టాను, దయచేసి ఇబ్బంది పెట్టకండి.' కొనసాగితే వెంటనే కౌన్సెలర్‌కు చెప్పండి.">Calm Exit Line: "I am focused on my studies, please don't follow or message me." If it persists, tell the counsellor early.</li>
+          </ul>
+        </div>
+        <div class="toolkit-card">
+          <h4 data-en="⭕ Skill 3: Friend Betrayal & Circles of Trust" data-te="⭕ నైపుణ్యం 3: స్నేహితుల నమ్మకద్రోహం & నమ్మక వలయాలు">⭕ Skill 3: Friend Betrayal &amp; Circles of Trust</h4>
+          <ul>
+            <li data-en="24-Hour Cool-Down Rule: Never fight or take revenge on the same day while anger is hot." data-te="24 గంటల నియమం: కోపం వేడిగా ఉన్నప్పుడు అదే రోజు గొడవపడకండి లేదా ప్రతీకారం తీర్చుకోకండి.">24-Hour Cool-Down Rule: Never fight or take revenge on the same day while anger is hot.</li>
+            <li data-en="Use a calm I-Statement: 'I trusted you with that secret; when it spread, I felt hurt.'" data-te="ప్రశాంతంగా చెప్పండి: 'నిన్ను నమ్మి ఆ విషయం చెప్పాను, అది బయటకు వెళ్లడం నాకు బాధ కలిగించింది.'">Use a calm I-Statement: "I trusted you with that secret; when it spread, I felt hurt."</li>
+            <li data-en="Move them quietly from your Inner Trust Circle → Polite Distance. No drama needed to protect your peace." data-te="గొడవ లేకుండానే వారిని 'దగ్గరి నమ్మక వలయం' నుండి 'మర్యాదపూర్వక దూరం'లోకి మార్చండి.">Move them quietly from your Inner Trust Circle → Polite Distance. No drama needed to protect your peace.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: INTERACTIVE BOUNDARIES & SELF-CONTROL SCENARIO SORTER -->
+    <section class="card" id="step3Card">
+      <div class="card-header">
+        <div>
+          <span class="step-pill" data-en="Activity 03 • Real-Life Decision Game" data-te="కృత్యం 03 • నిజజీవిత నిర్ణయాల ఆట">Activity 03 • Real-Life Decision Game</span>
+          <h2 data-en="Protects My Goals & Peace vs. Drains Focus / Risky Reaction" data-te="నా లక్ష్యాన్ని కాపాడే నిర్ణయం vs. నష్టం కలిగించే ప్రతిస్పందన">Protects My Goals &amp; Peace vs. Drains Focus / Risky Reaction</h2>
+        </div>
+        <button type="button" class="btn-sm" onclick="resetScenarios()">Reset Cards</button>
+      </div>
+      <div class="cue-box"
+           data-en="Drag (or tap card → tap box) each real hostel/classroom response into the box that fits best. Discuss WHY each choice protects or harms a student's peace."
+           data-te="ప్రతి సందర్భాన్ని సరైన పెట్టెలోకి లాగండి (లేదా కార్డు నొక్కి, పెట్టె నొక్కండి). ఏ నిర్ణయం మన శాంతిని, చదువును కాపాడుతుందో చర్చించండి.">
+        Drag (or tap card → tap box) each real hostel/classroom response into the box that fits best. Discuss WHY each choice protects or harms a student's peace.
+      </div>
+      <div class="sort-pool" id="scenarioPool"></div>
+      <div class="buckets-grid">
+        <div class="bucket safe-choice" ondragover="allowDrop(event)" ondrop="dropScenario(event, 'wise')" onclick="bucketTap('wise')">
+          <h3><span data-en="🛡️ Protects My Goals & Peace" data-te="🛡️ నా లక్ష్యాన్ని & శాంతిని కాపాడుతుంది">🛡️ Protects My Goals &amp; Peace</span> <span id="wiseBadge">0</span></h3>
+          <div class="bucket-items" id="bucketWise"></div>
+        </div>
+        <div class="bucket risk-choice" ondragover="allowDrop(event)" ondrop="dropScenario(event, 'risk')" onclick="bucketTap('risk')">
+          <h3><span data-en="⚠️ Drains Focus / Creates Trouble" data-te="⚠️ ఏకాగ్రతను దెబ్బతీస్తుంది / సమస్య తెస్తుంది">⚠️ Drains Focus / Creates Trouble</span> <span id="riskBadge">0</span></h3>
+          <div class="bucket-items" id="bucketRisk"></div>
+        </div>
+      </div>
+      <div class="tally-bar" style="margin-top:14px;">
+        <span><strong data-en="Sorted:" data-te="పూర్తయినవి:">Sorted:</strong> <strong id="scenCountLabel">0 / 8</strong> | <strong data-en="Decision Mastery:" data-te="నిర్ణయ ఖచ్చితత్వం:">Decision Mastery:</strong> <strong id="scenAccuracyLabel">—</strong></span>
+      </div>
+    </section>
+
+    <!-- STEP 4: POST-SESSION CONFIDENCE & 3-TAP FEEDBACK -->
+    <section class="card" id="step4Card">
+      <div class="card-header">
+        <div>
+          <span class="step-pill" data-en="Activity 04 • Post-Session Check & Feedback" data-te="కృత్యం 04 • సెషన్ తర్వాత పరిశీలన & అభిప్రాయం">Activity 04 • Post-Session Check &amp; Feedback</span>
+          <h2 data-en="Post-Session Confidence Rating (0–10) & Student Feedback" data-te="సెషన్ తర్వాత మీ ఆత్మవిశ్వాస స్థాయి (0–10) & అభిప్రాయం">Post-Session Confidence Rating (0–10) &amp; Student Feedback</h2>
+        </div>
+      </div>
+      <p style="font-weight:700; margin-bottom:6px;" data-en="After learning these 3 tools, how confident do you feel now? (0 = Low, 10 = High Confidence):" data-te="ఈ 3 నైపుణ్యాలు నేర్చుకున్నాక ఇప్పుడు మీ ఆత్మవిశ్వాస స్థాయి ఎంత? (0 = తక్కువ, 10 = చాలా ఎక్కువ):">After learning these 3 tools, how confident do you feel now? (0 = Low, 10 = High Confidence):</p>
+      <div class="scale-grid" id="postScaleGrid"></div>
+      <div class="tally-bar">
+        <span><strong data-en="Post Responses:" data-te="నమోదైనవి:">Post Responses:</strong> <strong id="postCountLabel">0</strong> | <strong data-en="Mean:" data-te="సగటు:">Mean:</strong> <strong id="postMeanLive">—</strong></span>
+        <div>
+          <button type="button" class="btn-sm" onclick="undoScore('post')">Undo</button>
+          <button type="button" class="btn-sm" onclick="resetScore('post')">Clear</button>
+        </div>
+      </div>
+
+      <div style="margin-top:18px;">
+        <p style="font-weight:700; color:var(--primary);" data-en="3-Tap Student Acceptability Meter:" data-te="విద్యార్థుల అభిప్రాయం:">3-Tap Student Acceptability Meter:</p>
+        <div class="feedback-grid">
+          <button type="button" class="fb-btn" onclick="tapFeedback('safe')">
+            <span><strong data-en="😊 Felt Safe & Respected" data-te="😊 సురక్షితంగా, గౌరవంగా అనిపించింది">😊 Felt Safe &amp; Respected</strong></span>
+            <span class="fb-count" id="fbSafe">0</span>
+          </button>
+          <button type="button" class="fb-btn" onclick="tapFeedback('skill')">
+            <span><strong data-en="🛠️ Learned a Practical Strategy" data-te="🛠️ ఉపయోగకరమైన పరిష్కారం దొరికింది">🛠️ Learned a Practical Strategy</strong></span>
+            <span class="fb-count" id="fbSkill">0</span>
+          </button>
+          <button type="button" class="fb-btn" onclick="tapFeedback('more')">
+            <span><strong data-en="🌟 Want More Topic-Choice Sessions" data-te="🌟 ఇలాంటి సెషన్లు ఇంకా కావాలి">🌟 Want More Topic-Choice Sessions</strong></span>
+            <span class="fb-count" id="fbMore">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn-primary" onclick="declareAndSaveResults()" data-en="📊 Finish, Save to Vault & Declare Full Statistical Results" data-te="📊 సెషన్ పూర్తి చేసి గణాంక ఫలితాలను ప్రకటించండి">📊 Finish, Save to Vault &amp; Declare Full Statistical Results</button>
+        <button type="button" class="btn-secondary" onclick="exportCurrentCSV()">⬇️ Export CSV (R / jamovi)</button>
+      </div>
+    </section>
+
+    <!-- INSTANT STATISTICAL REPORT -->
+    <section class="card" id="reportSection">
+      <div class="print-only-header">
+        <h2 style="color:#1b4965; font-size:1.3rem;">MINDBRIDGE COUNSELLING LAB — MODULE 04 OUTCOME REPORT</h2>
+        <p id="printMetaLine" style="font-size:0.88rem; color:#334155;"></p>
+      </div>
+
+      <div class="alert-redflag" id="redFlagBox"></div>
+
+      <div class="vault-banner no-print">
+        <span>✅ Session automatically saved to this device's Local Session Vault (Zero PII).</span>
+        <a href="../dashboard.html" id="vaultDashBtn" class="btn-sm" style="text-decoration:none;">Open Multi-Batch Dashboard →</a>
+      </div>
+
+      <div class="card-header">
+        <div>
+          <span class="step-pill">MindBridge Statistical Engine v2.0</span>
+          <h2>Focus, Self-Control &amp; Boundaries — Statistical Outcome Report</h2>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-outline" onclick="window.print()">🖨️ Print / Save PDF</button>
+          <button type="button" class="btn-secondary" onclick="exportCurrentCSV()">⬇️ Download CSV</button>
+        </div>
+      </div>
+
+      <div id="reportMetaBanner" style="font-size:0.9rem; color:var(--muted); margin-bottom:10px;"></div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h4>1. Pre vs. Post Confidence Gain (Mean ± 1 SD)</h4>
+          <div id="chartErrorBars"></div>
+        </div>
+        <div class="chart-card">
+          <h4>2. Confidence Distribution Shift (0–10 Scale)</h4>
+          <div id="chartHistogram"></div>
+        </div>
+        <div class="chart-card">
+          <h4>3. Classroom Distraction Blockers (Chi-Square χ²)</h4>
+          <div id="chartDistractionChi"></div>
+        </div>
+        <div class="chart-card">
+          <h4>4. Boundary Decision Mastery Rate</h4>
+          <div id="chartMasteryDonut"></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.02rem; color:var(--primary); margin-top:14px;">Table 1: Comprehensive Descriptives (Mean, Median, Mode, SD, Variance &amp; IQR)</h3>
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Variable</th><th>N</th><th>Mean (M)</th><th>Median</th><th>Mode</th><th>SD</th><th>Variance (s²)</th><th>Min–Max (Range)</th><th>IQR</th>
+          </tr>
+        </thead>
+        <tbody id="descTableBody"></tbody>
+      </table>
+
+      <h3 style="font-size:1.02rem; color:var(--primary); margin-top:14px;">Table 2: Inferential Tests (Paired t-Test, 95% CI, Cohen's d &amp; Chi-Square χ²)</h3>
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Statistical Test</th><th>Statistic</th><th>df</th><th>p-value</th><th>Effect Size / 95% CI</th><th>Clinical Interpretation</th>
+          </tr>
+        </thead>
+        <tbody id="infTableBody"></tbody>
+      </table>
+
+      <div class="narrative-box" id="narrativeBox"></div>
+    </section>
+  </main>
+
+  <script src="../mindbridge-engine.js"></script>
+  <script>
+    if (!window.MindBridgeEngine) {
+      document.write('<script src="mindbridge-engine.js"><\/script>');
+    }
+  </script>
+  <script>
+    if (!window.location.pathname.includes("/worksheets/")) {
+      document.getElementById("backHomeLink").href = "index.html";
+      document.getElementById("dashLink").href = "dashboard.html";
+      document.getElementById("vaultDashBtn").href = "dashboard.html";
+    }
+
+    let lang = "en";
+    let cohort = "Girls";
+    let preScores = [];
+    let postScores = [];
+    let feedback = { safe: 0, skill: 0, more: 0 };
+    let currentSessionId = null;
+
+    const distractions = {
+      overthink: { en: "Worry / Overthinking", te: "ఆందోళన / అతిగా ఆలోచించడం", count: 0, color: "#6d28d9" },
+      peers:     { en: "Peer Talk / Noise", te: "పక్కవారి మాటలు / శబ్దం", count: 0, color: "#2563eb" },
+      fatigue:   { en: "Sleepiness / Low Energy", te: "నిద్రమత్తు / అలసట", count: 0, color: "#d97706" },
+      attraction:{ en: "Crush / Peer Attention", te: "ఆకర్షణ / ఇతరుల దృష్టి", count: 0, color: "#db2777" },
+      conflict:  { en: "Friend Hurt / Anger", te: "స్నేహితుల గొడవ / కోపం", count: 0, color: "#dc2626" }
+    };
+
+    const scenarioBank = [
+      { id: "s1", en: "Writing a stray thought in the 'Parking Lot' box and returning to the teacher's lesson", te: "వేరే ఆలోచనను 'పార్కింగ్ బాక్స్'లో రాసి తిరిగి పాఠంపై దృష్టి పెట్టడం", ans: "wise" },
+      { id: "s2", en: "Secretly passing notes back when a peer keeps trying to flirt during study hour", te: "చదువు సమయంలో ఎవరైనా ఫ్లర్ట్ చేస్తుంటే రహస్యంగా చీటీలు రాసి ఇవ్వడం", ans: "risk" },
+      { id: "s3", en: "Saying calmly: 'I'm focusing on my exams, please don't follow me' and walking away", te: "'నేను చదువుపై దృష్టి పెట్టాను, దయచేసి ఇబ్బంది పెట్టకండి' అని ప్రశాంతంగా వెళ్లిపోవడం", ans: "wise" },
+      { id: "s4", en: "Starting a loud hostel fight the same evening when a friend leaks your secret", te: "స్నేహితురాలు రహస్యం చెప్పేసిందని అదే సాయంత్రం హాస్టల్‌లో పెద్ద గొడవ చేయడం", ans: "risk" },
+      { id: "s5", en: "Waiting 24 hours to cool down, then moving an untrustworthy friend to 'Polite Distance'", te: "24 గంటలు ప్రశాంతపడి, నమ్మకం కోల్పోయిన స్నేహితుడిని 'మర్యాదపూర్వక దూరం'లో ఉంచడం", ans: "wise" },
+      { id: "s6", en: "Hiding persistent teasing out of fear of being blamed instead of informing the counsellor", te: "నన్నే తిడతారేమో అన్న భయంతో వేధింపులను కౌన్సెలర్‌కు చెప్పకుండా దాచడం", ans: "risk" },
+      { id: "s7", en: "Underlining 1 keyword every 10 minutes to stay awake and active during long classes", te: "క్లాస్‌లో ప్రతి 10 నిమిషాలకు ఒక ముఖ్య పదాన్ని అండర్‌లైన్ చేస్తూ ఏకాగ్రత నిలపడం", ans: "wise" },
+      { id: "s8", en: "Spreading a counter-rumour about a friend to get revenge after feeling betrayed", te: "నమ్మకద్రోహం చేసిన స్నేహితుడిపై ప్రతీకారంగా ఎదురు పుకార్లు పుట్టించడం", ans: "risk" }
+    ];
+
+    let sortedScenarios = [];
+    let selectedId = null;
+
+    function toggleGuide() { document.getElementById("guideDrawer").classList.toggle("open"); }
+
+    function toggleLanguage() {
+      lang = lang === "en" ? "te" : "en";
+      document.getElementById("langBtn").classList.toggle("lang-active", lang === "te");
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-te");
+      });
+      renderDistractions();
+      renderScenarios();
+    }
+
+    function setCohort(c) {
+      cohort = c;
+      ["Girls", "Boys", "Mixed"].forEach(k => document.getElementById("btn" + k).classList.toggle("active", k === c));
+    }
+
+    function renderScale(phase) {
+      const grid = document.getElementById(phase === "pre" ? "preScaleGrid" : "postScaleGrid");
+      const arr = phase === "pre" ? preScores : postScores;
+      grid.innerHTML = "";
+      for (let i = 0; i <= 10; i++) {
+        const cnt = arr.filter(v => v === i).length;
+        const tier = i <= 3 ? "tier-low" : (i <= 6 ? "tier-mid" : "tier-high");
+        const btn = document.createElement("div");
+        btn.className = `scale-btn ${tier}`;
+        btn.innerHTML = `<span class="scale-num">${i}</span><span class="scale-cnt">${cnt}</span>`;
+        btn.onclick = () => { arr.push(i); renderScale(phase); };
+        grid.appendChild(btn);
+      }
+      const d = MindBridgeEngine.descriptives(arr);
+      document.getElementById(phase === "pre" ? "preCountLabel" : "postCountLabel").textContent = d.n;
+      document.getElementById(phase === "pre" ? "preMeanLive" : "postMeanLive").textContent = d.n ? d.mean.toFixed(2) : "—";
+    }
+
+    function undoScore(p) { const a = p === "pre" ? preScores : postScores; if (a.length) a.pop(); renderScale(p); }
+    function resetScore(p) { if (p === "pre") preScores = []; else postScores = []; renderScale(p); }
+
+    function renderDistractions() {
+      const g = document.getElementById("distractionGrid");
+      g.innerHTML = "";
+      let total = 0;
+      Object.keys(distractions).forEach(k => {
+        const d = distractions[k]; total += d.count;
+        const card = document.createElement("div");
+        card.className = "poll-card";
+        card.onclick = () => { d.count++; renderDistractions(); };
+        card.innerHTML = `<strong>${lang === "en" ? d.en : d.te}</strong><span class="poll-badge" style="background:${d.color}">${d.count}</span>`;
+        g.appendChild(card);
+      });
+      document.getElementById("distTotalLabel").textContent = total;
+    }
+
+    function resetDistractions() { Object.keys(distractions).forEach(k => distractions[k].count = 0); renderDistractions(); }
+
+    function resetScenarios() { sortedScenarios = []; selectedId = null; renderScenarios(); }
+
+    function renderScenarios() {
+      const pool = document.getElementById("scenarioPool");
+      const wiseBox = document.getElementById("bucketWise");
+      const riskBox = document.getElementById("bucketRisk");
+      pool.innerHTML = ""; wiseBox.innerHTML = ""; riskBox.innerHTML = "";
+
+      scenarioBank.forEach(item => {
+        const txt = lang === "en" ? item.en : item.te;
+        const placed = sortedScenarios.find(s => s.id === item.id);
+        if (!placed) {
+          const chip = document.createElement("div");
+          chip.className = "scenario-chip" + (selectedId === item.id ? " selected" : "");
+          chip.textContent = txt;
+          chip.draggable = true;
+          chip.ondragstart = e => { e.dataTransfer.setData("text/plain", item.id); selectedId = item.id; };
+          chip.onclick = e => { e.stopPropagation(); selectedId = selectedId === item.id ? null : item.id; renderScenarios(); };
+          pool.appendChild(chip);
+        } else {
+          const pill = document.createElement("div");
+          pill.className = "sorted-pill " + (placed.correct ? "sorted-correct" : "sorted-wrong");
+          pill.textContent = `${placed.correct ? "✓" : "✕"} ${txt}`;
+          pill.onclick = e => { e.stopPropagation(); sortedScenarios = sortedScenarios.filter(s => s.id !== item.id); renderScenarios(); };
+          (placed.placed === "wise" ? wiseBox : riskBox).appendChild(pill);
+        }
+      });
+
+      const wCnt = sortedScenarios.filter(s => s.placed === "wise").length;
+      const rCnt = sortedScenarios.filter(s => s.placed === "risk").length;
+      const corr = sortedScenarios.filter(s => s.correct).length;
+      document.getElementById("wiseBadge").textContent = wCnt;
+      document.getElementById("riskBadge").textContent = rCnt;
+      document.getElementById("scenCountLabel").textContent = `${sortedScenarios.length} / ${scenarioBank.length}`;
+      document.getElementById("scenAccuracyLabel").textContent = sortedScenarios.length ? `${Math.round((corr / sortedScenarios.length) * 100)}% (${corr}/${sortedScenarios.length})` : "—";
+    }
+
+    function allowDrop(e) { e.preventDefault(); }
+    function dropScenario(e, b) { e.preventDefault(); const id = e.dataTransfer.getData("text/plain") || selectedId; if (id) assignScenario(id, b); }
+    function bucketTap(b) { if (selectedId) assignScenario(selectedId, b); }
+    function assignScenario(id, b) {
+      const item = scenarioBank.find(x => x.id === id);
+      if (!item) return;
+      sortedScenarios = sortedScenarios.filter(s => s.id !== id);
+      sortedScenarios.push({ id: item.id, ans: item.ans, placed: b, correct: item.ans === b });
+      selectedId = null;
+      renderScenarios();
+    }
+
+    function tapFeedback(k) {
+      feedback[k]++;
+      document.getElementById("fbSafe").textContent = feedback.safe;
+      document.getElementById("fbSkill").textContent = feedback.skill;
+      document.getElementById("fbMore").textContent = feedback.more;
+    }
+
+    function loadDemoData() {
+      preScores = [4,3,5,4,6,3,4,5,4,3,5,4,6,3,4,5,4,3,5,4,4,5,3,4,5,4,3,5];
+      postScores = [8,7,9,8,9,7,8,8,7,8,9,8,9,7,8,9,8,7,8,8,8,9,7,8,9,8,7,8];
+      distractions.overthink.count = 11; distractions.peers.count = 6; distractions.conflict.count = 5; distractions.attraction.count = 4; distractions.fatigue.count = 2;
+      feedback = { safe: 27, skill: 26, more: 28 };
+      document.getElementById("fbSafe").textContent = 27; document.getElementById("fbSkill").textContent = 26; document.getElementById("fbMore").textContent = 28;
+      renderScale("pre"); renderScale("post"); renderDistractions();
+      sortedScenarios = scenarioBank.map(item => ({ id: item.id, ans: item.ans, placed: item.ans, correct: true }));
+      renderScenarios();
+      declareAndSaveResults();
+    }
+
+    function declareAndSaveResults() {
+      if (preScores.length < 2) { alert("Please record at least 2 baseline ratings (or click 'Load Demo Batch')."); return; }
+      const E = MindBridgeEngine;
+      const schoolType = document.getElementById("schoolType").value;
+      const school = document.getElementById("schoolName").value || "EMRS, Gangaraju Madugula";
+      const grade = document.getElementById("classGrade").value;
+      const facilitator = document.getElementById("facilitatorName").value || "School Counsellor";
+      const dateStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+      const preD = E.descriptives(preScores);
+      const postD = E.descriptives(postScores);
+      const paired = E.pairedTTest(preScores, postScores, true); // Higher confidence is better
+
+      const distList = Object.values(distractions).map(d => ({ label: d.en, count: d.count, color: d.color })).sort((a, b) => b.count - a.count);
+      const chiRes = E.chiSquareGoodnessOfFit(distList.map(d => d.count));
+
+      const totS = sortedScenarios.length, corrS = sortedScenarios.filter(s => s.correct).length;
+      const masteryPct = totS ? (corrS / totS) * 100 : null;
+      const avgFb = preD.n ? Math.min(100, Math.round(((feedback.safe + feedback.skill + feedback.more) / (3 * preD.n)) * 100)) : 0;
+
+      // Red flag: low confidence <= 3 post-session
+      const lowPost = postScores.filter(v => v <= 3).length;
+      const rfBox = document.getElementById("redFlagBox");
+      if (lowPost > 0) {
+        rfBox.style.display = "block";
+        rfBox.innerHTML = `<strong>⚠️ Support Check-In Alert:</strong> ${lowPost} student(s) still rated confidence at <b>≤ 3/10</b> post-session. Offer a quiet private check-in after class to explore any ongoing harassment, bullying, or distress. Helplines: <b>Tele-MANAS 14416</b> | <b>Childline 1098</b>.`;
+      } else { rfBox.style.display = "none"; }
+
+      const metaText = `${school} (${schoolType}) | ${grade} — ${cohort} | Date: ${dateStr} | Facilitator: ${facilitator}`;
+      document.getElementById("reportMetaBanner").textContent = metaText;
+      document.getElementById("printMetaLine").textContent = metaText;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Batch Sample</div><div class="kpi-val">N = ${preD.n}</div><div class="kpi-sub">${grade} • ${cohort}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Pre Confidence</div><div class="kpi-val">${preD.mean.toFixed(2)} ± ${preD.sd.toFixed(2)}</div><div class="kpi-sub">Median: ${preD.median.toFixed(1)} | Mode: ${preD.mode.label}</div></div>
+        <div class="kpi-card ${paired && paired.meanDiff > 0 ? 'good' : ''}"><div class="kpi-label">Post Confidence</div><div class="kpi-val">${postD.n ? postD.mean.toFixed(2) + " ± " + postD.sd.toFixed(2) : "Pending"}</div><div class="kpi-sub">${paired ? `+${paired.meanDiff.toFixed(2)} gain (${paired.improvedPct.toFixed(0)}% improved)` : "Complete Step 4"}</div></div>
+        <div class="kpi-card ${paired && paired.p < 0.05 ? 'good' : ''}"><div class="kpi-label">Paired t-Test</div><div class="kpi-val">${paired ? "p " + E.formatP(paired.p) : "—"}</div><div class="kpi-sub">${paired ? `d = ${paired.cohenD.toFixed(2)} (${paired.effectLabel})` : "—"}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Acceptability</div><div class="kpi-val">${avgFb ? avgFb + "%" : "—"}</div><div class="kpi-sub">Safe: ${feedback.safe} | Skill: ${feedback.skill} | More: ${feedback.more}</div></div>
+      `;
+
+      E.drawPrePostErrorBarChart(document.getElementById("chartErrorBars"), preD, postD, { preLabel: "Pre-Confidence", postLabel: "Post-Confidence", preColor: "#d97706", postColor: "#15803d" });
+      E.drawDistributionHistogram(document.getElementById("chartHistogram"), preScores, postScores, { preColor: "#d97706", postColor: "#15803d" });
+      E.drawChiSquareBarChart(document.getElementById("chartDistractionChi"), distList, chiRes);
+      E.drawDonutChart(document.getElementById("chartMasteryDonut"), masteryPct || 0, "Wise Boundary", "Needs Review", corrS, totS - corrS);
+
+      const fmtRow = (label, d) => d.n ? `<tr><td><strong>${label}</strong></td><td>${d.n}</td><td>${d.mean.toFixed(2)}</td><td>${d.median.toFixed(2)}</td><td>${d.mode.label}</td><td>${d.sd.toFixed(2)}</td><td>${d.variance.toFixed(2)}</td><td>${d.min}–${d.max} (${d.range})</td><td>${d.iqr.toFixed(2)}</td></tr>` : "";
+      document.getElementById("descTableBody").innerHTML = fmtRow("Pre-Session Confidence (0–10)", preD) + fmtRow("Post-Session Confidence (0–10)", postD);
+
+      let inf = "";
+      if (paired) {
+        inf += `<tr><td><strong>Paired-Samples t-Test (Confidence Gain)</strong></td><td>t = ${paired.t.toFixed(2)}</td><td>${paired.df}</td><td>${E.formatP(paired.p)}</td><td>d = ${paired.cohenD.toFixed(2)} | 95% CI [${paired.ciLow.toFixed(2)}, ${paired.ciHigh.toFixed(2)}]</td><td>${paired.p < 0.05 ? "Statistically Significant Gain (" + paired.effectLabel + ")" : "Not statistically significant"}</td></tr>`;
+      }
+      if (chiRes) {
+        inf += `<tr><td><strong>Chi-Square Goodness-of-Fit (Distractions)</strong></td><td>χ² = ${chiRes.chi2.toFixed(2)}</td><td>${chiRes.df}</td><td>${E.formatP(chiRes.p)}</td><td>Expected = ${chiRes.expected.toFixed(1)} (Total = ${chiRes.total})</td><td>${chiRes.significant ? "Primary blocker: " + distList[0].label : "Evenly distributed across blockers"}</td></tr>`;
+      }
+      document.getElementById("infTableBody").innerHTML = inf;
+
+      let nar = `<h4>Automated Session Interpretation (Student-Needs Intervention Report)</h4><p>`;
+      nar += `A student-co-designed group session (<b>Module 04: Focus, Self-Control &amp; Friendship Boundaries</b>) was facilitated with <b>${grade} (${cohort} Cohort, N = ${preD.n})</b> at <b>${school}</b>. `;
+      if (paired) {
+        nar += `Self-rated confidence in managing classroom focus, attraction boundaries, and peer conflict rose from <i>M</i> = ${preD.mean.toFixed(2)} (<i>SD</i> = ${preD.sd.toFixed(2)}) to <i>M</i> = ${postD.mean.toFixed(2)} (<i>SD</i> = ${postD.sd.toFixed(2)}), a statistically ${paired.p < 0.05 ? "significant" : "observed"} gain of <b>+${paired.meanDiff.toFixed(2)} points</b> (95% CI [${paired.ciLow.toFixed(2)}, ${paired.ciHigh.toFixed(2)}]), <i>t</i>(${paired.df}) = ${paired.t.toFixed(2)}, <i>p</i> ${E.formatP(paired.p)}, Cohen's <i>d</i> = ${paired.cohenD.toFixed(2)}. `;
+      }
+      if (chiRes) {
+        nar += `The leading classroom focus barrier was <b>${distList[0].label} (${distList[0].count} votes)</b>, χ²(${chiRes.df}) = ${chiRes.chi2.toFixed(2)}, <i>p</i> ${E.formatP(chiRes.p)}. `;
+      }
+      if (masteryPct !== null) nar += `Boundary scenario decision mastery reached <b>${Math.round(masteryPct)}% (${corrS}/${totS})</b>.`;
+      nar += `</p>`;
+      document.getElementById("narrativeBox").innerHTML = nar;
+
+      const saveRes = E.saveSession({
+        id: currentSessionId || undefined,
+        moduleId: "04_focus_boundaries_trust",
+        moduleName: "04 — Focus, Self-Control & Boundaries",
+        higherIsBetter: true,
+        schoolType, school, classGrade: grade, genderCohort: cohort, facilitator,
+        dateISO: new Date().toISOString().slice(0, 10),
+        preScores: [...preScores], postScores: [...postScores],
+        categories: distList, masteryPct, feedback: { ...feedback }
+      });
+      if (saveRes.ok) currentSessionId = saveRes.id;
+
+      const sec = document.getElementById("reportSection");
+      sec.style.display = "block";
+      sec.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function exportCurrentCSV() {
+      const school = (document.getElementById("schoolName").value || "EMRS").replace(/,/g, " ");
+      const schoolType = document.getElementById("schoolType").value.replace(/,/g, " ");
+      const grade = document.getElementById("classGrade").value;
+      const dateISO = new Date().toISOString().slice(0, 10);
+      const n = Math.max(preScores.length, postScores.length, 1);
+      const totS = sortedScenarios.length, corrS = sortedScenarios.filter(s => s.correct).length;
+      const masteryPct = totS ? Math.round((corrS / totS) * 100) : "";
+
+      let csv = "session_date,school_type,school,module,class_grade,gender_cohort,student_index,pre_score,post_score,change_score,mastery_pct\n";
+      for (let i = 0; i < n; i++) {
+        const pre = preScores[i] !== undefined ? preScores[i] : "";
+        const post = postScores[i] !== undefined ? postScores[i] : "";
+        const diff = (pre !== "" && post !== "") ? (post - pre) : "";
+        csv += `${dateISO},"${schoolType}","${school}",04_Focus_Boundaries_Trust,"${grade}",${cohort},${i+1},${pre},${post},${diff},${masteryPct}\n`;
+      }
+      MindBridgeEngine.triggerDownload(new Blob([csv], { type: "text/csv;charset=utf-8;" }), `MindBridge_FocusBoundaries_${grade.replace(/\s+/g,"")}_${cohort}_${dateISO}.csv`);
+    }
+
+    renderScale("pre"); renderScale("post"); renderDistractions(); resetScenarios();
+  </script>
+  <!-- OPTIONAL GOATCOUNTER ANALYTICS: Uncomment and replace YOUR-CODE -->
+  <!-- <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> -->
+</body>
+</html>

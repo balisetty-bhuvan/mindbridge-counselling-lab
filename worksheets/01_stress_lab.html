@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 — Stress Lab | MindBridge Counselling Lab</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3fa;
+      --primary: #1b4965;
+      --primary-light: #2c6e91;
+      --accent: #008080;
+      --accent-soft: #e0f2f1;
+      --warm: #d97706;
+      --warm-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 64px;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #1b4965 0%, #0f3a52 100%);
+      color: #fff;
+      padding: 13px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.16);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-pill {
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .nav-pill:hover { background: rgba(255,255,255,0.28); }
+    .nav-pill.lang-active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+    .topbar-title h1 { font-size: 1.15rem; font-weight: 800; }
+    .topbar-title p { font-size: 0.78rem; opacity: 0.88; }
+
+    .container { max-width: 1100px; margin: 22px auto; padding: 0 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--surface-alt);
+      padding-bottom: 10px;
+    }
+    .step-pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+    .card-header h2 { font-size: 1.26rem; color: var(--primary); }
+    .cue-box {
+      background: var(--warm-soft);
+      border-left: 4px solid var(--warm);
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+      color: #78350f;
+    }
+
+    /* Collapsible Clinical Validity Drawer */
+    .guide-drawer {
+      display: none;
+      background: #f0f9ff;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+    .guide-drawer.open { display: block; }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .guide-box {
+      background: #fff;
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .guide-box h4 { color: var(--primary); font-size: 0.92rem; margin-bottom: 5px; }
+
+    /* Setup Grid */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 13px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.94rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .cohort-toggle { display: flex; gap: 8px; }
+    .cohort-btn {
+      flex: 1;
+      padding: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .cohort-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* SUDS Touch Buttons */
+    .suds-grid {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 7px;
+      margin: 14px 0;
+    }
+    @media (max-width: 740px) { .suds-grid { grid-template-columns: repeat(6, 1fr); } }
+    .suds-btn {
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 4px;
+      text-align: center;
+      cursor: pointer;
+      background: #fff;
+      user-select: none;
+      transition: transform 0.1s;
+    }
+    .suds-btn:active { transform: scale(0.94); }
+    .suds-num { font-size: 1.25rem; font-weight: 800; display: block; }
+    .suds-cnt {
+      display: inline-block;
+      margin-top: 4px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .suds-low { border-color: #86efac; background: #f0fdf4; }
+    .suds-mid { border-color: #fde047; background: #fefce8; }
+    .suds-high { border-color: #fca5a5; background: #fef2f2; }
+
+    .tally-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-alt);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    .btn-sm {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.84rem;
+      color: var(--primary);
+    }
+    .btn-sm:hover { background: #e2e8f0; }
+
+    /* Body Map */
+    .bodymap-wrap {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    @media (max-width: 720px) { .bodymap-wrap { grid-template-columns: 1fr; } }
+    .svg-box { background: var(--surface-alt); border-radius: 14px; padding: 14px; text-align: center; }
+    .body-zone { cursor: pointer; transition: opacity 0.15s; }
+    .body-zone:hover { opacity: 0.8; }
+    .zone-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; }
+    .zone-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      user-select: none;
+    }
+    .zone-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .zone-card strong { display: block; font-size: 0.98rem; color: var(--primary); }
+    .zone-card span { font-size: 0.8rem; color: var(--muted); }
+    .zone-badge {
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.08rem;
+      min-width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Drag & Drop Control Sorting */
+    .sort-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+      background: var(--surface-alt);
+      border-radius: 12px;
+      min-height: 74px;
+      margin-bottom: 16px;
+    }
+    .stressor-chip {
+      background: #fff;
+      border: 2px solid var(--primary-light);
+      color: var(--primary);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .stressor-chip.selected { background: var(--warm); color: #fff; border-color: var(--warm); transform: scale(1.04); }
+    .buckets-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 680px) { .buckets-grid { grid-template-columns: 1fr; } }
+    .bucket {
+      border: 2.5px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 170px;
+      cursor: pointer;
+    }
+    .bucket.in-control { background: #f0fdf4; border-color: #22c55e; }
+    .bucket.out-control { background: #fef2f2; border-color: #ef4444; }
+    .bucket h3 { font-size: 1.02rem; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .bucket-items { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .sorted-pill {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sorted-correct { background: var(--success-soft); color: var(--success); border: 1px solid #86efac; }
+    .sorted-wrong { background: var(--danger-soft); color: var(--danger); border: 1px solid #fca5a5; }
+
+    /* Breathing Pacer */
+    .pacer-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: linear-gradient(135deg, #1b4965, #008080);
+      color: #fff;
+      padding: 18px 22px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+    .pacer-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      border: 3px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-align: center;
+      white-space: pre-line;
+      transition: transform 3.8s ease-in-out;
+    }
+    .pacer-circle.inhale { transform: scale(1.2); background: rgba(255,255,255,0.34); }
+    .pacer-circle.exhale { transform: scale(0.9); background: rgba(255,255,255,0.14); }
+
+    /* 3-Tap Feedback Meter */
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .fb-btn {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      user-select: none;
+    }
+    .fb-btn:hover { border-color: var(--primary); background: var(--surface-alt); }
+    .fb-count {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Action Bar */
+    .action-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(27,73,101,0.25);
+    }
+    .btn-secondary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Report Section */
+    #reportSection { display: none; border: 2px solid var(--primary); }
+    .alert-redflag {
+      display: none;
+      background: #fef2f2;
+      border: 2px solid #dc2626;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      color: #991b1b;
+    }
+    .vault-banner {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .kpi-card {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 14px;
+      border-left: 4px solid var(--primary);
+    }
+    .kpi-card.good { border-left-color: var(--success); background: #f0fdf4; }
+    .kpi-label { font-size: 0.74rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font-size: 1.4rem; font-weight: 800; color: var(--primary); margin: 3px 0; }
+    .kpi-sub { font-size: 0.8rem; color: var(--text); }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .chart-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+    }
+    .chart-card h4 { font-size: 0.94rem; color: var(--primary); margin-bottom: 8px; }
+
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 0.88rem;
+      overflow-x: auto;
+      display: block;
+    }
+    .stats-table th, .stats-table td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .stats-table th { background: var(--primary); color: #fff; font-weight: 700; }
+    .stats-table tr:nth-child(even) { background: #f8fafc; }
+
+    .narrative-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .narrative-box h4 { color: var(--primary); margin-bottom: 6px; }
+    .print-only-header { display: none; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .topbar, .no-print, .action-bar, .guide-drawer { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #94a3b8; }
+      #setupCard, #step1Card, #step2Card, #step3Card, #step4Card { display: none !important; }
+      #reportSection { display: block !important; border: none; padding: 0; }
+      .print-only-header { display: block; border-bottom: 2px solid #1b4965; padding-bottom: 10px; margin-bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <a href="../index.html" id="backHomeLink" class="nav-pill">← Home</a>
+      <div class="topbar-title">
+        <h1 data-en="Module 01: Stress Lab" data-te="మాడ్యూల్ 01: ఒత్తిడి నియంత్రణ ల్యాబ్ (Stress Lab)">Module 01: Stress Lab</h1>
+        <p data-en="MindBridge Counselling Lab • Full Statistical Engine & Local Vault" data-te="మైండ్‌బ్రిడ్జ్ కౌన్సెలింగ్ ల్యాబ్ • స్మార్ట్‌బోర్డ్ & గణాంక విశ్లేషణ">MindBridge Counselling Lab • Full Statistical Engine &amp; Local Vault</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="nav-pill" onclick="toggleGuide()">📘 <span data-en="Validity & Guide" data-te="మార్గదర్శి">Validity &amp; Guide</span></button>
+      <button type="button" class="nav-pill" id="langBtn" onclick="toggleLanguage()">తెలుగు / EN</button>
+      <button type="button" class="nav-pill" onclick="MindBridgeEngine.toggleFullscreen()">⛶ <span data-en="Smartboard" data-te="ఫుల్ స్క్రీన్">Smartboard</span></button>
+      <a href="../dashboard.html" id="dashLink" class="nav-pill">📂 <span data-en="Vault" data-te="రికార్డులు">Vault</span></a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- COLLAPSIBLE FACILITATOR & CLINICAL VALIDITY DRAWER -->
+    <section class="guide-drawer no-print" id="guideDrawer">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:var(--primary); font-size:1rem;">Clinical Validity, 40-Minute Pacing &amp; Ethical Guardrails</strong>
+        <button type="button" class="btn-sm" onclick="toggleGuide()">Close ✕</button>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-box">
+          <h4>Theoretical &amp; Policy Basis</h4>
+          <p>Grounded in Wolpe's <b>SUDS (0–10)</b>, Somatic Stress Awareness, Rotter's <b>Locus of Control</b>, and paced autonomic breathing. Aligned with <b>NEP 2020</b> &amp; <b>NCERT Manodarpan</b>.</p>
+        </div>
+        <div class="guide-box">
+          <h4>40-Minute Classroom Pacing</h4>
+          <p><b>0–6 min:</b> Pre-SUDS Check-In<br><b>6–15 min:</b> Body Mapping<br><b>15–27 min:</b> Control Sorting Game<br><b>27–33 min:</b> 4–4–6 Breathing Reset<br><b>33–40 min:</b> Post-SUDS, Feedback &amp; Live Results</p>
+        </div>
+        <div class="guide-box">
+          <h4>Zero-PII Ethics &amp; Safety Protocol</h4>
+          <p>Records zero student names or roll numbers (DPDP Act 2023 compliant). Any post-session score <b>≥ 8/10</b> triggers a counsellor 1-on-1 check-in alert. Helplines: <b>Tele-MANAS 14416</b> | <b>Childline 1098</b>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETUP CARD -->
+    <section class="card" id="setupCard">
+      <div class="card-header">
+        <div>
+          <span class="step-pill" data-en="Facilitator Setup" data-te="సెషన్ వివరాలు">Facilitator Setup</span>
+          <h2 data-en="School Context & Classroom Batch" data-te="పాఠశాల & తరగతి వివరాలు">School Context &amp; Classroom Batch</h2>
+        </div>
+        <button class="btn-sm" type="button" onclick="loadSampleBatch()">⚡ Load Demo Batch (N=30)</button>
+      </div>
+      <div class="meta-grid">
+        <div class="field">
+          <label data-en="School Category" data-te="పాఠశాల రకం">School Category</label>
+          <select id="schoolType">
+            <option value="EMRS / Central Residential">EMRS / Central Residential</option>
+            <option value="AP Residential (APREIS / Gurukulam)">AP Residential (APREIS / Gurukulam)</option>
+            <option value="Central Day School (KVS / CBSE)">Central Day School (KVS / CBSE)</option>
+            <option value="State Govt. / ZPHS">State Govt. / ZPHS</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-en="School Name" data-te="పాఠశాల పేరు">School Name</label>
+          <input type="text" id="schoolName" value="EMRS, Gangaraju Madugula" />
+        </div>
+        <div class="field">
+          <label data-en="Class / Grade" data-te="తరగతి">Class / Grade</label>
+          <select id="classGrade">
+            <option value="Class 6">Class 6</option>
+            <option value="Class 7">Class 7</option>
+            <option value="Class 8">Class 8</option>
+            <option value="Class 9" selected>Class 9</option>
+            <option value="Class 10">Class 10</option>
+            <option value="Class 11">Class 11</option>
+            <option value="Class 12">Class 12</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-en="Cohort" data-te="విద్యార్థుల గ్రూప్">Cohort</label>
+          <div class="cohort-toggle">
+            <button type="button" class="cohort-btn active" id="btnBoys" onclick="setCohort('Boys')" data-en="Boys" data-te="బాలురు">Boys</button>
+            <button type="button" class="cohort-btn" id="btnGirls" onclick="setCohort('Girls')" data-en="Girls" data-te="బాలికలు">Girls</button>
+            <button type="button" class="cohort-btn" id="btnMixed" onclick="setCohort('Mixed')" data-en="Mixed" data-te="మిశ్రమం">Mixed</button>
+          </div>
+        </div>
+        <div class="field">
+          <label data-en="Counsellor / Facilitator" data-te="కౌన్సెలర్ పేరు">Counsellor / Facilitator</label>
+          <input type="text" id="facilitatorName" value="B. Bhuvan, School Counsellor" />
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1: PRE-SESSION SUDS -->
+    <section class="card" id="step1Card">
+      <div class="card-header">
+        <div>
+          <span class="step-pill" data-en="Activity 01 • Baseline Thermometer" data-te="కృత్యం 01 • ప్రారంభ ఒత్తిడి స్థాయి">Activity 01 • Baseline Thermometer</span>
+          <h2 data-en="Pre-Session Stress Check-In (SUDS 0–10)" data-te="సెషన్ ముందు ఒత్తిడి స్థాయి (0 = ప్రశాంతం, 10 = అధిక ఒత్తిడి)">Pre-Session Stress Check-In (SUDS 0–10)</h2>
+        </div>
+      </div>
+      <div class="cue-box" id="cueStep1"
+           data-en="Ask students to rate how tense, worried, or angry their mind feels right now from 0 (completely calm) to 10 (maximum stress). Tap each score to tally student responses."
+           data-te="ప్రస్తుతం మీ మనసులో ఉన్న ఒత్తిడి లేదా కోపాన్ని 0 (పూర్తిగా ప్రశాంతం) నుండి 10 (చాలా ఎక్కువ ఒత్తిడి) మధ్య చెప్పండి. ప్రతి విద్యార్థి సమాధానానికి సంఖ్యను నొక్కండి.">
+        Ask students to rate how tense, worried, or angry their mind feels right now from 0 (completely calm) to 10 (maximum stress). Tap each score to tally student responses.
+      </div>
+      <div class="suds-grid" id="preSudsGrid"></div>
+      <div class="tally-bar">
+        <span><strong data-en="Recorded:" data-te="నమోదైనవి:">Recorded:</strong> <strong id="preCountLabel">0</strong> | <strong data-en="Mean:" data-te="సగటు:">Mean:</strong> <strong id="preMeanLive">—</strong> | <strong data-en="Median:" data-te="మధ్యగతం:">Median:</strong> <strong id="preMedLive">—</strong></span>
+        <div>
+          <button type="button" class="btn-sm" onclick="undoSuds('pre')">Undo</button>
+          <button type="button" class="btn-sm" onclick="resetSuds('pre')">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: SOMATIC BODY MAPPING -->
+    <section class="card" id="step2Card">
+      <div class="card-header">
+        <div>
+          <span class="step-pill" data-en="Activity 02 • Somatic Awareness" data-te="కృత్యం 02 • శరీర సంకేతాలు">Activity 02 • Somatic Awareness</span>
+          <h2 data-en="Stress Body Mapping (Live Tap Counter & Chi-Square)" data-te="శరీరంలో ఒత్తిడి ఎక్కడ అనిపిస్తుంది? (Body Map)">Stress Body Mapping (Live Tap Counter &amp; Chi-Square)</h2>
+        </div>
+      </div>
+      <div class="cue-box"
+           data-en="Before our mind names stress, our body sends warning signals. Invite students to tap the body zone where they feel tension most during exams, hostel life, or conflicts."
+           data-te="మనసు గుర్తించకముందే మన శరీరం ఒత్తిడి సంకేతాలను ఇస్తుంది. పరీక్షలు లేదా ఒత్తిడి సమయంలో శరీరంలో ఎక్కడ ఎక్కువ ఇబ్బందిగా అనిపిస్తుందో అక్కడ నొక్కండి.">
+        Before our mind names stress, our body sends warning signals. Invite students to tap the body zone where they feel tension most during exams, hostel life, or conflicts.
+      </div>
+      <div class="bodymap-wrap">
+        <div class="svg-box">
+          <svg viewBox="0 0 220 340" width="210" height="310" aria-label="Interactive Body Map">
+            <circle class="body-zone" cx="110" cy="44" r="28" fill="#93c5fd" stroke="#1b4965" stroke-width="2.5" onclick="tapZone('head')"/>
+            <text x="110" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" pointer-events="none">HEAD</text>
+            <rect class="body-zone" x="62" y="78" width="96" height="34" rx="14" fill="#fcd34d" stroke="#1b4965" stroke-width="2.5" onclick="tapZone('shoulders')"/>
+            <text x="110" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" pointer-events="none">SHOULDERS</text>
+            <rect class="body-zone" x="72" y="118" width="76" height="52" rx="12" fill="#fca5a5" stroke="#1b4965" stroke-width="2.5" onclick="tapZone('chest')"/>
+            <text x="110" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" pointer-events="none">CHEST</text>
+            <rect class="body-zone" x="76" y="176" width="68" height="52" rx="12" fill="#fdba74" stroke="#1b4965" stroke-width="2.5" onclick="tapZone('stomach')"/>
+            <text x="110" y="206" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" pointer-events="none">STOMACH</text>
+            <rect class="body-zone" x="38" y="116" width="26" height="104" rx="12" fill="#a7f3d0" stroke="#1b4965" stroke-width="2" onclick="tapZone('limbs')"/>
+            <rect class="body-zone" x="156" y="116" width="26" height="104" rx="12" fill="#a7f3d0" stroke="#1b4965" stroke-width="2" onclick="tapZone('limbs')"/>
+            <rect class="body-zone" x="78" y="236" width="26" height="92" rx="12" fill="#a7f3d0" stroke="#1b4965" stroke-width="2.5" onclick="tapZone('limbs')"/>
+            <rect class="body-zone" x="116" y="236" width="26" height="92" rx="12" fill="#a7f3d0" stroke="#1b4965" stroke-width="2.5" onclick="tapZone('limbs')"/>
+            <text x="110" y="285" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a" pointer-events="none">HANDS / LEGS</text>
+          </svg>
+        </div>
+        <div>
+          <div class="zone-cards" id="zoneCards"></div>
+          <div class="tally-bar" style="margin-top:12px;">
+            <span><strong data-en="Total Signals:" data-te="మొత్తం సంకేతాలు:">Total Signals:</strong> <strong id="zoneTotalLabel">0</strong></span>
+            <button type="button" class="btn-sm" onclick="resetZones()">Reset Map</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: LOCUS OF CONTROL SORTING -->
+    <section class="card" id="step3Card">
+      <div class="card-header">
+        <div>
+          <span class="step-pill" data-en="Activity 03 • Cognitive Reframing" data-te="కృత్యం 03 • ఆలోచనల నియంత్రణ">Activity 03 • Cognitive Reframing</span>
+          <h2 data-en="In My Control vs. Out of My Control" data-te="నా నియంత్రణలో ఉన్నవి vs. నా నియంత్రణలో లేనివి">In My Control vs. Out of My Control</h2>
+        </div>
+        <button type="button" class="btn-sm" onclick="resetSortGame()">Reset Cards</button>
+      </div>
+      <div class="cue-box"
+           data-en="Drag each card into the green or red box—or tap a card first and then tap a box. Focus on separating what you can act on from what you must let go."
+           data-te="ప్రతి కార్డును ఆకుపచ్చ లేదా ఎరుపు పెట్టెలోకి లాగండి—లేదా ముందుగా కార్డును నొక్కి, ఆపై తగిన పెట్టెను నొక్కండి.">
+        Drag each card into the green or red box—or tap a card first and then tap a box. Focus on separating what you can act on from what you must let go.
+      </div>
+      <div class="sort-pool" id="stressorPool"></div>
+      <div class="buckets-grid">
+        <div class="bucket in-control" ondragover="allowDrop(event)" ondrop="dropCard(event, 'in')" onclick="bucketTap('in')">
+          <h3><span data-en="✅ In My Control (Act On It)" data-te="✅ నా నియంత్రణలో ఉన్నవి (నేను మార్చగలవి)">✅ In My Control (Act On It)</span> <span id="inCountBadge">0</span></h3>
+          <div class="bucket-items" id="bucketInItems"></div>
+        </div>
+        <div class="bucket out-control" ondragover="allowDrop(event)" ondrop="dropCard(event, 'out')" onclick="bucketTap('out')">
+          <h3><span data-en="🛑 Out of My Control (Let Go)" data-te="🛑 నా నియంత్రణలో లేనివి (వదిలేయాల్సినవి)">🛑 Out of My Control (Let Go)</span> <span id="outCountBadge">0</span></h3>
+          <div class="bucket-items" id="bucketOutItems"></div>
+        </div>
+      </div>
+      <div class="tally-bar" style="margin-top:14px;">
+        <span><strong data-en="Sorted:" data-te="పూర్తయినవి:">Sorted:</strong> <strong id="sortedCountLabel">0 / 8</strong> | <strong data-en="Mastery:" data-te="ఖచ్చితత్వం:">Mastery:</strong> <strong id="controlAccuracyLabel">—</strong></span>
+      </div>
+    </section>
+
+    <!-- STEP 4: RESET, POST-SUDS & 3-TAP FEEDBACK -->
+    <section class="card" id="step4Card">
+      <div class="card-header">
+        <div>
+          <span class="step-pill" data-en="Activity 04 • Regulation, Post-Check & Feedback" data-te="కృత్యం 04 • శ్వాస వ్యాయామం & సెషన్ తర్వాత పరిశీలన">Activity 04 • Regulation, Post-Check &amp; Feedback</span>
+          <h2 data-en="60-Second Reset, Post-SUDS & Student Feedback" data-te="ప్రశాంత శ్వాస, సెషన్ తర్వాత ఒత్తిడి స్థాయి & అభిప్రాయం">60-Second Reset, Post-SUDS &amp; Student Feedback</h2>
+        </div>
+      </div>
+
+      <div class="pacer-box">
+        <div>
+          <h3 style="font-size:1.08rem; margin-bottom:4px;" data-en="Guided 4–4–6 Calm Breathing Reset" data-te="4–4–6 ప్రశాంత శ్వాస వ్యాయామం">Guided 4–4–6 Calm Breathing Reset</h3>
+          <p style="font-size:0.88rem; opacity:0.92;" id="pacerInstruction" data-en="Tap Start to guide 3 slow cycles before the final check-out." data-te="ముగింపు పరిశీలన ముందు 3 సార్లు నెమ్మదిగా శ్వాస తీసుకోవడానికి Start నొక్కండి.">Tap Start to guide 3 slow cycles before the final check-out.</p>
+          <button type="button" class="btn-sm" style="margin-top:10px;" onclick="toggleBreathing()">Start / Stop Pacer</button>
+        </div>
+        <div class="pacer-circle" id="pacerCircle">READY</div>
+      </div>
+
+      <p style="font-weight:700; margin-bottom:6px;" data-en="Post-Session Stress Check-Out (0 = Calm, 10 = High Stress):" data-te="సెషన్ తర్వాత మీ ఒత్తిడి స్థాయి ఎంత? (0 = ప్రశాంతం, 10 = ఎక్కువ ఒత్తిడి):">Post-Session Stress Check-Out (0 = Calm, 10 = High Stress):</p>
+      <div class="suds-grid" id="postSudsGrid"></div>
+      <div class="tally-bar">
+        <span><strong data-en="Post Responses:" data-te="నమోదైనవి:">Post Responses:</strong> <strong id="postCountLabel">0</strong> | <strong data-en="Mean:" data-te="సగటు:">Mean:</strong> <strong id="postMeanLive">—</strong></span>
+        <div>
+          <button type="button" class="btn-sm" onclick="undoSuds('post')">Undo</button>
+          <button type="button" class="btn-sm" onclick="resetSuds('post')">Clear</button>
+        </div>
+      </div>
+
+      <div style="margin-top:18px;">
+        <p style="font-weight:700; color:var(--primary);" data-en="3-Tap Student Acceptability Meter (Quick Show of Hands):" data-te="విద్యార్థుల అభిప్రాయం (చేతులు ఎత్తి సంఖ్యను నొక్కండి):">3-Tap Student Acceptability Meter (Quick Show of Hands):</p>
+        <div class="feedback-grid">
+          <button type="button" class="fb-btn" onclick="tapFeedback('safe')">
+            <span><strong data-en="😊 Felt Safe & Enjoyable" data-te="😊 సురక్షితంగా, సరదాగా అనిపించింది">😊 Felt Safe &amp; Enjoyable</strong></span>
+            <span class="fb-count" id="fbSafe">0</span>
+          </button>
+          <button type="button" class="fb-btn" onclick="tapFeedback('skill')">
+            <span><strong data-en="🛠️ Learned 1 Useful Skill" data-te="🛠️ ఒక ఉపయోగకరమైన నైపుణ్యం నేర్చుకున్నాను">🛠️ Learned 1 Useful Skill</strong></span>
+            <span class="fb-count" id="fbSkill">0</span>
+          </button>
+          <button type="button" class="fb-btn" onclick="tapFeedback('more')">
+            <span><strong data-en="🌟 Want More Sessions" data-te="🌟 ఇలాంటి సెషన్లు ఇంకా కావాలి">🌟 Want More Sessions</strong></span>
+            <span class="fb-count" id="fbMore">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn-primary" onclick="declareAndSaveResults()" data-en="📊 Finish, Save to Vault & Declare Full Statistical Results" data-te="📊 సెషన్ పూర్తి చేసి గణాంక ఫలితాలను ప్రకటించండి">📊 Finish, Save to Vault &amp; Declare Full Statistical Results</button>
+        <button type="button" class="btn-secondary" onclick="exportCurrentCSV()">⬇️ Export CSV (R / jamovi)</button>
+      </div>
+    </section>
+
+    <!-- INSTANT STATISTICAL REPORT -->
+    <section class="card" id="reportSection">
+      <div class="print-only-header">
+        <h2 style="color:#1b4965; font-size:1.3rem;">MINDBRIDGE COUNSELLING LAB — STATISTICAL OUTCOME REPORT</h2>
+        <p id="printMetaLine" style="font-size:0.88rem; color:#334155;"></p>
+      </div>
+
+      <div class="alert-redflag" id="redFlagBox"></div>
+
+      <div class="vault-banner no-print" id="vaultBanner">
+        <span>✅ Session automatically saved to this device's Local Session Vault (Zero PII).</span>
+        <a href="../dashboard.html" id="vaultDashBtn" class="btn-sm" style="text-decoration:none;">Open Multi-Batch Dashboard →</a>
+      </div>
+
+      <div class="card-header">
+        <div>
+          <span class="step-pill">MindBridge Statistical Engine v2.0</span>
+          <h2>Complete Statistical Analysis &amp; Visual Report</h2>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-outline" onclick="window.print()">🖨️ Print / Save PDF</button>
+          <button type="button" class="btn-secondary" onclick="exportCurrentCSV()">⬇️ Download CSV</button>
+        </div>
+      </div>
+
+      <div id="reportMetaBanner" style="font-size:0.9rem; color:var(--muted); margin-bottom:10px;"></div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h4>1. Pre vs. Post Stress (Mean ± 1 SD Error Bars)</h4>
+          <div id="chartErrorBars"></div>
+        </div>
+        <div class="chart-card">
+          <h4>2. Score Distribution Histogram (0–10 Scale)</h4>
+          <div id="chartHistogram"></div>
+        </div>
+        <div class="chart-card">
+          <h4>3. Somatic Hotspots vs. Expected (Chi-Square χ²)</h4>
+          <div id="chartBodyChi"></div>
+        </div>
+        <div class="chart-card">
+          <h4>4. Locus of Control Mastery Rate</h4>
+          <div id="chartControlDonut"></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.02rem; color:var(--primary); margin-top:14px;">Table 1: Comprehensive Descriptives (Mean, Median, Mode, SD, Variance &amp; IQR)</h3>
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Variable</th>
+            <th>N</th>
+            <th>Mean (M)</th>
+            <th>Median</th>
+            <th>Mode</th>
+            <th>SD</th>
+            <th>Variance (s²)</th>
+            <th>Min–Max (Range)</th>
+            <th>IQR (Q3–Q1)</th>
+          </tr>
+        </thead>
+        <tbody id="descTableBody"></tbody>
+      </table>
+
+      <h3 style="font-size:1.02rem; color:var(--primary); margin-top:14px;">Table 2: Inferential Statistics (Paired t-Test, 95% CI, Cohen's d &amp; Chi-Square χ²)</h3>
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Statistical Test</th>
+            <th>Statistic</th>
+            <th>df</th>
+            <th>p-value</th>
+            <th>Effect Size / 95% CI</th>
+            <th>Clinical Interpretation</th>
+          </tr>
+        </thead>
+        <tbody id="infTableBody"></tbody>
+      </table>
+
+      <div class="narrative-box" id="narrativeBox"></div>
+    </section>
+
+  </main>
+
+  <script src="../mindbridge-engine.js"></script>
+  <script>
+    if (!window.MindBridgeEngine) {
+      document.write('<script src="mindbridge-engine.js"><\/script>');
+    }
+  </script>
+  <script>
+    // Adjust navigation links if tested standalone outside /worksheets/
+    if (!window.location.pathname.includes("/worksheets/")) {
+      document.getElementById("backHomeLink").href = "index.html";
+      document.getElementById("dashLink").href = "dashboard.html";
+      document.getElementById("vaultDashBtn").href = "dashboard.html";
+    }
+
+    let lang = "en";
+    let cohort = "Boys";
+    let preScores = [];
+    let postScores = [];
+    let feedback = { safe: 0, skill: 0, more: 0 };
+    let currentSessionId = null;
+
+    const zoneMeta = {
+      head:      { en: "Head & Mind", te: "తల & మనసు", descEn: "Headache, overthinking, poor focus", descTe: "తలనొప్పి, అతిగా ఆలోచించడం", count: 0, color: "#2563eb" },
+      shoulders: { en: "Neck & Shoulders", te: "మెడ & భుజాలు", descEn: "Tightness, heaviness, fatigue", descTe: "బిగుతుగా, బరువుగా అనిపించడం", count: 0, color: "#d97706" },
+      chest:     { en: "Chest & Heart", te: "ఛాతీ & గుండె", descEn: "Fast heartbeat, shallow breath", descTe: "గుండె వేగంగా కొట్టుకోవడం", count: 0, color: "#dc2626" },
+      stomach:   { en: "Stomach & Gut", te: "కడుపు", descEn: "Butterflies, low appetite, acidity", descTe: "ఆకలి లేకపోవడం, కడుపులో తిప్పడం", count: 0, color: "#ea580c" },
+      limbs:     { en: "Hands & Legs", te: "చేతులు & కాళ్లు", descEn: "Sweaty palms, restlessness, trembling", descTe: "అరచేతులు చెమట పట్టడం, వణుకు", count: 0, color: "#059669" }
+    };
+
+    const stressorBank = {
+      Boys: [
+        { id: "b1", en: "How many hours I revise before exams", te: "పరీక్షలకు ముందు నేను చదివే సమయం", ans: "in" },
+        { id: "b2", en: "Exam question paper difficulty", te: "ప్రశ్నపత్రం కష్టంగా ఉండటం", ans: "out" },
+        { id: "b3", en: "My tone when speaking with seniors/peers", te: "సీనియర్లు, స్నేహితులతో నేను మాట్లాడే తీరు", ans: "in" },
+        { id: "b4", en: "Rumours or teasing from others", te: "ఇతరులు చేసే వెక్కిరింతలు లేదా పుకార్లు", ans: "out" },
+        { id: "b5", en: "Asking the counsellor or teacher for help", te: "కౌన్సెలర్ లేదా టీచర్ సహాయం అడగడం", ans: "in" },
+        { id: "b6", en: "Family financial worries back at home", te: "ఇంట్లో ఉన్న ఆర్థిక సమస్యలు", ans: "out" },
+        { id: "b7", en: "My daily sleep and study routine", te: "నా రోజువారీ నిద్ర & చదువు సమయపాలన", ans: "in" },
+        { id: "b8", en: "Weather or sudden timetable changes", te: "వాతావరణం లేదా టైమ్‌టేబుల్ మార్పులు", ans: "out" }
+      ],
+      Girls: [
+        { id: "g1", en: "How I plan my evening study hours", te: "సాయంత్రం చదువు సమయాన్ని నేను ప్లాన్ చేసుకోవడం", ans: "in" },
+        { id: "g2", en: "Board or annual exam question paper", te: "పరీక్ష ప్రశ్నపత్రం ఎలా వస్తుందో అనే విషయం", ans: "out" },
+        { id: "g3", en: "Sharing my worries with counsellor/warden", te: "నా బాధను కౌన్సెలర్ లేదా వార్డెన్‌తో పంచుకోవడం", ans: "in" },
+        { id: "g4", en: "Gossip or comparisons in the hostel", te: "హాస్టల్‌లో ఇతరులు చేసే పోలికలు, గాసిప్స్", ans: "out" },
+        { id: "g5", en: "Practising calm breathing before tests", te: "పరీక్ష ముందు ప్రశాంత శ్వాస సాధన చేయడం", ans: "in" },
+        { id: "g6", en: "Relatives' comments or expectations", te: "బంధువుల మాటలు లేదా అంచనాలు", ans: "out" },
+        { id: "g7", en: "Choosing supportive friends", te: "మంచి స్నేహితులను ఎంచుకోవడం", ans: "in" },
+        { id: "g8", en: "Another person's anger or bad mood", te: "వేరే వాళ్ల కోపం లేదా మూడ్", ans: "out" }
+      ],
+      Mixed: [
+        { id: "m1", en: "My daily study & revision effort", te: "నా రోజువారీ చదువు & రివిజన్ ప్రయత్నం", ans: "in" },
+        { id: "m2", en: "Exam question paper difficulty", te: "ప్రశ్నపత్రం కష్టంగా రావడం", ans: "out" },
+        { id: "m3", en: "Pausing 10 seconds before reacting in anger", te: "కోపం వచ్చినప్పుడు 10 సెకన్లు ఆగడం", ans: "in" },
+        { id: "m4", en: "What classmates whisper behind my back", te: "ఇతరులు నా వెనుక ఏమనుకుంటున్నారో", ans: "out" },
+        { id: "m5", en: "Seeking help from a trusted adult", te: "నమ్మకమైన పెద్దల సహాయం తీసుకోవడం", ans: "in" },
+        { id: "m6", en: "Sudden changes in school schedule", te: "పాఠశాల షెడ్యూల్‌లో అకస్మాత్తు మార్పులు", ans: "out" },
+        { id: "m7", en: "My sleep, water intake & habits", te: "నా నిద్ర, ఆరోగ్యం & అలవాట్లు", ans: "in" },
+        { id: "m8", en: "Other people's unfair moods", te: "ఇతరుల మూడ్ & కోపం", ans: "out" }
+      ]
+    };
+
+    let sortedItems = [];
+    let selectedCardId = null;
+
+    function toggleGuide() {
+      document.getElementById("guideDrawer").classList.toggle("open");
+    }
+
+    function toggleLanguage() {
+      lang = lang === "en" ? "te" : "en";
+      document.getElementById("langBtn").classList.toggle("lang-active", lang === "te");
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-te");
+      });
+      renderZoneCards();
+      renderSortGame();
+    }
+
+    function setCohort(c) {
+      cohort = c;
+      ["Boys", "Girls", "Mixed"].forEach(k => {
+        document.getElementById("btn" + k).classList.toggle("active", k === c);
+      });
+      resetSortGame();
+    }
+
+    function renderSudsButtons(phase) {
+      const grid = document.getElementById(phase === "pre" ? "preSudsGrid" : "postSudsGrid");
+      const arr = phase === "pre" ? preScores : postScores;
+      grid.innerHTML = "";
+      for (let i = 0; i <= 10; i++) {
+        const cnt = arr.filter(v => v === i).length;
+        const tier = i <= 3 ? "suds-low" : (i <= 6 ? "suds-mid" : "suds-high");
+        const btn = document.createElement("div");
+        btn.className = `suds-btn ${tier}`;
+        btn.innerHTML = `<span class="suds-num">${i}</span><span class="suds-cnt">${cnt}</span>`;
+        btn.onclick = () => { arr.push(i); renderSudsButtons(phase); };
+        grid.appendChild(btn);
+      }
+      const d = MindBridgeEngine.descriptives(arr);
+      document.getElementById(phase === "pre" ? "preCountLabel" : "postCountLabel").textContent = d.n;
+      document.getElementById(phase === "pre" ? "preMeanLive" : "postMeanLive").textContent = d.n ? d.mean.toFixed(2) : "—";
+      if (phase === "pre") {
+        document.getElementById("preMedLive").textContent = d.n ? d.median.toFixed(1) : "—";
+      }
+    }
+
+    function undoSuds(phase) {
+      const arr = phase === "pre" ? preScores : postScores;
+      if (arr.length) arr.pop();
+      renderSudsButtons(phase);
+    }
+
+    function resetSuds(phase) {
+      if (phase === "pre") preScores = []; else postScores = [];
+      renderSudsButtons(phase);
+    }
+
+    function tapZone(key) { zoneMeta[key].count++; renderZoneCards(); }
+    function resetZones() { Object.keys(zoneMeta).forEach(k => zoneMeta[k].count = 0); renderZoneCards(); }
+
+    function renderZoneCards() {
+      const container = document.getElementById("zoneCards");
+      container.innerHTML = "";
+      let total = 0;
+      Object.keys(zoneMeta).forEach(k => {
+        const z = zoneMeta[k];
+        total += z.count;
+        const div = document.createElement("div");
+        div.className = "zone-card";
+        div.onclick = () => tapZone(k);
+        div.innerHTML = `<div><strong>${lang === "en" ? z.en : z.te}</strong><span>${lang === "en" ? z.descEn : z.descTe}</span></div><div class="zone-badge" style="background:${z.color}">${z.count}</div>`;
+        container.appendChild(div);
+      });
+      document.getElementById("zoneTotalLabel").textContent = total;
+    }
+
+    function resetSortGame() { sortedItems = []; selectedCardId = null; renderSortGame(); }
+
+    function renderSortGame() {
+      const pool = document.getElementById("stressorPool");
+      const inBox = document.getElementById("bucketInItems");
+      const outBox = document.getElementById("bucketOutItems");
+      pool.innerHTML = ""; inBox.innerHTML = ""; outBox.innerHTML = "";
+
+      const bank = stressorBank[cohort];
+      bank.forEach(item => {
+        const txt = lang === "en" ? item.en : item.te;
+        const placedObj = sortedItems.find(s => s.id === item.id);
+        if (!placedObj) {
+          const chip = document.createElement("div");
+          chip.className = "stressor-chip" + (selectedCardId === item.id ? " selected" : "");
+          chip.textContent = txt;
+          chip.draggable = true;
+          chip.ondragstart = e => { e.dataTransfer.setData("text/plain", item.id); selectedCardId = item.id; };
+          chip.onclick = e => { e.stopPropagation(); selectedCardId = (selectedCardId === item.id) ? null : item.id; renderSortGame(); };
+          pool.appendChild(chip);
+        } else {
+          const pill = document.createElement("div");
+          pill.className = "sorted-pill " + (placedObj.correct ? "sorted-correct" : "sorted-wrong");
+          pill.textContent = `${placedObj.correct ? "✓" : "✕"} ${txt}`;
+          pill.onclick = e => { e.stopPropagation(); sortedItems = sortedItems.filter(s => s.id !== item.id); renderSortGame(); };
+          (placedObj.placed === "in" ? inBox : outBox).appendChild(pill);
+        }
+      });
+
+      const inCnt = sortedItems.filter(s => s.placed === "in").length;
+      const outCnt = sortedItems.filter(s => s.placed === "out").length;
+      const corr = sortedItems.filter(s => s.correct).length;
+      document.getElementById("inCountBadge").textContent = inCnt;
+      document.getElementById("outCountBadge").textContent = outCnt;
+      document.getElementById("sortedCountLabel").textContent = `${sortedItems.length} / ${bank.length}`;
+      document.getElementById("controlAccuracyLabel").textContent = sortedItems.length ? `${Math.round((corr / sortedItems.length) * 100)}% (${corr}/${sortedItems.length})` : "—";
+    }
+
+    function allowDrop(e) { e.preventDefault(); }
+    function dropCard(e, b) { e.preventDefault(); const id = e.dataTransfer.getData("text/plain") || selectedCardId; if (id) assignCard(id, b); }
+    function bucketTap(b) { if (selectedCardId) assignCard(selectedCardId, b); }
+    function assignCard(id, b) {
+      const item = stressorBank[cohort].find(x => x.id === id);
+      if (!item) return;
+      sortedItems = sortedItems.filter(s => s.id !== id);
+      sortedItems.push({ id: item.id, ans: item.ans, placed: b, correct: item.ans === b });
+      selectedCardId = null;
+      renderSortGame();
+    }
+
+    function tapFeedback(k) {
+      feedback[k]++;
+      document.getElementById("fbSafe").textContent = feedback.safe;
+      document.getElementById("fbSkill").textContent = feedback.skill;
+      document.getElementById("fbMore").textContent = feedback.more;
+    }
+
+    let pacerTimer = null;
+    function toggleBreathing() {
+      const circle = document.getElementById("pacerCircle");
+      const instr = document.getElementById("pacerInstruction");
+      if (pacerTimer) {
+        clearInterval(pacerTimer); pacerTimer = null;
+        circle.className = "pacer-circle"; circle.textContent = "READY";
+        instr.textContent = lang === "en" ? "Breathing pacer stopped." : "శ్వాస వ్యాయామం ఆగింది.";
+        return;
+      }
+      let step = 0;
+      const tick = () => {
+        if (step % 3 === 0) { circle.className = "pacer-circle inhale"; circle.textContent = "INHALE\n4 sec"; instr.textContent = lang === "en" ? "Breathe in slowly through your nose (1.. 2.. 3.. 4..)" : "ముక్కు ద్వారా నెమ్మదిగా గాలి పీల్చుకోండి (1.. 2.. 3.. 4..)"; }
+        else if (step % 3 === 1) { circle.className = "pacer-circle inhale"; circle.textContent = "HOLD\n4 sec"; instr.textContent = lang === "en" ? "Hold gently and drop your shoulders (1.. 2.. 3.. 4..)" : "4 సెకన్లు నెమ్మదిగా ఆపండి.. భుజాలను వదులుగా ఉంచండి"; }
+        else { circle.className = "pacer-circle exhale"; circle.textContent = "EXHALE\n6 sec"; instr.textContent = lang === "en" ? "Breathe out slowly like blowing a candle (1.. 2.. 3.. 4.. 5.. 6..)" : "నోటి ద్వారా 6 సెకన్లు నెమ్మదిగా గాలి వదలండి"; }
+        step++;
+      };
+      tick();
+      pacerTimer = setInterval(tick, 4500);
+    }
+
+    function loadSampleBatch() {
+      preScores = [7,8,6,9,7,5,8,7,6,8,9,7,6,7,8,5,7,8,6,7,8,9,6,7,8,7,6,8,7,6];
+      postScores = [3,4,3,5,3,2,4,3,2,4,4,3,3,4,3,2,3,4,3,3,4,5,2,3,4,3,2,4,3,3];
+      zoneMeta.head.count = 14; zoneMeta.shoulders.count = 7; zoneMeta.chest.count = 4; zoneMeta.stomach.count = 3; zoneMeta.limbs.count = 2;
+      feedback = { safe: 28, skill: 26, more: 29 };
+      document.getElementById("fbSafe").textContent = 28;
+      document.getElementById("fbSkill").textContent = 26;
+      document.getElementById("fbMore").textContent = 29;
+      renderSudsButtons("pre"); renderSudsButtons("post"); renderZoneCards();
+      sortedItems = stressorBank[cohort].map((item, idx) => ({ id: item.id, ans: item.ans, placed: idx === 3 ? (item.ans === "in" ? "out" : "in") : item.ans, correct: idx !== 3 }));
+      renderSortGame();
+      declareAndSaveResults();
+    }
+
+    function declareAndSaveResults() {
+      if (preScores.length < 2) {
+        alert("Please record at least 2 student responses in Activity 01 (or click 'Load Demo Batch').");
+        return;
+      }
+      const E = MindBridgeEngine;
+      const schoolType = document.getElementById("schoolType").value;
+      const school = document.getElementById("schoolName").value || "EMRS, Gangaraju Madugula";
+      const grade = document.getElementById("classGrade").value;
+      const facilitator = document.getElementById("facilitatorName").value || "School Counsellor";
+      const dateStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+      const preD = E.descriptives(preScores);
+      const postD = E.descriptives(postScores);
+      const paired = E.pairedTTest(preScores, postScores, false);
+
+      const zoneList = Object.values(zoneMeta).map(z => ({ label: z.en, count: z.count, color: z.color })).sort((a, b) => b.count - a.count);
+      const chiRes = E.chiSquareGoodnessOfFit(zoneList.map(z => z.count));
+
+      const totSort = sortedItems.length;
+      const corrSort = sortedItems.filter(s => s.correct).length;
+      const locPct = totSort ? (corrSort / totSort) * 100 : null;
+
+      const avgFb = preD.n ? Math.min(100, Math.round(((feedback.safe + feedback.skill + feedback.more) / (3 * preD.n)) * 100)) : 0;
+
+      // Red-flag check (any post score >= 8)
+      const highPost = postScores.filter(v => v >= 8).length;
+      const rfBox = document.getElementById("redFlagBox");
+      if (highPost > 0) {
+        rfBox.style.display = "block";
+        rfBox.innerHTML = `<strong>⚠️ Clinical Safety Follow-Up Alert:</strong> ${highPost} student(s) still reported high distress (<b>≥ 8/10</b>) after the session. Please offer a quiet, non-stigmatizing 1-on-1 check-in after class. Emergency Helplines: <b>Tele-MANAS 14416</b> | <b>Childline 1098</b>.`;
+      } else {
+        rfBox.style.display = "none";
+      }
+
+      const metaText = `${school} (${schoolType}) | ${grade} — ${cohort} | Date: ${dateStr} | Facilitator: ${facilitator}`;
+      document.getElementById("reportMetaBanner").textContent = metaText;
+      document.getElementById("printMetaLine").textContent = metaText;
+
+      // KPI Cards
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Batch Sample</div>
+          <div class="kpi-val">N = ${preD.n}</div>
+          <div class="kpi-sub">${grade} • ${cohort}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pre-SUDS (M ± SD)</div>
+          <div class="kpi-val">${preD.mean.toFixed(2)} ± ${preD.sd.toFixed(2)}</div>
+          <div class="kpi-sub">Median: ${preD.median.toFixed(1)} | Mode: ${preD.mode.label}</div>
+        </div>
+        <div class="kpi-card ${paired && paired.meanDiff > 0 ? 'good' : ''}">
+          <div class="kpi-label">Post-SUDS (M ± SD)</div>
+          <div class="kpi-val">${postD.n ? postD.mean.toFixed(2) + " ± " + postD.sd.toFixed(2) : "Pending"}</div>
+          <div class="kpi-sub">${paired ? `${paired.improvedPct.toFixed(0)}% students improved` : "Complete Activity 04"}</div>
+        </div>
+        <div class="kpi-card ${paired && paired.p < 0.05 ? 'good' : ''}">
+          <div class="kpi-label">Paired t-Test & Effect</div>
+          <div class="kpi-val">${paired ? "p " + E.formatP(paired.p) : "—"}</div>
+          <div class="kpi-sub">${paired ? `d = ${paired.cohenD.toFixed(2)} (${paired.effectLabel})` : "—"}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Student Acceptability</div>
+          <div class="kpi-val">${avgFb > 0 ? avgFb + "%" : "—"}</div>
+          <div class="kpi-sub">Safe: ${feedback.safe} | Skill: ${feedback.skill} | More: ${feedback.more}</div>
+        </div>
+      `;
+
+      // Draw 4 Offline SVG Charts
+      E.drawPrePostErrorBarChart(document.getElementById("chartErrorBars"), preD, postD, { preLabel: "Pre-Stress", postLabel: "Post-Stress" });
+      E.drawDistributionHistogram(document.getElementById("chartHistogram"), preScores, postScores);
+      E.drawChiSquareBarChart(document.getElementById("chartBodyChi"), zoneList, chiRes);
+      E.drawDonutChart(document.getElementById("chartControlDonut"), locPct || 0, "Accurate", "Review", corrSort, totSort - corrSort);
+
+      // Table 1: Comprehensive Descriptives
+      const fmtRow = (label, d) => d.n ? `
+        <tr>
+          <td><strong>${label}</strong></td>
+          <td>${d.n}</td><td>${d.mean.toFixed(2)}</td><td>${d.median.toFixed(2)}</td><td>${d.mode.label}</td>
+          <td>${d.sd.toFixed(2)}</td><td>${d.variance.toFixed(2)}</td><td>${d.min}–${d.max} (${d.range})</td><td>${d.iqr.toFixed(2)}</td>
+        </tr>` : "";
+      document.getElementById("descTableBody").innerHTML = fmtRow("Pre-Session SUDS (0–10)", preD) + fmtRow("Post-Session SUDS (0–10)", postD);
+
+      // Table 2: Inferential Statistics
+      let infHtml = "";
+      if (paired) {
+        infHtml += `
+          <tr>
+            <td><strong>Paired-Samples t-Test (Pre vs. Post SUDS)</strong></td>
+            <td>t = ${paired.t.toFixed(2)}</td>
+            <td>${paired.df}</td>
+            <td>${E.formatP(paired.p)}</td>
+            <td>d = ${paired.cohenD.toFixed(2)} | 95% CI [${paired.ciLow.toFixed(2)}, ${paired.ciHigh.toFixed(2)}]</td>
+            <td>${paired.p < 0.05 ? "Statistically Significant (" + paired.effectLabel + ")" : "Not statistically significant"}</td>
+          </tr>`;
+      }
+      if (chiRes) {
+        infHtml += `
+          <tr>
+            <td><strong>Chi-Square Goodness-of-Fit (Body Map Zones)</strong></td>
+            <td>χ² = ${chiRes.chi2.toFixed(2)}</td>
+            <td>${chiRes.df}</td>
+            <td>${E.formatP(chiRes.p)}</td>
+            <td>Expected/Zone = ${chiRes.expected.toFixed(1)} (Total = ${chiRes.total})</td>
+            <td>${chiRes.significant ? "Significantly concentrated in " + zoneList[0].label : "Evenly distributed across zones"}</td>
+          </tr>`;
+      }
+      document.getElementById("infTableBody").innerHTML = infHtml || `<tr><td colspan="6">Add post-session or body-map counts to run inferential tests.</td></tr>`;
+
+      // Automated APA/NCERT Narrative
+      let nar = `<h4>Automated Clinical & Academic Summary (APA / NCERT DCGC Format)</h4><p>`;
+      nar += `A participatory smartboard group counselling session (<b>Module 01: Stress Lab</b>) was conducted for <b>${grade} (${cohort} Cohort, N = ${preD.n})</b> at <b>${school}</b> (${schoolType}). `;
+      if (paired) {
+        nar += `Baseline distress (<i>M</i> = ${preD.mean.toFixed(2)}, <i>SD</i> = ${preD.sd.toFixed(2)}, <i>Mdn</i> = ${preD.median.toFixed(1)}, IQR = ${preD.iqr.toFixed(2)}) shifted to <i>M</i> = ${postD.mean.toFixed(2)} (<i>SD</i> = ${postD.sd.toFixed(2)}, <i>Mdn</i> = ${postD.median.toFixed(1)}) post-intervention. A paired-samples <i>t</i>-test indicated a mean reduction of <b>${paired.meanDiff.toFixed(2)} points</b> (95% CI [${paired.ciLow.toFixed(2)}, ${paired.ciHigh.toFixed(2)}]), <i>t</i>(${paired.df}) = ${paired.t.toFixed(2)}, <i>p</i> ${E.formatP(paired.p)}, Cohen's <i>d</i> = ${paired.cohenD.toFixed(2)} (${paired.effectLabel}), with <b>${paired.improvedPct.toFixed(0)}%</b> of students showing lower distress. `;
+      }
+      if (chiRes) {
+        nar += `Somatic body mapping (${chiRes.total} taps) showed highest localization in <b>${zoneList[0].label} (${zoneList[0].count} taps)</b>, χ²(${chiRes.df}) = ${chiRes.chi2.toFixed(2)}, <i>p</i> ${E.formatP(chiRes.p)}. `;
+      }
+      if (locPct !== null) {
+        nar += `Batch accuracy on Locus of Control sorting reached <b>${Math.round(locPct)}% (${corrSort}/${totSort})</b>.`;
+      }
+      nar += `</p>`;
+      document.getElementById("narrativeBox").innerHTML = nar;
+
+      // Save to Local Session Vault
+      const saveRes = E.saveSession({
+        id: currentSessionId || undefined,
+        moduleId: "01_stress_lab",
+        moduleName: "01 — Stress Lab",
+        higherIsBetter: false,
+        schoolType,
+        school,
+        classGrade: grade,
+        genderCohort: cohort,
+        facilitator,
+        dateISO: new Date().toISOString().slice(0, 10),
+        preScores: [...preScores],
+        postScores: [...postScores],
+        categories: zoneList,
+        masteryPct: locPct,
+        feedback: { ...feedback }
+      });
+      if (saveRes.ok) currentSessionId = saveRes.id;
+
+      const sec = document.getElementById("reportSection");
+      sec.style.display = "block";
+      sec.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function exportCurrentCSV() {
+      const school = (document.getElementById("schoolName").value || "EMRS").replace(/,/g, " ");
+      const schoolType = document.getElementById("schoolType").value.replace(/,/g, " ");
+      const grade = document.getElementById("classGrade").value;
+      const dateISO = new Date().toISOString().slice(0, 10);
+      const n = Math.max(preScores.length, postScores.length, 1);
+      const totSort = sortedItems.length, corrSort = sortedItems.filter(s => s.correct).length;
+      const locPct = totSort ? Math.round((corrSort / totSort) * 100) : "";
+
+      let csv = "session_date,school_type,school,module,class_grade,gender_cohort,student_index,pre_score,post_score,change_score,mastery_pct,head_taps,shoulders_taps,chest_taps,stomach_taps,limbs_taps\n";
+      for (let i = 0; i < n; i++) {
+        const pre = preScores[i] !== undefined ? preScores[i] : "";
+        const post = postScores[i] !== undefined ? postScores[i] : "";
+        const diff = (pre !== "" && post !== "") ? (pre - post) : "";
+        csv += `${dateISO},"${schoolType}","${school}",01_Stress_Lab,"${grade}",${cohort},${i+1},${pre},${post},${diff},${locPct},${zoneMeta.head.count},${zoneMeta.shoulders.count},${zoneMeta.chest.count},${zoneMeta.stomach.count},${zoneMeta.limbs.count}\n`;
+      }
+      MindBridgeEngine.triggerDownload(new Blob([csv], { type: "text/csv;charset=utf-8;" }), `MindBridge_StressLab_${grade.replace(/\s+/g,"")}_${cohort}_${dateISO}.csv`);
+    }
+
+    // Init
+    renderSudsButtons("pre");
+    renderSudsButtons("post");
+    renderZoneCards();
+    resetSortGame();
+  </script>
+  <!-- OPTIONAL GOATCOUNTER ANALYTICS: Uncomment and replace YOUR-CODE -->
+  <!-- <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> -->
+</body>
+</html>
