@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session Vault &amp; Term Statistical Dashboard | MindBridge Counselling Lab</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3fa;
+      --primary: #1b4965;
+      --primary-light: #2c6e91;
+      --accent: #008080;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 60px;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #1b4965 0%, #0f3a52 100%);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-pill {
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .nav-pill.lang-active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+    .container { max-width: 1120px; margin: 22px auto; padding: 0 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(15,23,42,0.05);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--surface-alt);
+      padding-bottom: 10px;
+    }
+    .card-header h2 { font-size: 1.22rem; color: var(--primary); }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-accent { background: var(--accent); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .toolbar select {
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+    th { background: var(--primary); color: #fff; }
+    tr:nth-child(even) { background: #f8fafc; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .kpi {
+      background: var(--surface-alt);
+      padding: 14px;
+      border-radius: 11px;
+      border-left: 4px solid var(--primary);
+    }
+    .kpi.good { background: #f0fdf4; border-left-color: var(--success); }
+    .kpi span { font-size: 0.74rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .kpi strong { display: block; font-size: 1.35rem; color: var(--primary); margin-top: 2px; }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .chart-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: #fff; }
+    .chart-card h4 { font-size: 0.94rem; color: var(--primary); margin-bottom: 8px; }
+
+    .backup-strip {
+      background: #f0fdfa;
+      border: 1.5px dashed var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      background: #f8fafc;
+      border-radius: 12px;
+    }
+    @media print {
+      .topbar, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar no-print">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <a href="index.html" class="nav-pill">← Home</a>
+      <div>
+        <h1 style="font-size:1.12rem;" data-en="Session Vault & Multi-Batch Statistical Dashboard" data-te="సేవ్ చేసిన సెషన్లు & గణాంక డాష్‌బోర్డ్">Session Vault &amp; Multi-Batch Statistical Dashboard</h1>
+        <p style="font-size:0.78rem; opacity:0.86;" data-en="Local Offline Storage • Pen-Drive Backup • Boys vs. Girls Inferential Comparisons" data-te="ఆఫ్‌లైన్ రికార్డులు • పెన్-డ్రైవ్ బ్యాకప్ • టర్మ్ నివేదికలు">Local Offline Storage • Pen-Drive Backup • Boys vs. Girls Inferential Comparisons</p>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="nav-pill" id="langBtn" onclick="toggleLanguage()">తెలుగు / EN</button>
+      <button type="button" class="nav-pill" onclick="MindBridgeEngine.toggleFullscreen()">⛶ Smartboard</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- PEN-DRIVE BACKUP & CSV UPLOAD STRIP -->
+    <section class="card no-print">
+      <div class="backup-strip">
+        <div>
+          <strong style="color:var(--primary);" data-en="💾 Pen-Drive Vault Backup & Multi-CSV Import" data-te="💾 పెన్-డ్రైవ్ బ్యాకప్ & CSV ఫైల్ విశ్లేషణ">💾 Pen-Drive Vault Backup &amp; Multi-CSV Import</strong>
+          <p style="font-size:0.84rem; color:var(--muted);">Move saved sessions between a classroom smartboard and your laptop safely with zero internet servers.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-accent" onclick="MindBridgeEngine.exportVaultJSON()">⬇️ Export Vault Backup (.json)</button>
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('jsonRestore').click()">⬆️ Restore Backup (.json)</button>
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('csvImport').click()">📂 Import Session CSVs</button>
+          <input type="file" id="jsonRestore" accept=".json" style="display:none" onchange="restoreBackup(this.files[0])" />
+          <input type="file" id="csvImport" accept=".csv" multiple style="display:none" onchange="importCSVs(this.files)" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SAVED SESSIONS TABLE -->
+    <section class="card no-print">
+      <div class="card-header">
+        <div>
+          <h2 data-en="Saved Counselling Sessions (Local Device Vault)" data-te="ఈ పరికరంలో సేవ్ అయిన కౌన్సెలింగ్ సెషన్లు">Saved Counselling Sessions (Local Device Vault)</h2>
+          <p style="font-size:0.84rem; color:var(--muted);" id="vaultCountMsg">Loading vault...</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn" onclick="runCombinedAnalysis()">📊 Analyze Selected Sessions</button>
+          <button type="button" class="btn btn-outline" onclick="seedDemoVault()">⚡ Load 2 Demo Cohorts (Boys &amp; Girls)</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <select id="filterModule" onchange="renderVaultTable()">
+          <option value="ALL">All Modules</option>
+          <option value="01_stress_lab">01 — Stress Lab</option>
+          <option value="04_focus_boundaries_trust">04 — Focus, Self-Control &amp; Boundaries</option>
+        </select>
+        <select id="filterCohort" onchange="renderVaultTable()">
+          <option value="ALL">All Cohorts (Boys / Girls / Mixed)</option>
+          <option value="Boys">Boys</option>
+          <option value="Girls">Girls</option>
+          <option value="Mixed">Mixed</option>
+        </select>
+      </div>
+
+      <div id="vaultTableWrap"></div>
+    </section>
+
+    <!-- COMBINED TERM REPORT & CROSS-COHORT STATS -->
+    <section class="card" id="combinedReport" style="display:none;">
+      <div class="card-header">
+        <div>
+          <h2 data-en="Combined Multi-Batch Statistical & Term Impact Report" data-te="ఉమ్మడి గణాంక & టర్మ్ ప్రభావ నివేదిక">Combined Multi-Batch Statistical &amp; Term Impact Report</h2>
+          <p id="combinedMeta" style="font-size:0.86rem; color:var(--muted);"></p>
+        </div>
+        <button type="button" class="btn no-print" onclick="window.print()">🖨️ Print / Save Combined PDF</button>
+      </div>
+
+      <div class="kpi-grid" id="combKpis"></div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h4>1. Combined Pre vs. Post Mean (± 1 SD Error Bars)</h4>
+          <div id="combErrorChart"></div>
+        </div>
+        <div class="chart-card">
+          <h4>2. Combined Score Distribution Histogram (0–10)</h4>
+          <div id="combHistChart"></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:1rem; color:var(--primary); margin-top:14px;">Cross-Cohort Inferential Comparisons (Boys vs. Girls — Welch's t-Test &amp; Chi-Square Independence)</h3>
+      <div id="crossCohortBox" style="margin-top:8px;"></div>
+
+      <h3 style="font-size:1rem; color:var(--primary); margin-top:18px;">Batch-by-Batch Summary Table</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th><th>School / Class</th><th>Cohort</th><th>Module</th><th>N</th><th>Pre M (SD)</th><th>Post M (SD)</th><th>Paired t (p)</th><th>Cohen's d</th>
+            </tr>
+          </thead>
+          <tbody id="batchBreakdownBody"></tbody>
+        </table>
+      </div>
+
+      <div id="combNarrative" style="background:#f8fafc; border:1.5px solid var(--border); border-radius:12px; padding:15px; margin-top:16px;"></div>
+    </section>
+
+  </main>
+
+  <script src="mindbridge-engine.js"></script>
+  <script>
+    let lang = "en";
+    let selectedIds = new Set();
+
+    function toggleLanguage() {
+      lang = lang === "en" ? "te" : "en";
+      document.getElementById("langBtn").classList.toggle("lang-active", lang === "te");
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-te");
+      });
+    }
+
+    function renderVaultTable() {
+      const sessions = MindBridgeEngine.getSessions();
+      const modF = document.getElementById("filterModule").value;
+      const cohF = document.getElementById("filterCohort").value;
+
+      const filtered = sessions.filter(s =>
+        (modF === "ALL" || s.moduleId === modF) &&
+        (cohF === "ALL" || s.genderCohort === cohF)
+      );
+
+      document.getElementById("vaultCountMsg").textContent = `${sessions.length} total session(s) stored locally | Showing ${filtered.length}`;
+      const wrap = document.getElementById("vaultTableWrap");
+
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="empty-state"><p><strong>No saved sessions match yet.</strong></p><p style="font-size:0.88rem; margin-top:6px;">Run Module 01 or Module 04 and click <b>Finish &amp; Declare Results</b>—or click <b>Load 2 Demo Cohorts</b> above to preview Boys vs. Girls analytics.</p></div>`;
+        return;
+      }
+
+      if (selectedIds.size === 0) filtered.forEach(s => selectedIds.add(s.id));
+
+      let rows = "";
+      filtered.forEach(s => {
+        const preD = MindBridgeEngine.descriptives(s.preScores);
+        const postD = MindBridgeEngine.descriptives(s.postScores);
+        const checked = selectedIds.has(s.id) ? "checked" : "";
+        rows += `
+          <tr>
+            <td><input type="checkbox" ${checked} onchange="toggleSelect('${s.id}', this.checked)" /></td>
+            <td>${s.dateISO || "—"}</td>
+            <td><strong>${s.moduleName}</strong><br><span style="font-size:0.78rem; color:#64748b;">${s.schoolType || ""}</span></td>
+            <td>${s.school}<br><span style="font-size:0.8rem;">${s.classGrade} • <b>${s.genderCohort}</b></span></td>
+            <td>N = ${preD.n}</td>
+            <td>${preD.n ? preD.mean.toFixed(2) : "—"} → ${postD.n ? postD.mean.toFixed(2) : "—"}</td>
+            <td><button class="btn btn-danger" style="padding:5px 9px; font-size:0.78rem;" onclick="removeSession('${s.id}')">Delete</button></td>
+          </tr>`;
+      });
+
+      wrap.innerHTML = `
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Pick</th><th>Date</th><th>Module</th><th>School &amp; Cohort</th><th>Sample</th><th>Pre → Post Mean</th><th>Action</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function toggleSelect(id, isChecked) {
+      if (isChecked) selectedIds.add(id); else selectedIds.delete(id);
+    }
+
+    function removeSession(id) {
+      if (!confirm("Remove this session from local vault?")) return;
+      MindBridgeEngine.deleteSession(id);
+      selectedIds.delete(id);
+      renderVaultTable();
+    }
+
+    function seedDemoVault() {
+      const E = MindBridgeEngine;
+      E.saveSession({
+        id: "DEMO-BOYS-01",
+        moduleId: "01_stress_lab", moduleName: "01 — Stress Lab", higherIsBetter: false,
+        schoolType: "EMRS / Central Residential", school: "EMRS, Gangaraju Madugula",
+        classGrade: "Class 9", genderCohort: "Boys", facilitator: "B. Bhuvan", dateISO: new Date().toISOString().slice(0,10),
+        preScores: [7,8,6,8,7,9,6,7,8,7,6,8,7,9,6,7,8,7,6,8],
+        postScores: [3,4,3,4,3,5,2,3,4,3,3,4,3,4,2,3,4,3,3,4],
+        categories: [{label:"Head & Mind",count:8},{label:"Neck & Shoulders",count:5},{label:"Chest & Heart",count:4},{label:"Stomach & Gut",count:2},{label:"Hands & Legs",count:1}]
+      });
+      E.saveSession({
+        id: "DEMO-GIRLS-01",
+        moduleId: "01_stress_lab", moduleName: "01 — Stress Lab", higherIsBetter: false,
+        schoolType: "EMRS / Central Residential", school: "EMRS, Gangaraju Madugula",
+        classGrade: "Class 9", genderCohort: "Girls", facilitator: "B. Bhuvan", dateISO: new Date().toISOString().slice(0,10),
+        preScores: [8,9,7,8,9,7,8,6,9,8,7,8,9,7,8,8,7,9,8,7],
+        postScores: [4,4,3,3,5,3,4,2,4,3,3,4,4,3,3,4,3,4,3,3],
+        categories: [{label:"Head & Mind",count:6},{label:"Neck & Shoulders",count:3},{label:"Chest & Heart",count:5},{label:"Stomach & Gut",count:5},{label:"Hands & Legs",count:1}]
+      });
+      selectedIds.add("DEMO-BOYS-01");
+      selectedIds.add("DEMO-GIRLS-01");
+      renderVaultTable();
+      runCombinedAnalysis();
+    }
+
+    function runCombinedAnalysis() {
+      const E = MindBridgeEngine;
+      const all = E.getSessions().filter(s => selectedIds.has(s.id));
+      if (!all.length) { alert("Please select at least one saved session to analyze."); return; }
+
+      const higherBetter = all[0].higherIsBetter || false;
+      let preAll = [], postAll = [];
+      let boysPre = [], girlsPre = [], boysPost = [], girlsPost = [];
+
+      const tbody = document.getElementById("batchBreakdownBody");
+      tbody.innerHTML = "";
+
+      all.forEach(s => {
+        preAll = preAll.concat(s.preScores || []);
+        postAll = postAll.concat(s.postScores || []);
+        if (s.genderCohort === "Boys") { boysPre = boysPre.concat(s.preScores || []); boysPost = boysPost.concat(s.postScores || []); }
+        if (s.genderCohort === "Girls") { girlsPre = girlsPre.concat(s.preScores || []); girlsPost = girlsPost.concat(s.postScores || []); }
+
+        const dPre = E.descriptives(s.preScores), dPost = E.descriptives(s.postScores);
+        const pt = E.pairedTTest(s.preScores, s.postScores, s.higherIsBetter);
+        tbody.innerHTML += `
+          <tr>
+            <td>${s.dateISO}</td>
+            <td>${s.school} (${s.classGrade})</td>
+            <td><strong>${s.genderCohort}</strong></td>
+            <td>${s.moduleName}</td>
+            <td>${dPre.n}</td>
+            <td>${dPre.n ? `${dPre.mean.toFixed(2)} (${dPre.sd.toFixed(2)})` : "—"}</td>
+            <td>${dPost.n ? `${dPost.mean.toFixed(2)} (${dPost.sd.toFixed(2)})` : "—"}</td>
+            <td>${pt ? `t(${pt.df}) = ${pt.t.toFixed(2)}, p ${E.formatP(pt.p)}` : "—"}</td>
+            <td>${pt ? pt.cohenD.toFixed(2) : "—"}</td>
+          </tr>`;
+      });
+
+      const dPreAll = E.descriptives(preAll);
+      const dPostAll = E.descriptives(postAll);
+      const ptAll = E.pairedTTest(preAll, postAll, higherBetter);
+
+      document.getElementById("combinedMeta").textContent = `Aggregated across ${all.length} saved session(s) • Total Students: N = ${dPreAll.n}`;
+      document.getElementById("combKpis").innerHTML = `
+        <div class="kpi"><span>Total Sample</span><strong>N = ${dPreAll.n}</strong></div>
+        <div class="kpi"><span>Combined Pre (M ± SD)</span><strong>${dPreAll.mean.toFixed(2)} ± ${dPreAll.sd.toFixed(2)}</strong></div>
+        <div class="kpi good"><span>Combined Post (M ± SD)</span><strong>${dPostAll.n ? dPostAll.mean.toFixed(2) + " ± " + dPostAll.sd.toFixed(2) : "—"}</strong></div>
+        <div class="kpi good"><span>Paired t-Test</span><strong>${ptAll ? `t(${ptAll.df}) = ${ptAll.t.toFixed(2)}, p ${E.formatP(ptAll.p)}` : "—"}</strong></div>
+        <div class="kpi good"><span>Effect Size (Cohen's d)</span><strong>${ptAll ? `${ptAll.cohenD.toFixed(2)} (${ptAll.effectLabel})` : "—"}</strong></div>
+      `;
+
+      E.drawPrePostErrorBarChart(document.getElementById("combErrorChart"), dPreAll, dPostAll);
+      E.drawDistributionHistogram(document.getElementById("combHistChart"), preAll, postAll);
+
+      // Boys vs. Girls Comparison (Welch's t-Test + Chi-Square Independence on Low/Mod/High tiers)
+      const crossBox = document.getElementById("crossCohortBox");
+      if (boysPre.length >= 2 && girlsPre.length >= 2) {
+        const wPre = E.welchTTest(boysPre, girlsPre);
+        const tierCounts = arr => [arr.filter(v => v <= 3).length, arr.filter(v => v >= 4 && v <= 6).length, arr.filter(v => v >= 7).length];
+        const chiInd = E.chiSquareIndependence([tierCounts(boysPre), tierCounts(girlsPre)]);
+        crossBox.innerHTML = `
+          <table>
+            <thead><tr><th>Cross-Cohort Test (Boys vs. Girls Baseline)</th><th>Boys (n=${wPre.nA})</th><th>Girls (n=${wPre.nB})</th><th>Statistic</th><th>p-value</th><th>Effect Size</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Welch's Independent t-Test</strong></td>
+                <td>M = ${wPre.mA.toFixed(2)} (SD ${wPre.sdA.toFixed(2)})</td>
+                <td>M = ${wPre.mB.toFixed(2)} (SD ${wPre.sdB.toFixed(2)})</td>
+                <td>t(${wPre.df.toFixed(1)}) = ${wPre.t.toFixed(2)}</td>
+                <td>${E.formatP(wPre.p)}</td>
+                <td>d = ${wPre.cohenD.toFixed(2)} (${wPre.effectLabel})</td>
+              </tr>
+              ${chiInd ? `<tr>
+                <td><strong>Chi-Square Independence (Low / Mod / High Tiers)</strong></td>
+                <td>${tierCounts(boysPre).join(" / ")}</td>
+                <td>${tierCounts(girlsPre).join(" / ")}</td>
+                <td>χ²(${chiInd.df}) = ${chiInd.chi2.toFixed(2)}</td>
+                <td>${E.formatP(chiInd.p)}</td>
+                <td>Cramér's V = ${chiInd.cramersV.toFixed(2)}</td>
+              </tr>` : ""}
+            </tbody>
+          </table>`;
+      } else {
+        crossBox.innerHTML = `<p style="font-size:0.88rem; color:var(--muted);">Select at least one <b>Boys</b> batch and one <b>Girls</b> batch to automatically compute Boys vs. Girls Welch's <i>t</i>-test and Chi-Square Test of Independence.</p>`;
+      }
+
+      document.getElementById("combNarrative").innerHTML = `
+        <h4 style="color:var(--primary); margin-bottom:6px;">Institutional Term Impact Summary</h4>
+        <p>Across <b>${all.length} counselling batch(es) (N = ${dPreAll.n})</b>, MindBridge Counselling Lab documented a baseline score of <i>M</i> = ${dPreAll.mean.toFixed(2)} (<i>SD</i> = ${dPreAll.sd.toFixed(2)}, <i>Mdn</i> = ${dPreAll.median.toFixed(1)}, IQR = ${dPreAll.iqr.toFixed(2)}) shifting to <i>M</i> = ${dPostAll.n ? dPostAll.mean.toFixed(2) : "—"} (<i>SD</i> = ${dPostAll.n ? dPostAll.sd.toFixed(2) : "—"}) post-intervention${ptAll ? `, yielding a mean shift of <b>${ptAll.meanDiff.toFixed(2)} points</b> (95% CI [${ptAll.ciLow.toFixed(2)}, ${ptAll.ciHigh.toFixed(2)}]), <i>t</i>(${ptAll.df}) = ${ptAll.t.toFixed(2)}, <i>p</i> ${E.formatP(ptAll.p)}, Cohen's <i>d</i> = ${ptAll.cohenD.toFixed(2)} (${ptAll.effectLabel}), with <b>${ptAll.improvedPct.toFixed(0)}%</b> of participants improving` : ""}.</p>
+      `;
+
+      const rep = document.getElementById("combinedReport");
+      rep.style.display = "block";
+      rep.scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function restoreBackup(file) {
+      if (!file) return;
+      try {
+        const res = MindBridgeEngine.importVaultJSON(await file.text());
+        alert(`Restored ${res.added} new session(s). Total in vault: ${res.total}.`);
+        renderVaultTable();
+      } catch (e) { alert("Could not read JSON backup file: " + e.message); }
+    }
+
+    async function importCSVs(files) {
+      if (!files.length) return;
+      let added = 0;
+      for (const f of files) {
+        const lines = (await f.text()).trim().split(/\r?\n/);
+        if (lines.length < 2) continue;
+        const headers = lines[0].split(",").map(h => h.replace(/^"|"$/g, "").trim());
+        const rows = lines.slice(1).map(line => {
+          const vals = line.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || line.split(",");
+          const o = {}; headers.forEach((h, i) => o[h] = (vals[i] || "").replace(/^"|"$/g, "").trim());
+          return o;
+        });
+        const pre = rows.map(r => Number(r.pre_score ?? r.pre_suds)).filter(v => !Number.isNaN(v));
+        const post = rows.map(r => Number(r.post_score ?? r.post_suds)).filter(v => !Number.isNaN(v));
+        if (pre.length >= 2) {
+          const r0 = rows[0];
+          const mod = r0.module || "Imported_CSV";
+          const res = MindBridgeEngine.saveSession({
+            moduleId: mod.toLowerCase().includes("focus") ? "04_focus_boundaries_trust" : "01_stress_lab",
+            moduleName: mod.replace(/_/g, " "),
+            higherIsBetter: mod.toLowerCase().includes("focus"),
+            schoolType: r0.school_type || "Imported CSV",
+            school: r0.school || "School Batch",
+            classGrade: r0.class_grade || "Class",
+            genderCohort: r0.gender_cohort || "Mixed",
+            dateISO: r0.session_date || new Date().toISOString().slice(0,10),
+            preScores: pre, postScores: post
+          });
+          if (res.ok) { selectedIds.add(res.id); added++; }
+        }
+      }
+      alert(`Imported ${added} CSV file(s) into your Local Session Vault.`);
+      renderVaultTable();
+    }
+
+    renderVaultTable();
+  </script>
+  <!-- OPTIONAL GOATCOUNTER ANALYTICS: Uncomment and replace YOUR-CODE -->
+  <!-- <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> -->
+</body>
+</html>
