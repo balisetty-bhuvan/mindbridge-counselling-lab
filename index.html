@@ -3,351 +3,688 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MindBridge Counselling Lab — Interactive Smartboard Mental Health Platform</title>
+  <title>MindBridge Counselling Lab</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f5f7fc;
       --surface: #ffffff;
-      --primary: #1b4965;
-      --primary-dark: #0f2f44;
-      --accent: #0f766e;
-      --accent-soft: #ccfbf1;
-      --purple: #6d28d9;
-      --purple-soft: #ede9fe;
-      --warm: #d97706;
-      --warm-soft: #fef3c7;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --radius: 16px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      padding-bottom: 60px;
+      --surface-soft: #f8fafd;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --brand-deep: #0b1f3a;
+      --brand-mid: #164e63;
+      --brand-teal: #0d9488;
+      --brand-indigo: #4338ca;
+      --brand-amber: #d97706;
+      --brand-violet: #6d28d9;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --shadow-hover: 0 16px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* Header / Hero */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+
+    /* Frosted Top Navigation */
     .navbar {
-      background: rgba(15, 47, 68, 0.96);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      padding: 13px 22px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(11, 31, 58, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 13px 24px;
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      box-shadow: 0 3px 14px rgba(0,0,0,0.16);
+      gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.12rem; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.2px;
+    }
     .brand-mark {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, #14b8a6, #38bdf8);
-      color: #0f172a; display: flex; align-items: center; justify-content: center; font-weight: 900;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2dd4bf 0%, #38bdf8 100%);
+      color: #0b1f3a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 12px rgba(45, 212, 191, 0.35);
     }
-    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .nav-pill {
-      color: #fff; text-decoration: none;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.28);
-      padding: 7px 13px; border-radius: 9px;
-      font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .nav-pill:hover { background: rgba(255,255,255,0.25); }
-    .nav-pill.lang-active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
-    .vault-count {
-      background: #10b981; color: #06281e; padding: 1px 7px; border-radius: 999px; font-size: 0.76rem; margin-left: 4px;
+    .nav-btn {
+      color: #f1f5f9;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s, transform 0.15s;
+    }
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+    .nav-btn.lang-active {
+      background: #fbbf24;
+      color: #0f172a;
+      border-color: #fbbf24;
+    }
+    .vault-pill {
+      background: #2dd4bf;
+      color: #042f2e;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
     }
 
+    /* Modern Aurora Hero */
     .hero {
-      background: linear-gradient(135deg, #0f2f44 0%, #1b4965 55%, #0f766e 100%);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(45, 212, 191, 0.26) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.32) 0%, transparent 48%),
+        radial-gradient(circle at 50% 100%, rgba(14, 165, 233, 0.2) 0%, transparent 50%),
+        linear-gradient(135deg, #0b1f3a 0%, #102a4c 52%, #0f3d4c 100%);
       color: #fff;
-      padding: 40px 20px 44px;
+      padding: 58px 20px 64px;
       text-align: center;
     }
-    .hero-inner { max-width: 920px; margin: 0 auto; }
-    .hero-tag {
-      display: inline-block;
-      background: rgba(255,255,255,0.15);
-      border: 1px solid rgba(255,255,255,0.3);
-      padding: 5px 14px; border-radius: 999px;
-      font-size: 0.8rem; font-weight: 700; margin-bottom: 14px;
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
     }
-    .hero h1 { font-size: clamp(1.7rem, 3.6vw, 2.45rem); font-weight: 900; margin-bottom: 12px; letter-spacing: -0.3px; }
-    .hero p { font-size: 1.02rem; opacity: 0.92; max-width: 760px; margin: 0 auto 22px; }
-    .hero-badges {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 18px;
     }
-    .hero-badge {
-      background: rgba(255,255,255,0.12);
-      padding: 7px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 700;
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.6px;
+      margin-bottom: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #dbeafe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(241, 245, 249, 0.9);
+      max-width: 680px;
+      margin: 0 auto 28px;
+      font-weight: 400;
+    }
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .highlight-chip {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 15px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #f8fafc;
     }
 
-    .container { max-width: 1120px; margin: 26px auto; padding: 0 16px; }
-
-    .section-head {
-      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px;
-      margin: 28px 0 14px;
+    /* Main Container */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
-    .section-head h2 { font-size: 1.38rem; color: var(--primary-dark); }
-    .section-head p { font-size: 0.9rem; color: var(--muted); }
 
-    /* Module Grid */
+    .section-block {
+      margin-top: 44px;
+    }
+    .section-header {
+      margin-bottom: 20px;
+    }
+    .section-header h2 {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--brand-deep);
+      letter-spacing: -0.3px;
+    }
+    .section-header p {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    /* Active Modules Grid */
     .mod-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+      gap: 20px;
     }
     .mod-card {
+      position: relative;
       background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(15,23,42,0.05);
-      transition: transform 0.15s, border-color 0.15s;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      overflow: hidden;
     }
-    .mod-card.live:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .mod-card.upcoming { opacity: 0.78; background: #f8fafc; border-style: dashed; }
-    .mod-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .mod-num { font-size: 0.78rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
-    .status-pill { font-size: 0.73rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
-    .pill-live { background: #dcfce7; color: #166534; }
-    .pill-new { background: var(--purple-soft); color: var(--purple); }
-    .pill-soon { background: #e2e8f0; color: #475569; }
-    .mod-card h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 7px; }
-    .mod-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
-    .mod-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .tag { font-size: 0.74rem; font-weight: 700; background: #eef3fa; color: var(--primary); padding: 3px 8px; border-radius: 6px; }
-    .mod-btn {
-      display: block; text-align: center; text-decoration: none;
-      background: var(--primary); color: #fff; font-weight: 700; font-size: 0.9rem;
-      padding: 10px 14px; border-radius: 10px;
+    .mod-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--card-accent, var(--brand-teal));
     }
-    .mod-btn.purple { background: var(--purple); }
-    .mod-btn.disabled { background: #cbd5e1; color: #475569; pointer-events: none; }
+    .mod-card.live:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-strong);
+    }
+    .mod-card.m1 { --card-accent: linear-gradient(90deg, #0d9488, #38bdf8); --btn-bg: #0f766e; --icon-bg: #ccfbf1; }
+    .mod-card.m2 { --card-accent: linear-gradient(90deg, #2563eb, #6366f1); --btn-bg: #1d4ed8; --icon-bg: #dbeafe; }
+    .mod-card.m3 { --card-accent: linear-gradient(90deg, #d97706, #f59e0b); --btn-bg: #b45309; --icon-bg: #fef3c7; }
+    .mod-card.m4 { --card-accent: linear-gradient(90deg, #7c3aed, #ec4899); --btn-bg: #6d28d9; --icon-bg: #ede9fe; }
 
-    /* Adaptive Schedule Framework (Needs-Driven, Editable Placeholder) */
+    .mod-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .mod-icon-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mod-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--icon-bg, #eef2ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+    .mod-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #15803d;
+      background: #dcfce7;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .status-dot::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #16a34a;
+    }
+    .mod-card h3 {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .mod-card p {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      margin-bottom: 20px;
+    }
+    .mod-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--btn-bg, var(--brand-deep));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: opacity 0.18s, transform 0.15s;
+    }
+    .mod-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Planned Modules (Clean, Compact Cards) */
+    .upcoming-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
+    }
+    .upcoming-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .upcoming-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .upcoming-tag {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: #e2e8f0;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .upcoming-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--brand-deep);
+      margin-bottom: 5px;
+    }
+    .upcoming-card p {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+
+    /* Clean Panels (School Contexts & Guidelines) */
     .panel {
       background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      margin-top: 26px;
-      box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
     }
-    .school-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 16px; }
+    .school-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 18px;
+    }
     .school-tab {
-      padding: 9px 14px; border-radius: 10px; border: 1.5px solid var(--border);
-      background: #f8fafc; font-weight: 700; font-size: 0.86rem; cursor: pointer; color: var(--primary);
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--ink-soft);
+      transition: all 0.18s;
     }
-    .school-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .school-tab:hover {
+      border-color: var(--brand-mid);
+      color: var(--brand-deep);
+    }
+    .school-tab.active {
+      background: var(--brand-deep);
+      color: #fff;
+      border-color: var(--brand-deep);
+      box-shadow: 0 4px 12px rgba(11, 31, 58, 0.18);
+    }
     .schedule-box {
-      background: #f8fafc; border: 1.5px dashed #94a3b8; border-radius: 12px; padding: 18px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
     }
     .slot-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
     }
     .slot-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 0.85rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.86rem;
     }
-    .slot-card strong { display: block; color: var(--primary); margin-bottom: 3px; }
+    .slot-card strong {
+      display: block;
+      color: var(--brand-deep);
+      margin-bottom: 4px;
+      font-size: 0.88rem;
+    }
+    .slot-card span {
+      color: var(--ink-soft);
+    }
 
-    /* Ethics & Validity Grid */
-    .ethics-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px;
+    /* Guidelines Grid */
+    .guidelines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
     }
-    .ethics-item {
-      background: #f8fafc; border-left: 4px solid var(--accent); border-radius: 10px; padding: 14px; font-size: 0.88rem;
+    .guide-tile {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
     }
-    .ethics-item h4 { color: var(--primary); margin-bottom: 5px; font-size: 0.95rem; }
+    .guide-tile h4 {
+      color: var(--brand-deep);
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .guide-tile p {
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+    }
 
     footer {
-      text-align: center; margin-top: 34px; color: var(--muted); font-size: 0.85rem; padding: 0 16px;
+      text-align: center;
+      margin-top: 46px;
+      padding: 0 20px;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+    }
+    footer strong { color: var(--brand-deep); }
+
+    @media (max-width: 640px) {
+      .hero { padding: 44px 16px 50px; }
+      .panel { padding: 20px; }
     }
   </style>
 </head>
 <body>
 
   <nav class="navbar">
-    <div class="brand">
-      <div class="brand-mark">M</div>
-      <span data-en="MindBridge Counselling Lab" data-te="మైండ్‌బ్రిడ్జ్ కౌన్సెలింగ్ ల్యాబ్">MindBridge Counselling Lab</span>
-    </div>
-    <div class="nav-actions">
-      <a href="dashboard.html" class="nav-pill">📊 <span data-en="Saved Sessions Vault" data-te="సేవ్ చేసిన సెషన్లు">Saved Sessions Vault</span> <span class="vault-count" id="vaultCountBadge">0</span></a>
-      <button type="button" class="nav-pill" id="langBtn" onclick="toggleLanguage()">తెలుగు / EN</button>
-      <button type="button" class="nav-pill" onclick="MindBridgeEngine.toggleFullscreen()">⛶ <span data-en="Smartboard" data-te="ఫుల్ స్క్రీన్">Smartboard</span></button>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">M</div>
+        <span data-en="MindBridge Counselling Lab" data-te="మైండ్‌బ్రిడ్జ్ కౌన్సెలింగ్ ల్యాబ్">MindBridge Counselling Lab</span>
+      </a>
+      <div class="nav-actions">
+        <a href="dashboard.html" class="nav-btn">
+          📊 <span data-en="Session Records" data-te="సెషన్ రికార్డులు">Session Records</span>
+          <span class="vault-pill" id="vaultCountBadge">0</span>
+        </a>
+        <button type="button" class="nav-btn" id="langBtn" onclick="toggleLanguage()">తెలుగు / EN</button>
+        <button type="button" class="nav-btn" onclick="MindBridgeEngine.toggleFullscreen()">⛶ <span data-en="Full Screen" data-te="ఫుల్ స్క్రీన్">Full Screen</span></button>
+      </div>
     </div>
   </nav>
 
   <header class="hero">
     <div class="hero-inner">
-      <div class="hero-tag" data-en="ICT-Enabled School Counselling Innovation • Classes 6–12" data-te="స్మార్ట్‌బోర్డ్ ఆధారిత పాఠశాల కౌన్సెలింగ్ వేదిక • 6–12 తరగతులు">ICT-Enabled School Counselling Innovation • Classes 6–12</div>
-      <h1 data-en="Interactive Smartboard Group Counselling with Built-In Statistical Analysis" data-te="స్మార్ట్‌బోర్డ్ ఇంటరాక్టివ్ కౌన్సెలింగ్ & అంతర్నిర్మిత గణాంక విశ్లేషణ">Interactive Smartboard Group Counselling with Built-In Statistical Analysis</h1>
-      <p data-en="Designed for EMRS, AP Residential Schools, KVS, and Government ZPHS classrooms. Runs 100% offline from a USB pen drive—combining participatory student activities with instant Mean, Median, Mode, SD, Paired t-Test, and Chi-Square outcome reports."
-         data-te="EMRS, ఏపీ రెసిడెన్షియల్, KVS మరియు ప్రభుత్వ పాఠశాలల కోసం రూపొందించబడింది. ఇంటర్నెట్ లేకుండానే పెన్-డ్రైవ్ ద్వారా పనిచేస్తూ, సెషన్ ముగియగానే పూర్తి గణాంక ఫలితాలు & గ్రాఫ్‌లను ఇస్తుంది.">
-        Designed for EMRS, AP Residential Schools, KVS, and Government ZPHS classrooms. Runs 100% offline from a USB pen drive—combining participatory student activities with instant Mean, Median, Mode, SD, Paired t-Test, and Chi-Square outcome reports.
+      <div class="hero-eyebrow" data-en="School Group Counselling Platform • Classes 6–12" data-te="పాఠశాల గ్రూప్ కౌన్సెలింగ్ వేదిక • 6–12 తరగతులు">School Group Counselling Platform • Classes 6–12</div>
+      <h1 data-en="Interactive Smartboard Group Counselling" data-te="స్మార్ట్‌బోర్డ్ ఇంటరాక్టివ్ గ్రూప్ కౌన్సెలింగ్">Interactive Smartboard Group Counselling</h1>
+      <p data-en="Designed for EMRS, AP Residential Schools, KVS, and Government ZPHS classrooms. Works completely offline and combines interactive student activities with automatic session summaries and visual reports."
+         data-te="EMRS, ఏపీ రెసిడెన్షియల్, KVS మరియు ప్రభుత్వ ZPHS తరగతి గదుల కోసం రూపొందించబడింది. ఇంటర్నెట్ లేకుండానే పనిచేస్తూ, ఇంటరాక్టివ్ కృత్యాలతో పాటు తక్షణ సెషన్ నివేదికలను అందిస్తుంది.">
+        Designed for EMRS, AP Residential Schools, KVS, and Government ZPHS classrooms. Works completely offline and combines interactive student activities with automatic session summaries and visual reports.
       </p>
-      <div class="hero-badges">
-        <span class="hero-badge">🔌 100% Offline Pen-Drive Ready</span>
-        <span class="hero-badge">📊 Built-In t-Test, χ² &amp; SVG Charts</span>
-        <span class="hero-badge">🗣️ English / తెలుగు Bilingual</span>
-        <span class="hero-badge">🔒 Zero-PII (DPDP Act 2023)</span>
+      <div class="hero-highlights">
+        <span class="highlight-chip" data-en="100% Offline Ready" data-te="పూర్తిగా ఆఫ్‌లైన్ సౌకర్యం">100% Offline Ready</span>
+        <span class="highlight-chip" data-en="Built-In Session Reports" data-te="తక్షణ సెషన్ నివేదికలు">Built-In Session Reports</span>
+        <span class="highlight-chip" data-en="English & తెలుగు Support" data-te="తెలుగు & ఇంగ్లీష్ సౌకర్యం">English &amp; తెలుగు Support</span>
+        <span class="highlight-chip" data-en="Student Privacy First" data-te="విద్యార్థుల గోప్యతకు ప్రాధాన్యత">Student Privacy First</span>
       </div>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- ACTIVE COUNSELLING MODULES -->
-    <div class="section-head">
-      <div>
-        <h2 data-en="Active Interactive Counselling Modules" data-te="అందుబాటులో ఉన్న ఇంటరాక్టివ్ కౌన్సెలింగ్ మాడ్యూల్స్">Active Interactive Counselling Modules</h2>
-        <p data-en="Tap any live module to launch on your classroom smartboard or mobile device." data-te="తరగతి గది స్మార్ట్‌బోర్డ్ లేదా మొబైల్‌లో ప్రారంభించడానికి ఏదైనా మాడ్యూల్‌ను నొక్కండి.">Tap any live module to launch on your classroom smartboard or mobile device.</p>
-      </div>
-    </div>
-
-    <div class="mod-grid">
-      <!-- Module 01 -->
-      <article class="mod-card live">
-        <div>
-          <div class="mod-top"><span class="mod-num">Module 01</span><span class="status-pill pill-live">v2.0 • Full Stats + తెలుగు</span></div>
-          <h3 data-en="Stress Lab (Stress & Anger Regulation)" data-te="ఒత్తిడి & కోపం నియంత్రణ ల్యాబ్ (Stress Lab)">Stress Lab (Stress &amp; Anger Regulation)</h3>
-          <p data-en="Pre/Post SUDS thermometer, interactive somatic body mapping (Chi-Square χ²), drag-and-drop Locus of Control sorting, 4–4–6 breathing reset, and instant PDF report."
-             data-te="సెషన్ ముందు/తర్వాత ఒత్తిడి స్థాయి, శరీర సంకేతాల మ్యాపింగ్, నా నియంత్రణలో ఉన్నవి/లేనివి ఆట, 4–4–6 శ్వాస వ్యాయామం & తక్షణ గణాంక నివేదిక.">
-            Pre/Post SUDS thermometer, interactive somatic body mapping (Chi-Square χ²), drag-and-drop Locus of Control sorting, 4–4–6 breathing reset, and instant PDF report.
-          </p>
-          <div class="mod-tags"><span class="tag">Paired t-Test</span><span class="tag">Chi-Square χ²</span><span class="tag">Auto-Vault</span></div>
-        </div>
-        <a href="worksheets/01_stress_lab.html" class="mod-btn" data-en="Launch Stress Lab →" data-te="Stress Lab ప్రారంభించండి →">Launch Stress Lab →</a>
-      </article>
-
-      <!-- Module 04 (NEW Student Co-Designed) -->
-      <article class="mod-card live" style="border-color:#c4b5fd;">
-        <div>
-          <div class="mod-top"><span class="mod-num">Module 04 • Student-Requested</span><span class="status-pill pill-new">NEW • Full Stats + తెలుగు</span></div>
-          <h3 data-en="Focus, Self-Control & Friendship Boundaries" data-te="ఏకాగ్రత, ఆత్మ నియంత్రణ & స్నేహ హద్దులు">Focus, Self-Control &amp; Friendship Boundaries</h3>
-          <p data-en="Co-designed directly from Class 9 student needs: Classroom distraction poll (Thought Parking Lot), Attraction Self-Control ('Zoom Out 2 Years'), and Friend Betrayal ('Circles of Trust')."
-             data-te="9వ తరగతి విద్యార్థుల నిజమైన సమస్యల ఆధారంగా: తరగతిలో ఏకాగ్రత, ఆకర్షణ నియంత్రణ & స్నేహితుల నమ్మకద్రోహాన్ని ప్రశాంతంగా ఎదుర్కోవడం.">
-            Co-designed directly from Class 9 student needs: Classroom distraction poll (Thought Parking Lot), Attraction Self-Control ("Zoom Out 2 Years"), and Friend Betrayal ("Circles of Trust").
-          </p>
-          <div class="mod-tags"><span class="tag">Classroom Focus</span><span class="tag">Boundaries</span><span class="tag">Auto-Vault</span></div>
-        </div>
-        <a href="worksheets/04_focus_boundaries_trust.html" class="mod-btn purple" data-en="Launch Module 04 →" data-te="మాడ్యూల్ 04 ప్రారంభించండి →">Launch Module 04 →</a>
-      </article>
-
-      <!-- Module 02 (Existing) -->
-      <article class="mod-card live">
-        <div>
-          <div class="mod-top"><span class="mod-num">Module 02</span><span class="status-pill pill-live">Live Module</span></div>
-          <h3 data-en="POCSO & Personal Safety Shield" data-te="POCSO & వ్యక్తిగత భద్రతా కవచం">POCSO &amp; Personal Safety Shield</h3>
-          <p data-en="Trauma-informed myth-busting, safe vs. unsafe boundary scenarios, and No–Go–Tell help-seeking practice aligned with POCSO Act, 2012."
-             data-te="POCSO చట్టం 2012 ప్రకారం సురక్షిత సరిహద్దులు, అపోహల నివారణ & No–Go–Tell రక్షణ సాధన.">
-            Trauma-informed myth-busting, safe vs. unsafe boundary scenarios, and No–Go–Tell help-seeking practice aligned with POCSO Act, 2012.
-          </p>
-          <div class="mod-tags"><span class="tag">POCSO 2012</span><span class="tag">No–Go–Tell</span><span class="tag">CSV Export</span></div>
-        </div>
-        <a href="worksheets/02_pocso_shield.html" class="mod-btn" data-en="Launch POCSO Shield →" data-te="POCSO Shield ప్రారంభించండి →">Launch POCSO Shield →</a>
-      </article>
-
-      <!-- Module 03 (Existing) -->
-      <article class="mod-card live">
-        <div>
-          <div class="mod-top"><span class="mod-num">Module 03</span><span class="status-pill pill-live">Live Module</span></div>
-          <h3 data-en="Rooted & Ready (Hostel Adjustment)" data-te="హాస్టల్ జీవితానికి అలవాటు & ధైర్యం">Rooted &amp; Ready (Hostel Adjustment)</h3>
-          <p data-en="Residential campus transition mapping, homesickness normalization, peer belonging, and healthy evening study routines."
-             data-te="రెసిడెన్షియల్ హాస్టల్‌లో ఇంటి బెంగను అధిగమించడం, స్నేహం & సాయంత్రం చదువు అలవాట్లు.">
-            Residential campus transition mapping, homesickness normalization, peer belonging, and healthy evening study routines.
-          </p>
-          <div class="mod-tags"><span class="tag">Hostel Life</span><span class="tag">NEP 2020</span><span class="tag">CSV Export</span></div>
-        </div>
-        <a href="worksheets/03_hostel_resilience.html" class="mod-btn" data-en="Launch Hostel Adjustment →" data-te="హాస్టల్ మాడ్యూల్ ప్రారంభించండి →">Launch Hostel Adjustment →</a>
-      </article>
-    </div>
-
-    <!-- EXPANSION PIPELINE -->
-    <div class="section-head">
-      <div>
-        <h2 data-en="Curriculum Expansion Pipeline (Modules 05–08)" data-te="రాబోయే మాడ్యూల్స్ (05–08)">Curriculum Expansion Pipeline (Modules 05–08)</h2>
-        <p data-en="Upcoming modules shaped by student needs assessments and national prevention priorities." data-te="విద్యార్థుల అవసరాలు & జాతీయ మార్గదర్శకాల ఆధారంగా సిద్ధమవుతున్న తదుపరి మాడ్యూల్స్.">Upcoming modules shaped by student needs assessments and national prevention priorities.</p>
-      </div>
-    </div>
-
-    <div class="mod-grid">
-      <article class="mod-card upcoming">
-        <div><div class="mod-top"><span class="mod-num">Module 05</span><span class="status-pill pill-soon">In Development</span></div>
-        <h3>Peer Pressure &amp; Substance Refusal</h3>
-        <p>Motivational Interviewing &amp; assertive refusal scripts aligned with Nasha Mukt Vidyalaya (2026–2029).</p></div>
-        <span class="mod-btn disabled">Coming Soon</span>
-      </article>
-      <article class="mod-card upcoming">
-        <div><div class="mod-top"><span class="mod-num">Module 06</span><span class="status-pill pill-soon">In Development</span></div>
-        <h3>Digital Wellbeing &amp; Dopamine Balance</h3>
-        <p>Managing reel-scrolling habits, sleep hygiene, and healthy screen boundaries during vacations &amp; day-school hours.</p></div>
-        <span class="mod-btn disabled">Coming Soon</span>
-      </article>
-      <article class="mod-card upcoming">
-        <div><div class="mod-top"><span class="mod-num">Module 07</span><span class="status-pill pill-soon">In Development</span></div>
-        <h3>Exam Anxiety &amp; Memory Retrieval Lab</h3>
-        <p>Active recall, spaced practice, and exam-hall panic resets for Classes 9–12 board cohorts.</p></div>
-        <span class="mod-btn disabled">Coming Soon</span>
-      </article>
-      <article class="mod-card upcoming">
-        <div><div class="mod-top"><span class="mod-num">Module 08</span><span class="status-pill pill-soon">In Development</span></div>
-        <h3>Talent Discovery &amp; Career Pathways</h3>
-        <p>Strengths mapping, vocational + STEM/humanities exploration tailored to rural and urban youth aspirations.</p></div>
-        <span class="mod-btn disabled">Coming Soon</span>
-      </article>
-    </div>
-
-    <!-- ADAPTIVE SCHOOL-CONTEXT SCHEDULE FRAMEWORK (FLEXIBLE PLACEHOLDER) -->
-    <section class="panel" id="schedulePanel">
-      <h2 style="color:var(--primary-dark); font-size:1.3rem;" data-en="Adaptive Counselling Schedule Framework (Needs-Driven — Ready for Local Insertion)" data-te="పాఠశాల రకాన్ని బట్టి మారే కౌన్సెలింగ్ షెడ్యూల్ ఫ్రేమ్‌వర్క్">Adaptive Counselling Schedule Framework (Needs-Driven — Ready for Local Insertion)</h2>
-      <p style="font-size:0.9rem; color:var(--muted); margin-top:4px;"
-         data-en="Student needs, talents, and daily routines differ sharply across residential tribal campuses, AP Gurukulams, KVS day schools, and ZPHS schools. Rather than enforcing a rigid one-size-fits-all calendar, this flexible slot framework is ready for school-specific schedules after conducting a local Student Needs & Talents Assessment."
-         data-te="రెసిడెన్షియల్ పాఠశాలలు, KVS మరియు ZPHS విద్యార్థుల అవసరాలు వేర్వేరుగా ఉంటాయి. ఒకే స్థిరమైన టైమ్‌టేబుల్ కాకుండా, స్థానిక విద్యార్థుల అవసరాలు & ప్రతిభ ఆధారంగా షెడ్యూల్‌ను ఇక్కడ చేర్చుకోవచ్చు.">
-        Student needs, talents, and daily routines differ sharply across residential tribal campuses, AP Gurukulams, KVS day schools, and ZPHS schools. Rather than enforcing a rigid one-size-fits-all calendar, this flexible slot framework is ready for school-specific schedules after conducting a local Student Needs &amp; Talents Assessment.
-      </p>
-
-      <div class="school-tabs">
-        <button type="button" class="school-tab active" onclick="showContext('emrs', this)">EMRS / Central Residential</button>
-        <button type="button" class="school-tab" onclick="showContext('apreis', this)">AP Residential (APREIS / Gurukulam)</button>
-        <button type="button" class="school-tab" onclick="showContext('kvs', this)">Central Day Schools (KVS / CBSE)</button>
-        <button type="button" class="school-tab" onclick="showContext('zphs', this)">State Govt. / ZPHS Schools</button>
+    <!-- ACTIVE MODULES (STRICT SEQUENCE 01 -> 02 -> 03 -> 04) -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2 data-en="Group Counselling Modules" data-te="గ్రూప్ కౌన్సెలింగ్ మాడ్యూల్స్">Group Counselling Modules</h2>
+        <p data-en="Select a module below to begin an interactive classroom or hostel session." data-te="తరగతి గది లేదా హాస్టల్ సెషన్ ప్రారంభించడానికి క్రింది మాడ్యూల్‌ను ఎంచుకోండి.">Select a module below to begin an interactive classroom or hostel session.</p>
       </div>
 
-      <div class="schedule-box" id="scheduleContextBox"></div>
+      <div class="mod-grid">
+        <!-- Module 01 -->
+        <article class="mod-card live m1">
+          <div>
+            <div class="mod-meta">
+              <div class="mod-icon-wrap">
+                <div class="mod-icon">🧠</div>
+                <span class="mod-num">Module 01</span>
+              </div>
+              <span class="status-dot" data-en="Active" data-te="అందుబాటులో ఉంది">Active</span>
+            </div>
+            <h3 data-en="Stress Lab" data-te="ఒత్తిడి నియంత్రణ ల్యాబ్ (Stress Lab)">Stress Lab</h3>
+            <p data-en="Stress and anger check-in, body-signal mapping, controllable vs. uncontrollable sorting, and guided calm breathing."
+               data-te="ఒత్తిడి మరియు కోపం పరిశీలన, శరీర సంకేతాల గుర్తింపు, నియంత్రణ ఆట మరియు ప్రశాంత శ్వాస వ్యాయామం.">
+              Stress and anger check-in, body-signal mapping, controllable vs. uncontrollable sorting, and guided calm breathing.
+            </p>
+          </div>
+          <a href="worksheets/01_stress_lab.html" class="mod-btn" data-en="Open Stress Lab →" data-te="Stress Lab తెరవండి →">Open Stress Lab →</a>
+        </article>
+
+        <!-- Module 02 -->
+        <article class="mod-card live m2">
+          <div>
+            <div class="mod-meta">
+              <div class="mod-icon-wrap">
+                <div class="mod-icon">🛡️</div>
+                <span class="mod-num">Module 02</span>
+              </div>
+              <span class="status-dot" data-en="Active" data-te="అందుబాటులో ఉంది">Active</span>
+            </div>
+            <h3 data-en="POCSO & Personal Safety Shield" data-te="POCSO & వ్యక్తిగత భద్రతా కవచం">POCSO &amp; Personal Safety Shield</h3>
+            <p data-en="Myth-busting, safe vs. unsafe boundary scenarios, and No–Go–Tell safety practice aligned with the POCSO Act, 2012."
+               data-te="POCSO చట్టం 2012 ప్రకారం అపోహల నివారణ, సురక్షిత హద్దులు మరియు No–Go–Tell రక్షణ సాధన.">
+              Myth-busting, safe vs. unsafe boundary scenarios, and No–Go–Tell safety practice aligned with the POCSO Act, 2012.
+            </p>
+          </div>
+          <a href="worksheets/02_pocso_shield.html" class="mod-btn" data-en="Open POCSO Shield →" data-te="POCSO Shield తెరవండి →">Open POCSO Shield →</a>
+        </article>
+
+        <!-- Module 03 -->
+        <article class="mod-card live m3">
+          <div>
+            <div class="mod-meta">
+              <div class="mod-icon-wrap">
+                <div class="mod-icon">🏡</div>
+                <span class="mod-num">Module 03</span>
+              </div>
+              <span class="status-dot" data-en="Active" data-te="అందుబాటులో ఉంది">Active</span>
+            </div>
+            <h3 data-en="Rooted & Ready (Hostel Adjustment)" data-te="హాస్టల్ జీవితానికి అలవాటు & ధైర్యం">Rooted &amp; Ready (Hostel Adjustment)</h3>
+            <p data-en="Managing homesickness, building peer belonging, and setting steady evening study routines in residential campuses."
+               data-te="రెసిడెన్షియల్ హాస్టల్‌లో ఇంటి బెంగను అధిగమించడం, మంచి స్నేహం మరియు సాయంత్రం చదువు అలవాట్లు.">
+              Managing homesickness, building peer belonging, and setting steady evening study routines in residential campuses.
+            </p>
+          </div>
+          <a href="worksheets/03_hostel_resilience.html" class="mod-btn" data-en="Open Hostel Adjustment →" data-te="హాస్టల్ మాడ్యూల్ తెరవండి →">Open Hostel Adjustment →</a>
+        </article>
+
+        <!-- Module 04 -->
+        <article class="mod-card live m4">
+          <div>
+            <div class="mod-meta">
+              <div class="mod-icon-wrap">
+                <div class="mod-icon">🎯</div>
+                <span class="mod-num">Module 04</span>
+              </div>
+              <span class="status-dot" data-en="Active" data-te="అందుబాటులో ఉంది">Active</span>
+            </div>
+            <h3 data-en="Focus, Self-Control & Friendship Boundaries" data-te="ఏకాగ్రత, ఆత్మ నియంత్రణ & స్నేహ హద్దులు">Focus, Self-Control &amp; Friendship Boundaries</h3>
+            <p data-en="Classroom concentration strategies, handling peer attraction thoughtfully, and responding calmly to friendship conflicts."
+               data-te="తరగతిలో ఏకాగ్రత పెంచుకునే పద్ధతులు, ఆకర్షణ నియంత్రణ మరియు స్నేహితుల మధ్య విభేదాలను ప్రశాంతంగా ఎదుర్కోవడం.">
+              Classroom concentration strategies, handling peer attraction thoughtfully, and responding calmly to friendship conflicts.
+            </p>
+          </div>
+          <a href="worksheets/04_focus_boundaries_trust.html" class="mod-btn" data-en="Open Focus & Boundaries →" data-te="మాడ్యూల్ 04 తెరవండి →">Open Focus &amp; Boundaries →</a>
+        </article>
+      </div>
     </section>
 
-    <!-- CLINICAL VALIDITY & ZERO-PII ETHICS CHARTER -->
-    <section class="panel">
-      <h2 style="color:var(--primary-dark); font-size:1.25rem;" data-en="Clinical Validity, National Policy Alignment & Ethics Charter" data-te="శాస్త్రీయ ప్రామాణికత, జాతీయ విధానాలు & గోప్యతా నియమాలు">Clinical Validity, National Policy Alignment &amp; Ethics Charter</h2>
-      <div class="ethics-grid">
-        <div class="ethics-item">
-          <h4>Policy Alignment</h4>
-          <p>Built around <b>NEP 2020</b> holistic student wellbeing, <b>NCERT Manodarpan</b>, <b>POCSO Act (2012)</b>, and <b>Nasha Mukt Vidyalaya (2026–2029)</b>.</p>
+    <!-- UPCOMING MODULES (05 -> 08) -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2 data-en="Upcoming Modules" data-te="రాబోయే మాడ్యూల్స్">Upcoming Modules</h2>
+        <p data-en="Additional topics currently under preparation for Classes 6–12." data-te="6–12 తరగతుల కోసం తదుపరి సిద్ధమవుతున్న అంశాలు.">Additional topics currently under preparation for Classes 6–12.</p>
+      </div>
+
+      <div class="upcoming-grid">
+        <article class="upcoming-card">
+          <div class="upcoming-top">
+            <span class="mod-num">Module 05</span>
+            <span class="upcoming-tag" data-en="Upcoming" data-te="త్వరలో">Upcoming</span>
+          </div>
+          <h3 data-en="Peer Pressure & Substance Refusal" data-te="స్నేహితుల ఒత్తిడి & వ్యసనాల నివారణ">Peer Pressure &amp; Substance Refusal</h3>
+          <p data-en="Assertive refusal practice and healthy decision-making aligned with Nasha Mukt Vidyalaya." data-te="నషా ముక్త్ విద్యాలయ మార్గదర్శకాల ప్రకారం దృఢమైన నిర్ణయాలు & ఆరోగ్యకరమైన అలవాట్లు.">Assertive refusal practice and healthy decision-making aligned with Nasha Mukt Vidyalaya.</p>
+        </article>
+
+        <article class="upcoming-card">
+          <div class="upcoming-top">
+            <span class="mod-num">Module 06</span>
+            <span class="upcoming-tag" data-en="Upcoming" data-te="త్వరలో">Upcoming</span>
+          </div>
+          <h3 data-en="Digital Wellbeing & Screen Habits" data-te="డిజిటల్ శ్రేయస్సు & స్క్రీన్ అలవాట్లు">Digital Wellbeing &amp; Screen Habits</h3>
+          <p data-en="Balanced mobile use, sleep hygiene, and managing short-video distractions." data-te="మొబైల్ వినియోగ నియంత్రణ, మంచి నిద్ర మరియు ఏకాగ్రతను కాపాడుకోవడం.">Balanced mobile use, sleep hygiene, and managing short-video distractions.</p>
+        </article>
+
+        <article class="upcoming-card">
+          <div class="upcoming-top">
+            <span class="mod-num">Module 07</span>
+            <span class="upcoming-tag" data-en="Upcoming" data-te="త్వరలో">Upcoming</span>
+          </div>
+          <h3 data-en="Exam Readiness & Memory Skills" data-te="పరీక్షల సన్నద్ధత & జ్ఞాపకశక్తి నైపుణ్యాలు">Exam Readiness &amp; Memory Skills</h3>
+          <p data-en="Active revision methods and calming exam-hall anxiety for Classes 9–12." data-te="9–12 తరగతుల కోసం పరీక్షల భయం తొలగించుకోవడం & చదువు పద్ధతులు.">Active revision methods and calming exam-hall anxiety for Classes 9–12.</p>
+        </article>
+
+        <article class="upcoming-card">
+          <div class="upcoming-top">
+            <span class="mod-num">Module 08</span>
+            <span class="upcoming-tag" data-en="Upcoming" data-te="త్వరలో">Upcoming</span>
+          </div>
+          <h3 data-en="Strengths & Career Exploration" data-te="ప్రతిభ గుర్తింపు & కెరీర్ మార్గదర్శనం">Strengths &amp; Career Exploration</h3>
+          <p data-en="Identifying personal talents and exploring academic, technical, and vocational pathways." data-te="విద్యార్థుల ప్రతిభను గుర్తించి విద్యా & వృత్తి అవకాశాలను పరిచయం చేయడం.">Identifying personal talents and exploring academic, technical, and vocational pathways.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCHOOL-SPECIFIC PLANNING FRAMEWORK -->
+    <section class="section-block">
+      <div class="panel">
+        <div class="section-header" style="margin-bottom: 6px;">
+          <h2 data-en="School-Wise Counselling Schedule Framework" data-te="పాఠశాల రకాన్ని బట్టి కౌన్సెలింగ్ ప్రణాళిక">School-Wise Counselling Schedule Framework</h2>
+          <p data-en="Student needs and routines vary across residential and day schools. Counsellors can adapt these slots based on their school's local student needs assessment."
+             data-te="రెసిడెన్షియల్ మరియు డే స్కూల్ విద్యార్థుల అవసరాలు వేర్వేరుగా ఉంటాయి. స్థానిక విద్యార్థుల అవసరాలను బట్టి ఈ ప్రణాళికను మార్చుకోవచ్చు.">
+            Student needs and routines vary across residential and day schools. Counsellors can adapt these slots based on their school's local student needs assessment.
+          </p>
         </div>
-        <div class="ethics-item">
-          <h4>Psychometric Rigour</h4>
-          <p>Computes <b>Mean, Median, Mode, SD, Variance, IQR, Paired t-Test (95% CI), Cohen's d, Welch's t-Test, and Chi-Square (χ²)</b> natively inside the browser.</p>
+
+        <div class="school-tabs">
+          <button type="button" class="school-tab active" onclick="showContext('emrs', this)">EMRS / Central Residential</button>
+          <button type="button" class="school-tab" onclick="showContext('apreis', this)">AP Residential (APREIS / Gurukulam)</button>
+          <button type="button" class="school-tab" onclick="showContext('kvs', this)">Central Schools (KVS / CBSE)</button>
+          <button type="button" class="school-tab" onclick="showContext('zphs', this)">State Govt. / ZPHS</button>
         </div>
-        <div class="ethics-item">
-          <h4>Zero-PII Child Privacy</h4>
-          <p>No student names, admission numbers, or personal disclosures are ever collected or uploaded—100% aligned with India's <b>DPDP Act, 2023</b> &amp; APA/NCERT ethics.</p>
+
+        <div class="schedule-box" id="scheduleContextBox"></div>
+      </div>
+    </section>
+
+    <!-- GUIDELINES & STUDENT PRIVACY -->
+    <section class="section-block">
+      <div class="panel">
+        <div class="section-header" style="margin-bottom: 6px;">
+          <h2 data-en="Institutional Alignment & Student Privacy" data-te="జాతీయ మార్గదర్శకాలు & విద్యార్థుల గోప్యత">Institutional Alignment &amp; Student Privacy</h2>
         </div>
-        <div class="ethics-item">
-          <h4>24×7 Crisis Referral Anchors</h4>
-          <p>Every module reinforces safe human follow-up and national helplines: <b>Tele-MANAS: 14416 / 1800-891-4416</b> and <b>Childline India: 1098</b>.</p>
+        <div class="guidelines-grid">
+          <div class="guide-tile">
+            <h4 data-en="National Guidelines" data-te="జాతీయ విధానాల అనుసంధానం">National Guidelines</h4>
+            <p data-en="Aligned with NEP 2020 student wellbeing goals, NCERT Manodarpan, the POCSO Act (2012), and Nasha Mukt Vidyalaya." data-te="NEP 2020, NCERT మనోదర్పణ్, POCSO చట్టం (2012) మరియు నషా ముక్త్ విద్యాలయ మార్గదర్శకాలకు అనుగుణంగా రూపొందించబడింది.">Aligned with NEP 2020 student wellbeing goals, NCERT Manodarpan, the POCSO Act (2012), and Nasha Mukt Vidyalaya.</p>
+          </div>
+          <div class="guide-tile">
+            <h4 data-en="Outcome Documentation" data-te="సెషన్ ఫలితాల నమోదు">Outcome Documentation</h4>
+            <p data-en="Generates classroom-level descriptive and pre/post summaries inside the browser, with optional PDF print and CSV export." data-te="సెషన్ ముగియగానే గణాంక సారాంశం, గ్రాఫ్‌లు, PDF ప్రింట్ మరియు CSV డౌన్‌లోడ్ సౌకర్యం ఉంటుంది.">Generates classroom-level descriptive and pre/post summaries inside the browser, with optional PDF print and CSV export.</p>
+          </div>
+          <div class="guide-tile">
+            <h4 data-en="Zero Personal Identifiers" data-te="వ్యక్తిగత వివరాలు సేకరించబడవు">Zero Personal Identifiers</h4>
+            <p data-en="No student names, admission numbers, or private disclosures are stored or sent online—safeguarding child confidentiality." data-te="విద్యార్థుల పేర్లు లేదా వ్యక్తిగత వివరాలు ఎక్కడా సేకరించబడవు—పిల్లల గోప్యత పూర్తిగా రక్షించబడుతుంది.">No student names, admission numbers, or private disclosures are stored or sent online—safeguarding child confidentiality.</p>
+          </div>
+          <div class="guide-tile">
+            <h4 data-en="24×7 Support Helplines" data-te="24×7 సహాయ నంబర్లు">24×7 Support Helplines</h4>
+            <p data-en="Reinforces safe adult follow-up along with national helplines: Tele-MANAS (14416) and Childline India (1098)." data-te="అవసరమైన విద్యార్థులకు వ్యక్తిగత సహాయం మరియు జాతీయ హెల్ప్‌లైన్లు: Tele-MANAS (14416), Childline (1098).">Reinforces safe adult follow-up along with national helplines: Tele-MANAS (14416) and Childline India (1098).</p>
+          </div>
         </div>
       </div>
     </section>
@@ -355,8 +692,7 @@
   </main>
 
   <footer>
-    <p><strong>MindBridge Counselling Lab</strong> • Conceived &amp; Developed by <strong>Balachetti Bhuvan</strong> (School Counsellor, EMRS Gangaraju Madugula | NCERT DCGC Trainee, RIE Mysuru)</p>
-    <p style="margin-top:4px;">Open, zero-cost offline smartboard resource for school counsellors across India.</p>
+    <p><strong>MindBridge Counselling Lab</strong> • Developed by <strong>Balachetti Bhuvan</strong>, School Counsellor (EMRS Gangaraju Madugula | NCERT DCGC, RIE Mysuru)</p>
   </footer>
 
   <script src="mindbridge-engine.js"></script>
@@ -365,43 +701,43 @@
 
     const contextData = {
       emrs: {
-        title: "EMRS / Central Residential Schools — Needs-Driven Schedule Template (Customizable)",
-        focus: "Key Context Priorities: Hostel adjustment & homesickness, cultural pride, boys/girls separate evening or classroom cohorts, POCSO safety, substance refusal, and board exam transition.",
+        title: "EMRS / Central Residential Schools",
+        focus: "Focus areas: Hostel adjustment, separate boys' and girls' cohorts, emotional regulation, personal safety, and board exam transitions.",
         slots: [
-          { term: "Phase 1 • Student Needs & Talent Discovery", text: "Baseline needs poll + Module 03 (Hostel Adjustment) + Talent Mapping [Ready for local dates]" },
-          { term: "Phase 2 • Emotional & Safety Core", text: "Module 01 (Stress Lab) + Module 02 (POCSO Shield) [Ready for local dates]" },
-          { term: "Phase 3 • Student-Choice & Boundaries", text: "Module 04 (Focus, Self-Control & Friendship Boundaries) + Module 05 (Substance Refusal)" },
-          { term: "Phase 4 • Pre-Exam & Career Transition", text: "Module 07 (Exam Readiness) + Module 08 (Career Pathways) + Term Vault Impact Report" }
+          { term: "Term 1 • Orientation & Needs Check", text: "Local student needs survey + Module 03 (Hostel Adjustment) [Insert school dates]" },
+          { term: "Term 2 • Stress & Personal Safety", text: "Module 01 (Stress Lab) + Module 02 (POCSO Shield) [Insert school dates]" },
+          { term: "Term 3 • Focus & Healthy Boundaries", text: "Module 04 (Focus, Self-Control & Boundaries) + Peer Pressure [Insert school dates]" },
+          { term: "Term 4 • Exams & Career Guidance", text: "Exam Readiness + Strengths & Career Exploration + Term Report" }
         ]
       },
       apreis: {
-        title: "AP Residential Schools (APREIS / APTWREIS / Gurukulam) — Schedule Template (Customizable)",
-        focus: "Key Context Priorities: Bilingual Telugu–English smartboard facilitation, hostel study-hour focus, emotional regulation under competitive exam pressure, and peer harmony.",
+        title: "AP Residential Schools (APREIS / Gurukulam)",
+        focus: "Focus areas: Bilingual Telugu–English facilitation, hostel study-hour concentration, stress regulation, and supportive peer habits.",
         slots: [
-          { term: "Phase 1 • Needs Assessment & Orientation", text: "Bilingual Telugu/English check-in + Module 03 (Hostel Adjustment) [Insert School Calendar]" },
-          { term: "Phase 2 • Stress, Focus & Concentration", text: "Module 01 (Stress Lab) + Module 04 (Focus, Self-Control & Boundaries)" },
-          { term: "Phase 3 • Child Safety & Healthy Choices", text: "Module 02 (POCSO Shield) + Peer Pressure Resilience" },
-          { term: "Phase 4 • State Board & Career Planning", text: "Exam Stress Reset + Polytechnic / Intermediate / Degree Talent Pathways" }
+          { term: "Term 1 • Student Needs & Orientation", text: "Bilingual needs check-in + Module 03 (Hostel Adjustment) [Insert dates]" },
+          { term: "Term 2 • Stress & Classroom Focus", text: "Module 01 (Stress Lab) + Module 04 (Focus & Boundaries) [Insert dates]" },
+          { term: "Term 3 • Safety & Peer Choices", text: "Module 02 (POCSO Shield) + Healthy Peer Decisions [Insert dates]" },
+          { term: "Term 4 • Board & Higher-Study Readiness", text: "Exam Confidence + Polytechnic / Intermediate / Degree Guidance" }
         ]
       },
       kvs: {
-        title: "Central Day Schools (KVS / CBSE) — Schedule Template (Customizable)",
-        focus: "Key Context Priorities: Digital screen balance & reel habits, academic/competitive exam stress (JEE/NEET/Board), peer comparison, family communication, and career readiness.",
+        title: "Central Day Schools (KVS / CBSE)",
+        focus: "Focus areas: Academic and competitive exam pressure, screen-time balance, classroom attention, and career planning.",
         slots: [
-          { term: "Phase 1 • Student Needs & Strengths Survey", text: "Class-wise needs poll + Goal & Talent Identification [Insert CBSE Term Dates]" },
-          { term: "Phase 2 • Stress & Attention Mastery", text: "Module 01 (Stress Lab) + Module 04 (Classroom Focus & Boundaries)" },
-          { term: "Phase 3 • Digital Safety & POCSO", text: "Module 02 (POCSO Shield) + Module 06 (Digital Wellbeing & Dopamine Balance)" },
-          { term: "Phase 4 • Board Readiness & Career Lab", text: "Module 07 (Exam Mastery) + Module 08 (Emerging Career Streams)" }
+          { term: "Term 1 • Needs & Strengths Survey", text: "Class-wise needs assessment + Goal setting [Insert CBSE term dates]" },
+          { term: "Term 2 • Stress & Focus Skills", text: "Module 01 (Stress Lab) + Module 04 (Focus & Boundaries) [Insert dates]" },
+          { term: "Term 3 • Safety & Digital Habits", text: "Module 02 (POCSO Shield) + Digital Wellbeing [Insert dates]" },
+          { term: "Term 4 • Board Prep & Career Streams", text: "Exam Readiness + Emerging Career Pathways" }
         ]
       },
       zphs: {
-        title: "State Government / Zilla Parishad (ZPHS) Schools — Schedule Template (Customizable)",
-        focus: "Key Context Priorities: Telugu-first interactive smartboard engagement, attendance & study motivation, preventing early dropout, adolescent life skills, and vocational/higher-ed awareness.",
+        title: "State Government / Zilla Parishad (ZPHS) Schools",
+        focus: "Focus areas: Telugu-first smartboard engagement, study motivation, emotional regulation, child safety, and post-SSC career awareness.",
         slots: [
-          { term: "Phase 1 • Rapport, Attendance & Strengths", text: "Local Student Needs & Talents Check-In (Telugu Mode) [Insert Academic Calendar]" },
-          { term: "Phase 2 • Focus, Anger & Emotional Skills", text: "Module 01 (Stress Lab) + Module 04 (Focus, Self-Control & Friendships)" },
-          { term: "Phase 3 • Safety & Substance Awareness", text: "Module 02 (POCSO Shield) + Nasha Mukt Vidyalaya Prevention" },
-          { term: "Phase 4 • SSC / Higher-Study Pathways", text: "Exam Confidence + Scholarships, ITI, Polytechnic & College Guidance" }
+          { term: "Term 1 • Rapport & Local Needs", text: "Student needs and interests check-in (Telugu mode) [Insert dates]" },
+          { term: "Term 2 • Stress, Anger & Focus", text: "Module 01 (Stress Lab) + Module 04 (Focus & Boundaries) [Insert dates]" },
+          { term: "Term 3 • Child Safety & Awareness", text: "Module 02 (POCSO Shield) + Healthy Life Choices [Insert dates]" },
+          { term: "Term 4 • SSC & Career Awareness", text: "Exam Confidence + Scholarships, ITI, Polytechnic & College Options" }
         ]
       }
     };
@@ -410,10 +746,9 @@
       document.querySelectorAll(".school-tab").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
       const c = contextData[key];
-      const box = document.getElementById("scheduleContextBox");
-      box.innerHTML = `
-        <h3 style="color:var(--primary); font-size:1.04rem; margin-bottom:6px;">${c.title}</h3>
-        <p style="font-size:0.88rem; color:#334155;">${c.focus}</p>
+      document.getElementById("scheduleContextBox").innerHTML = `
+        <h3 style="color:var(--brand-deep); font-size:1.05rem; margin-bottom:4px;">${c.title}</h3>
+        <p style="font-size:0.88rem; color:var(--ink-soft);">${c.focus}</p>
         <div class="slot-grid">
           ${c.slots.map(s => `<div class="slot-card"><strong>${s.term}</strong><span>${s.text}</span></div>`).join("")}
         </div>
@@ -428,7 +763,6 @@
       });
     }
 
-    // Update live vault counter badge
     if (window.MindBridgeEngine) {
       document.getElementById("vaultCountBadge").textContent = MindBridgeEngine.getSessions().length;
     }
