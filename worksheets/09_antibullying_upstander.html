@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>09 — Anti-Bullying, Empathy &amp; Upstander Action | MindBridge Counselling Lab</title>
+  <style>
+    :root {
+      --bg-deep: #140814;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-strong: rgba(255, 255, 255, 0.13);
+      --text-light: #f8fafc;
+      --text-dim: rgba(226, 232, 240, 0.86);
+      --accent-1: #e11d48;
+      --accent-2: #0d9488;
+      --accent-glow: rgba(225, 29, 72, 0.34);
+      --grad: linear-gradient(135deg, #e11d48, #f97316);
+      --safe-grad: linear-gradient(135deg, #0d9488, #10b981);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { min-height: 100%; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
+      background:
+        radial-gradient(ellipse at 14% 16%, rgba(225, 29, 72, 0.3) 0%, transparent 48%),
+        radial-gradient(ellipse at 86% 22%, rgba(13, 148, 136, 0.32) 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 96%, rgba(245, 158, 11, 0.18) 0%, transparent 50%),
+        linear-gradient(155deg, #120918 0%, #1d1530 52%, #09262b 100%);
+      background-attachment: fixed;
+      color: var(--text-light);
+      line-height: 1.54;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: relative; z-index: 90;
+      background: rgba(18, 9, 24, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 9px 20px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .top-title h1 { font-size: 1.14rem; font-weight: 800; letter-spacing: -0.2px; }
+    .top-title p { font-size: 0.78rem; color: var(--text-dim); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff; text-decoration: none;
+      padding: 8px 15px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .pill-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+    .pill-btn.lang-active { background: #fbbf24; color: #0f172a; border-color: #fbbf24; }
+
+    /* Guide Drawer */
+    .guide-drawer { display: none; max-width: 1120px; margin: 14px auto 0; padding: 0 20px; }
+    .guide-drawer.open { display: block; }
+    .guide-inner {
+      background: rgba(24, 15, 38, 0.96); border: 1.5px solid rgba(251, 113, 133, 0.42);
+      border-radius: 20px; padding: 20px;
+    }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 12px; }
+    .guide-card { background: rgba(255,255,255,0.06); border-radius: 14px; padding: 14px; font-size: 0.88rem; color: #e2e8f0; }
+    .guide-card h4 { color: #fda4af; margin-bottom: 5px; font-size: 0.94rem; }
+
+    /* Stepper */
+    .stepper-wrap { max-width: 1120px; width: 100%; margin: 12px auto 0; padding: 0 20px; }
+    .stepper-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stepper {
+      flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px; padding: 6px; overflow-x: auto;
+    }
+    .step-tab {
+      flex: 1; min-width: 112px;
+      background: transparent; border: none; color: rgba(226,232,240,0.74);
+      padding: 9px 11px; border-radius: 999px;
+      font-size: 0.83rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .step-tab:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .step-tab.active { background: var(--grad); color: #fff; box-shadow: 0 6px 18px var(--accent-glow); }
+    .step-tab.done { color: #6ee7b7; }
+    .step-dot {
+      width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.18);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800;
+    }
+
+    /* Stage Shell */
+    .stage-shell { flex: 1; max-width: 1120px; width: 100%; margin: 14px auto 16px; padding: 0 20px; }
+    .stage { display: none; animation: stageFade 0.34s cubic-bezier(.22,1,.36,1); }
+    .stage.active { display: block; }
+    @keyframes stageFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .glass-panel {
+      background: rgba(24, 16, 40, 0.74);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: var(--radius-xl);
+      padding: 24px 26px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.36);
+    }
+    .stage-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(244, 63, 94, 0.18); border: 1px solid rgba(251, 113, 133, 0.4);
+      padding: 4px 13px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
+      color: #fecdd3; margin-bottom: 8px;
+    }
+    .stage-title {
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem); font-weight: 900; line-height: 1.18; letter-spacing: -0.4px;
+      margin-bottom: 6px;
+      background: linear-gradient(95deg, #ffffff 0%, #fecdd3 55%, #5eead4 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stage-prompt { font-size: clamp(0.95rem, 1.5vw, 1.1rem); color: var(--text-dim); margin-bottom: 18px; max-width: 890px; }
+
+    /* Setup Grid */
+    .setup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .field-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 12px 14px; }
+    .field-box label { display: block; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #fda4af; margin-bottom: 7px; }
+    .field-box input, .field-box select {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.2); background: rgba(18, 9, 24, 0.78); color: #fff;
+      font-size: 1rem; font-weight: 600;
+    }
+    .field-box select option { background: #0f172a; color: #fff; }
+    .big-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .big-pill {
+      flex: 1; min-width: 78px; padding: 9px 10px; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.07); color: #e2e8f0;
+      font-size: 0.96rem; font-weight: 800; cursor: pointer;
+    }
+    .big-pill.active { background: var(--grad); color: #fff; border-color: transparent; }
+
+    .evidence-strip { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .ev-badge { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 11px 13px; font-size: 0.84rem; color: #cbd5e1; }
+    .ev-badge strong { display: block; color: #fde68a; font-size: 0.86rem; margin-bottom: 2px; }
+
+    /* =====================================================================
+       STAGE 2: SALMIVALLI BYSTANDER CROWD RING VISUALIZER (KiVa RCT)
+       ===================================================================== */
+    .crowd-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 20px; align-items: stretch; margin-bottom: 20px; }
+    @media (max-width: 860px) { .crowd-grid { grid-template-columns: 1fr; } }
+
+    .crowd-box {
+      background: rgba(18, 9, 24, 0.64); border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: 20px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .crowd-status {
+      border-radius: 14px; padding: 13px 15px; font-size: 0.9rem; margin: 12px 0;
+      transition: all 0.3s ease;
+    }
+    .crowd-status.danger { background: rgba(239, 68, 68, 0.2); border: 1.5px solid #f87171; color: #fee2e2; }
+    .crowd-status.safe   { background: rgba(16, 185, 129, 0.22); border: 1.5px solid #34d399; color: #d1fae5; }
+
+    .india-fact-bar {
+      margin-top: 10px; padding: 11px 14px; border-radius: 13px;
+      background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(251, 191, 36, 0.38);
+      font-size: 0.83rem; color: #fef3c7;
+    }
+    .role-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; font-size: 0.78rem; color: #cbd5e1; }
+    .rl-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+
+    /* Scale Card (0-10) */
+    .scale-card { background: rgba(18, 9, 24, 0.56); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 16px; }
+    .thermo-legend { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 0.94rem; font-weight: 700; color: #e2e8f0; }
+    .thermo-stage { display: grid; grid-template-columns: repeat(11, 1fr); gap: 7px; align-items: end; min-height: 170px; }
+    @media (max-width: 820px) { .thermo-stage { grid-template-columns: repeat(6, 1fr); min-height: auto; } }
+    .thermo-col {
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      cursor: pointer; user-select: none; position: relative;
+      padding: 7px 3px 8px; border-radius: 14px;
+      background: rgba(255,255,255,0.04); border: 2px solid rgba(255,255,255,0.1);
+      transition: transform 0.12s, background 0.15s;
+    }
+    .thermo-col:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+    .bar-track { width: 22px; height: 68px; border-radius: 999px; background: rgba(255,255,255,0.08); display: flex; align-items: flex-end; overflow: hidden; margin-bottom: 6px; }
+    .bar-fill { width: 100%; height: 0%; border-radius: 999px; transition: height 0.3s ease; }
+    .col-count { font-size: 0.88rem; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-bottom: 5px; }
+    .col-num { font-size: 1.25rem; font-weight: 900; line-height: 1; }
+    .pop-plus { position: absolute; top: 4px; font-weight: 900; font-size: 1rem; color: #fde047; pointer-events: none; animation: floatUp 0.65s ease-out forwards; }
+    @keyframes floatUp { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-28px); } }
+
+    .live-strip {
+      margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; padding: 10px 15px;
+    }
+    .live-metrics { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.98rem; }
+    .live-metrics strong { color: #fde68a; font-size: 1.15rem; }
+
+    /* =====================================================================
+       STAGE 3: HOTSPOT RADAR + "BANTER VS. BULLYING" 3-SIGNAL DETECTOR
+       ===================================================================== */
+    .split-stage { display: grid; grid-template-columns: 0.95fr 1.12fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .split-stage { grid-template-columns: 1fr; } }
+
+    .sub-card {
+      background: rgba(18, 9, 24, 0.58); border: 1.5px solid rgba(255,255,255,0.14);
+      border-radius: 20px; padding: 18px;
+    }
+    .sub-card h3 { font-size: 1.08rem; font-weight: 800; color: #fde68a; margin-bottom: 5px; }
+    .sub-card p.sub-desc { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 12px; }
+
+    .race-list { display: flex; flex-direction: column; gap: 10px; }
+    .race-card {
+      position: relative; overflow: hidden;
+      background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 14px; padding: 11px 14px; cursor: pointer; user-select: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      transition: transform 0.14s, border-color 0.2s;
+    }
+    .race-card:hover { transform: translateX(3px); border-color: rgba(255,255,255,0.38); }
+    .race-bg { position: absolute; inset: 0 auto 0 0; width: 0%; opacity: 0.28; transition: width 0.35s ease; pointer-events: none; }
+    .race-info { position: relative; z-index: 1; }
+    .race-info strong { display: block; font-size: 0.96rem; font-weight: 800; color: #fff; }
+    .race-info span { font-size: 0.8rem; color: var(--text-dim); }
+    .race-badge {
+      position: relative; z-index: 1; min-width: 40px; height: 40px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem; font-weight: 900; color: #fff;
+    }
+
+    /* 3-Signal Olweus/CBSE Detector */
+    .case-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .case-tab {
+      padding: 6px 12px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.07); color: #e2e8f0; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+    }
+    .case-tab.active { background: var(--grad); color: #fff; border-color: transparent; }
+
+    .case-prompt {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px; padding: 13px 15px; font-size: 0.94rem; font-weight: 700; margin-bottom: 12px;
+    }
+    .signal-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 520px) { .signal-row { grid-template-columns: 1fr; } }
+    .signal-lamp {
+      padding: 10px 8px; border-radius: 13px; text-align: center;
+      border: 1.5px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.05);
+      transition: all 0.25s ease;
+    }
+    .signal-lamp.lit { background: rgba(239, 68, 68, 0.28); border-color: #f87171; }
+    .signal-lamp.clear { background: rgba(16, 185, 129, 0.22); border-color: #34d399; }
+    .signal-lamp strong { display: block; font-size: 0.82rem; }
+    .signal-lamp span { font-size: 0.74rem; color: #cbd5e1; }
+
+    .detector-verdict {
+      border-radius: 13px; padding: 11px 14px; font-size: 0.86rem; font-weight: 700;
+      background: rgba(13, 148, 136, 0.2); border: 1px solid #2dd4bf; color: #ccfbf1;
+    }
+
+    /* =====================================================================
+       STAGE 4: 4D UPSTANDER ACTION SIMULATOR (Direct, Distract, Delegate, Delay)
+       ===================================================================== */
+    .fourd-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 16px; }
+    @media (max-width: 720px) { .fourd-bar { grid-template-columns: repeat(2, 1fr); } }
+    .d-pill-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); border-radius: 13px; padding: 9px 11px; text-align: center; }
+    .d-pill-card strong { display: block; color: #5eead4; font-size: 0.9rem; }
+    .d-pill-card span { font-size: 0.76rem; color: var(--text-dim); }
+
+    .sim-progress { width: 100%; height: 9px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; margin-bottom: 16px; }
+    .sim-progress-fill { height: 100%; width: 0%; background: var(--safe-grad); transition: width 0.35s ease; }
+    .sim-box { background: rgba(18, 9, 24, 0.68); border: 1.5px solid rgba(255,255,255,0.18); border-radius: 22px; padding: 22px; }
+    .scene-tag { display: inline-block; background: #0f172a; color: #5eead4; border: 1px solid rgba(45,212,191,0.45); padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; margin-bottom: 12px; }
+    .dilemma-card {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.22), rgba(13, 148, 136, 0.2));
+      border: 1.5px solid rgba(251, 113, 133, 0.45);
+      border-radius: 18px; padding: 18px 20px; margin-bottom: 18px;
+    }
+    .dilemma-ctx { font-size: 0.82rem; font-weight: 800; color: #fde68a; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+    .dilemma-text { font-size: clamp(1.12rem, 2.1vw, 1.4rem); font-weight: 800; color: #fff; line-height: 1.36; }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 11px; }
+    .choice-btn {
+      background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 15px; padding: 14px 15px; color: #fff; text-align: left; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .choice-btn:hover { background: rgba(255,255,255,0.16); transform: translateY(-2px); border-color: #2dd4bf; }
+    .choice-btn .c-tag { display: inline-block; font-size: 0.73rem; font-weight: 900; padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; }
+    .choice-btn .c-line { display: block; font-size: 0.95rem; font-weight: 700; line-height: 1.36; }
+    .choice-btn.picked-good { background: rgba(16, 185, 129, 0.3); border-color: #34d399; }
+    .choice-btn.picked-trap { background: rgba(239, 68, 68, 0.28); border-color: #f87171; }
+
+    .rehearsal-box { display: none; margin-top: 16px; border-radius: 16px; padding: 16px 18px; animation: stageFade 0.25s ease; }
+    .rehearsal-box.show { display: block; }
+    .rehearsal-box.good { background: rgba(16, 185, 129, 0.22); border: 1.5px solid #34d399; }
+    .rehearsal-box.trap { background: rgba(245, 158, 11, 0.22); border: 1.5px solid #fbbf24; }
+    .speak-script {
+      background: rgba(18, 9, 24, 0.68); border-left: 4px solid #2dd4bf;
+      padding: 11px 14px; border-radius: 10px; margin: 10px 0 12px; font-size: 1rem; font-weight: 700; color: #ccfbf1;
+    }
+
+    /* =====================================================================
+       STAGE 5: CBSE ANTI-BULLYING SHIELD + HELPLINES + POST-CHECK
+       ===================================================================== */
+    .law-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .law-card { background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 15px; }
+    .law-card h4 { color: #5eead4; font-size: 0.95rem; margin-bottom: 4px; }
+    .law-card p { font-size: 0.84rem; color: var(--text-dim); }
+    .helpline-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.2), rgba(13, 148, 136, 0.22));
+      border: 1px solid rgba(45, 212, 191, 0.42); border-radius: 16px; padding: 13px 16px;
+      align-items: center; justify-content: space-between;
+    }
+    .hl-pill { background: rgba(18, 9, 24, 0.78); border: 1px solid rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 999px; font-size: 0.83rem; font-weight: 800; color: #fde68a; }
+
+    .fb-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 16px; }
+    .fb-tile {
+      background: rgba(255,255,255,0.09); border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 16px; padding: 15px; color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;
+    }
+    .fb-tile:hover { background: rgba(255,255,255,0.16); }
+    .fb-num { background: var(--safe-grad); padding: 5px 13px; border-radius: 999px; font-size: 1.1rem; font-weight: 900; }
+
+    /* Footer Navigation */
+    .stage-footer { max-width: 1120px; width: 100%; margin: 6px auto 54px; padding: 0 20px; }
+    .footer-inner {
+      background: rgba(24, 16, 40, 0.84); backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255,255,255,0.16); border-radius: 20px; padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .nav-cta {
+      padding: 11px 22px; border-radius: 999px; border: none; font-size: 0.96rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .nav-prev { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+    .nav-next { background: var(--grad); color: #fff; box-shadow: 0 8px 20px var(--accent-glow); }
+
+    /* Stage 6: Light Executive Statistical Report */
+    .report-paper { background: #ffffff; color: #0f172a; border-radius: var(--radius-xl); padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+    .alert-redflag { display: none; background: #fef2f2; border: 2px solid #dc2626; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; color: #991b1b; font-size: 0.93rem; }
+    .vault-banner { background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 10px 15px; border-radius: 12px; font-size: 0.9rem; font-weight: 700; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 14px 0; }
+    .kpi-card { background: #f1f5f9; border-radius: 13px; padding: 14px; border-left: 4px solid #e11d48; }
+    .kpi-card.good { background: #f0fdf4; border-left-color: #16a34a; }
+    .kpi-label { font-size: 0.73rem; font-weight: 800; color: #64748b; text-transform: uppercase; }
+    .kpi-val { font-size: 1.4rem; font-weight: 900; color: #0f172a; margin: 3px 0; }
+    .kpi-sub { font-size: 0.8rem; color: #334155; }
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 16px; margin: 16px 0; }
+    .chart-card { border: 1px solid #e2e8f0; border-radius: 15px; padding: 14px; background: #fff; }
+    .chart-card h4 { font-size: 0.94rem; color: #0f172a; margin-bottom: 8px; }
+    .stats-table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 0.87rem; overflow-x: auto; display: block; }
+    .stats-table th, .stats-table td { border: 1px solid #cbd5e1; padding: 8px 11px; text-align: left; white-space: nowrap; }
+    .stats-table th { background: #0f172a; color: #fff; }
+    .stats-table tr:nth-child(even) { background: #f8fafc; }
+    .narrative-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-top: 12px; font-size: 0.93rem; }
+    .report-btn { padding: 9px 15px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: 1.5px solid #0f172a; background: #fff; color: #0f172a; }
+    .report-btn.solid { background: #0f172a; color: #fff; }
+    .print-only-header { display: none; }
+
+    @media print {
+      body { background: #fff !important; color: #000; padding: 0; }
+      .topbar, .stepper-wrap, .stage-footer, .guide-drawer, .no-print { display: none !important; }
+      .stage-shell { margin: 0; padding: 0; max-width: 100%; }
+      .stage { display: none !important; }
+      #stage-6 { display: block !important; }
+      .report-paper { box-shadow: none; padding: 0; border-radius: 0; }
+      .print-only-header { display: block; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar no-print">
+    <div class="top-left">
+      <a href="../index.html" id="backHomeLink" class="pill-btn">← Home</a>
+      <div class="top-title">
+        <h1 data-en="Module 09: Anti-Bullying, Empathy & Upstander Action" data-te="మాడ్యూల్ 09: వేధింపుల నివారణ, సానుభూతి & అండగా నిలబడటం">Module 09: Anti-Bullying, Empathy &amp; Upstander Action</h1>
+        <p data-en="KiVa Bystander Science & CBSE Circular Acad.-17/2015 • Turning Silent Crowds Into Safe Campuses" data-te="KiVa పరిశోధన & CBSE మార్గదర్శకాలు • సురక్షిత పాఠశాల & హాస్టల్ వాతావరణం">KiVa Bystander Science &amp; CBSE Circular Acad.-17/2015 • Turning Silent Crowds Into Safe Campuses</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="pill-btn" onclick="toggleGuide()">📘 <span data-en="Evidence Base" data-te="శాస్త్రీయ ఆధారం">Evidence Base</span></button>
+      <button type="button" class="pill-btn" id="langBtn" onclick="toggleLanguage()">తెలుగు / EN</button>
+      <button type="button" class="pill-btn" id="fsBtn" onclick="togglePageFullscreen()">⛶ <span data-en="Full Screen" data-te="ఫుల్ స్క్రీన్">Full Screen</span></button>
+      <a href="../dashboard.html" id="dashLink" class="pill-btn">📊 <span data-en="Records" data-te="రికార్డులు">Records</span></a>
+    </div>
+  </header>
+
+  <section class="guide-drawer no-print" id="guideDrawer">
+    <div class="guide-inner">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:1rem; color:#fda4af;">Verified Anti-Bullying Science &amp; Indian School Safety Guidelines</strong>
+        <button type="button" class="pill-btn" onclick="toggleGuide()">Close ✕</button>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h4>Global Meta-Analysis (Gaffney et al., 2019/2021)</h4>
+          <p>Across <b>100 evaluations (~4.32 lakh youth)</b>, structured school anti-bullying programs significantly cut bullying <b>perpetration by ~19–20%</b> (OR=1.31) and <b>victimization by ~15–16%</b> (OR=1.24). Whole-class bystander &amp; empathy skills outperform punitive lectures.</p>
+        </div>
+        <div class="guide-card">
+          <h4>KiVa &amp; Salmivalli Participant Roles</h4>
+          <p><b>Garandeau, Laninga-Wijnen &amp; Salmivalli (2022, <i>JCCAP</i>, N=12,672)</b> &amp; 5,731-student mediation RCT prove bullying is a group phenomenon: raising <b>affective empathy</b>, <b>collective responsibility</b>, and <b>belief that defending works</b> shifts silent onlookers into Upstanders.</p>
+        </div>
+        <div class="guide-card">
+          <h4>Indian Data &amp; CBSE Acad.-17/2015</h4>
+          <p>Indian school studies report high verbal teasing (<b>Malhi et al.: 53% overall involvement</b>; <b>Kshirsagar et al.: only 24% of parents aware</b>). <b>CBSE Circular Acad.-17/2015</b> mandates Anti-Bullying Committees, student Peer Sentinels, confidential reporting &amp; <b>never branding students</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stepper-wrap no-print">
+    <div class="stepper-row">
+      <div class="stepper">
+        <button type="button" class="step-tab active" id="tab-1" onclick="goStage(1)"><span class="step-dot">1</span> <span data-en="Setup" data-te="ప్రారంభం">Setup</span></button>
+        <button type="button" class="step-tab" id="tab-2" onclick="goStage(2)"><span class="step-dot">2</span> <span data-en="Crowd Ring" data-te="గుంపు పాత్రలు">Crowd Ring</span></button>
+        <button type="button" class="step-tab" id="tab-3" onclick="goStage(3)"><span class="step-dot">3</span> <span data-en="3-Signal Lab" data-te="3-సంకేతాలు">3-Signal Lab</span></button>
+        <button type="button" class="step-tab" id="tab-4" onclick="goStage(4)"><span class="step-dot">4</span> <span data-en="4D Upstander" data-te="4D సాధన">4D Upstander</span></button>
+        <button type="button" class="step-tab" id="tab-5" onclick="goStage(5)"><span class="step-dot">5</span> <span data-en="CBSE Shield" data-te="రక్షణ కవచం">CBSE Shield</span></button>
+        <button type="button" class="step-tab" id="tab-6" onclick="declareAndOpenReport()"><span class="step-dot">6</span> <span data-en="Report" data-te="నివేదిక">Report</span></button>
+      </div>
+      <button type="button" class="nav-cta nav-next" id="topNextBtn" style="padding:10px 18px; font-size:0.88rem; white-space:nowrap;" onclick="stepStage(1)">Start Crowd Ring →</button>
+    </div>
+  </div>
+
+  <main class="stage-shell">
+
+    <!-- STAGE 1: SETUP -->
+    <section class="stage active" id="stage-1">
+      <div class="glass-panel">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div>
+            <span class="stage-kicker" data-en="Stage 1 of 6 • Safe Campus & Upstander Launch" data-te="దశ 1 / 6 • సురక్షిత పాఠశాల ప్రారంభం">Stage 1 of 6 • Safe Campus &amp; Upstander Launch</span>
+            <h2 class="stage-title" data-en="Module 09: Anti-Bullying, Empathy & Upstander Action" data-te="మాడ్యూల్ 09: వేధింపుల నివారణ, సానుభూతి & అండగా నిలబడటం">Module 09: Anti-Bullying, Empathy &amp; Upstander Action</h2>
+            <p class="stage-prompt" data-en="Bullying thrives on a silent audience—not just one person. Grounded in KiVa bystander research and CBSE Circular Acad.-17/2015, this session trains safe, non-violent Upstander habits without branding any student."
+               data-te="వేధింపులు కేవలం ఒక్కరి వల్ల కాదు—చుట్టూ ఉన్నవారు మౌనంగా ఉండటం వల్ల పెరుగుతాయి. గొడవ లేకుండా తోటి విద్యార్థికి సురక్షితంగా అండగా నిలబడే 4D నైపుణ్యాలను నేర్చుకుందాం.">
+              Bullying thrives on a silent audience—not just one person. Grounded in KiVa bystander research and CBSE Circular Acad.-17/2015, this session trains safe, non-violent Upstander habits without branding any student.
+            </p>
+          </div>
+          <button type="button" class="pill-btn" onclick="loadDemoBatch()">⚡ Load Demo Batch (N=30)</button>
+        </div>
+
+        <div class="setup-grid">
+          <div class="field-box">
+            <label data-en="School Category" data-te="పాఠశాల రకం">School Category</label>
+            <select id="schoolType">
+              <option value="EMRS / Central Residential">EMRS / Central Residential</option>
+              <option value="AP Residential (APREIS / Gurukulam)">AP Residential (APREIS / Gurukulam)</option>
+              <option value="Central Day School (KVS / CBSE)">Central Day School (KVS / CBSE)</option>
+              <option value="State Govt. / ZPHS">State Govt. / ZPHS</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label data-en="School Name" data-te="పాఠశాల పేరు">School Name</label>
+            <input type="text" id="schoolName" value="EMRS, Gangaraju Madugula" />
+          </div>
+          <div class="field-box">
+            <label data-en="Class / Grade" data-te="తరగతి">Class / Grade</label>
+            <select id="classGrade">
+              <option value="Class 6">Class 6</option>
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8" selected>Class 8</option>
+              <option value="Class 9">Class 9</option>
+              <option value="Class 10">Class 10</option>
+              <option value="Class 11">Class 11</option>
+              <option value="Class 12">Class 12</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label data-en="Student Cohort" data-te="విద్యార్థుల గ్రూప్">Student Cohort</label>
+            <div class="big-pills">
+              <button type="button" class="big-pill active" id="btnBoys" onclick="setCohort('Boys')" data-en="Boys" data-te="బాలురు">Boys</button>
+              <button type="button" class="big-pill" id="btnGirls" onclick="setCohort('Girls')" data-en="Girls" data-te="బాలికలు">Girls</button>
+              <button type="button" class="big-pill" id="btnMixed" onclick="setCohort('Mixed')" data-en="Mixed" data-te="మిశ్రమం">Mixed</button>
+            </div>
+          </div>
+          <div class="field-box">
+            <label data-en="Counsellor / Facilitator" data-te="కౌన్సెలర్">Counsellor / Facilitator</label>
+            <input type="text" id="facilitatorName" value="B. Bhuvan, School Counsellor" />
+          </div>
+        </div>
+
+        <div class="evidence-strip">
+          <div class="ev-badge"><strong>1. Bystander Science</strong><span>Salmivalli &amp; KiVa RCT (N=12,672): Shifting onlookers stops bullying</span></div>
+          <div class="ev-badge"><strong>2. 3-Signal Detector</strong><span>Intentional • Repeated • Power Imbalance (Olweus / CBSE)</span></div>
+          <div class="ev-badge"><strong>3. 4D Upstander Moves</strong><span>Direct • Distract • Delegate • Delay &amp; Comfort (Zero Violence)</span></div>
+          <div class="ev-badge"><strong>4. CBSE Acad.-17/2015</strong><span>Anti-Bullying Committee, Peer Sentinels &amp; Zero-Branding Care</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: SALMIVALLI BYSTANDER CROWD RING VISUALIZER + BASELINE COURAGE -->
+    <section class="stage" id="stage-2">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 2 of 6 • Salmivalli Participant Role Science (KiVa Program)" data-te="దశ 2 / 6 • గుంపు పాత్రలు & ప్రేక్షకుల శక్తి">Stage 2 of 6 • Salmivalli Participant Role Science (KiVa Program)</span>
+        <h2 class="stage-title" data-en="The Power of the Crowd: Watch What Happens When 3 Students Step Up!" data-te="గుంపు శక్తి: ముగ్గురు విద్యార్థులు అండగా నిలిస్తే ఏం జరుగుతుందో చూడండి!">The Power of the Crowd: Watch What Happens When 3 Students Step Up!</h2>
+        <p class="stage-prompt" data-en="Research proves most bullies seek social status from onlookers who laugh or stay silent. Tap the button below to shift 3 silent bystanders into calm Upstanders and watch the dynamic flip!"
+           data-te="వేధించేవారు చుట్టూ ఉన్నవారి నవ్వు లేదా మౌనం నుండి బలం పొందుతారు. క్రింది బటన్ నొక్కి ముగ్గురు మౌన ప్రేక్షకులను అండగా నిలిచేవారిగా (Upstanders) మార్చి చూడండి!">
+          Research proves most bullies seek social status from onlookers who laugh or stay silent. Tap the button below to shift 3 silent bystanders into calm Upstanders and watch the dynamic flip!
+        </p>
+
+        <div class="crowd-grid">
+          <div class="crowd-box">
+            <div>
+              <strong style="font-size:1.02rem; color:#fde68a;" data-en="Step A: Live Classroom Social-Group Experiment" data-te="అడుగు A: తరగతి సామాజిక ప్రయోగం">Step A: Live Classroom Social-Group Experiment</strong>
+              <p style="font-size:0.88rem; color:var(--text-dim); margin-top:4px;"
+                 data-en="In a typical classroom incident, 1–2 students tease, 2 laugh along (Reinforcers), and 7 stay silent (Outsiders)—making the target feel completely alone."
+                 data-te="సాధారణ సందర్భంలో 1–2 మంది ఏడిపిస్తుంటే, కొందరు నవ్వుతూ & చాలా మంది మౌనంగా ఉంటారు—దీంతో బాధితుడు ఒంటరిగా భావిస్తాడు.">
+                In a typical classroom incident, 1–2 students tease, 2 laugh along (Reinforcers), and 7 stay silent (Outsiders)—making the target feel completely alone.
+              </p>
+
+              <div class="crowd-status danger" id="crowdStatusBox"></div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+                <button type="button" class="nav-cta" id="shiftCrowdBtn" style="background:var(--safe-grad); color:#fff;" onclick="toggleCrowdShift()" data-en="🛡️ Shift 3 Silent Bystanders → Upstanders" data-te="🛡️ ముగ్గురు మౌన ప్రేక్షకులను Upstanders గా మార్చండి">🛡️ Shift 3 Silent Bystanders → Upstanders</button>
+              </div>
+            </div>
+
+            <div class="india-fact-bar"
+                 data-en="🇮🇳 Indian School Reality: Studies show verbal teasing & mockery are the #1 form of bullying in Indian schools (Malhi et al.: 53% involvement), yet only 24% of parents are even aware their child is being bullied (Kshirsagar et al.) unless students speak up!"
+                 data-te="🇮🇳 భారతదేశ వాస్తవం: పాఠశాలల్లో మాటలతో ఏడిపించడం అత్యంత సాధారణం, కానీ కేవలం 24% మంది తల్లిదండ్రులకు మాత్రమే తమ పిల్లలు వేధింపులకు గురవుతున్నారని తెలుస్తుంది—అందుకే చెప్పడం చాలా ముఖ్యం!">
+              🇮🇳 <b>Indian School Reality:</b> Studies show verbal teasing &amp; mockery are the #1 form of bullying in Indian schools (Malhi et al.: <b>53%</b> involvement), yet <b>only 24% of parents are aware</b> their child is being bullied (Kshirsagar et al.) unless students speak up!
+            </div>
+          </div>
+
+          <div class="crowd-box" style="align-items:center; justify-content:center;">
+            <div id="crowdSvgWrap" style="width:100%; max-width:320px;"></div>
+            <div class="role-legend">
+              <span><i class="rl-dot" style="background:#ef4444;"></i>Teaser</span>
+              <span><i class="rl-dot" style="background:#f59e0b;"></i>Laugher/Reinforcer</span>
+              <span><i class="rl-dot" style="background:#94a3b8;"></i>Silent Outsider</span>
+              <span><i class="rl-dot" style="background:#10b981;"></i>Upstander / Defender</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step B: Baseline Upstander Courage (Feeds Paired t-Test) -->
+        <div class="scale-card">
+          <div class="thermo-legend">
+            <span data-en="Step B: Baseline Upstander Courage — If you see a classmate being teased or isolated today, how confident are you to step in safely or inform a trusted adult? (0–10)" data-te="అడుగు B: మీ ముందు ఒక విద్యార్థిని ఏడిపిస్తుంటే, సురక్షితంగా అండగా నిలబడగలననే లేదా పెద్దలకు చెప్పగలననే ధైర్యం మీకు ఎంత ఉంది? (0–10)">Step B: Baseline Upstander Courage — If you see a classmate being teased or isolated today, how confident are you to step in safely or inform a trusted adult? (0–10)</span>
+          </div>
+          <div class="thermo-legend" style="font-size:0.85rem; color:#94a3b8;">
+            <span data-en="😟 0 — Stay Silent / Unsure" data-te="😟 0 — మౌనంగా ఉంటాను">😟 0 — Stay Silent / Unsure</span>
+            <span data-en="10 — Confident Upstander 🌟" data-te="10 — ధైర్యంగా అండగా నిలబడతాను 🌟">10 — Confident Upstander 🌟</span>
+          </div>
+          <div class="thermo-stage" id="preThermo"></div>
+          <div class="live-strip">
+            <div class="live-metrics">
+              <span><span data-en="Students Recorded:" data-te="నమోదైనవి:">Students Recorded:</span> <strong id="preCount">0</strong></span>
+              <span><span data-en="Pre Mean:" data-te="ప్రారంభ సగటు:">Pre Mean:</span> <strong id="preMean">—</strong></span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="pill-btn" onclick="undoScore('pre')">↩ Undo</button>
+              <button type="button" class="pill-btn" onclick="clearScore('pre')">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: CAMPUS HOTSPOT RADAR + BANTER VS BULLYING 3-SIGNAL DETECTOR -->
+    <section class="stage" id="stage-3">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 3 of 6 • Campus Safety Map + Olweus/CBSE 3-Signal Detector" data-te="దశ 3 / 6 • వేధింపుల రూపాలు & 3-సంకేతాల పరీక్ష">Stage 3 of 6 • Campus Safety Map + Olweus/CBSE 3-Signal Detector</span>
+        <h2 class="stage-title" data-en="Where Does Teasing Happen & When Does 'Joking' Become Bullying?" data-te="ఎక్కడ వేధింపులు ఎక్కువ & 'సరదా' ఎప్పుడు 'వేధింపు'గా మారుతుంది?">Where Does Teasing Happen &amp; When Does "Joking" Become Bullying?</h2>
+        <p class="stage-prompt" data-en="Vote anonymously on the most common form of hurtful behaviour students notice (left), then test 4 real school cases on the 3-Signal Detector (right)!"
+           data-te="ఎడమవైపు తరగతి/హాస్టల్‌లో ఎక్కువగా కనిపించే వేధింపు రూపంపై ఓటు వేసి, కుడివైపు 3-సంకేతాల పరీక్షలో 4 సందర్భాలను పరిశీలించండి!">
+          Vote anonymously on the most common form of hurtful behaviour students notice (left), then test 4 real school cases on the 3-Signal Detector (right)!
+        </p>
+
+        <div class="split-stage">
+          <!-- Left: Bullying Hotspot Radar (Chi-Square Poll) -->
+          <div class="sub-card">
+            <h3 data-en="1. Campus & Hostel Hotspot Radar (Tap Votes)" data-te="1. తరగతి & హాస్టల్ వేధింపుల రూపాలు (ఓట్లు వేయండి)">1. Campus &amp; Hostel Hotspot Radar (Tap Votes)</h3>
+            <p class="sub-desc" data-en="Zero student names—only which form students observe most often around school/hostel." data-te="ఎవరి పేరూ వద్దు—సాధారణంగా ఏ రకమైన వేధింపు ఎక్కువగా కనిపిస్తుందో నొక్కండి.">Zero student names—only which form students observe most often around school/hostel.</p>
+            <div class="race-list" id="categoryList"></div>
+            <div class="live-strip">
+              <div class="live-metrics"><span><span data-en="Total Votes:" data-te="మొత్తం ఓట్లు:">Total Votes:</span> <strong id="catTotalLabel">0</strong></span></div>
+              <button type="button" class="pill-btn" onclick="resetCategories()">Reset Radar</button>
+            </div>
+          </div>
+
+          <!-- Right: Banter vs. Bullying 3-Signal Detector -->
+          <div class="sub-card">
+            <h3 data-en="2. 'Friendly Banter vs. Bullying' 3-Signal Detector" data-te="2. 'సరదా vs. వేధింపు' — 3-సంకేతాల పరీక్ష">2. "Friendly Banter vs. Bullying" 3-Signal Detector</h3>
+            <p class="sub-desc" data-en="Psychologists & CBSE define bullying by 3 signals: Intentional Hurt + Repeated Pattern + Power Imbalance. Tap each case below:" data-te="ఉద్దేశపూర్వక బాధ + పదేపదే చేయడం + బలప్రదర్శన — ఈ 3 సంకేతాలను క్రింది 4 కేసుల్లో పరీక్షించండి:">Psychologists &amp; CBSE define bullying by 3 signals: <b>Intentional Hurt + Repeated Pattern + Power Imbalance</b>. Tap each case below:</p>
+
+            <div class="case-tabs" id="caseTabs"></div>
+            <div class="case-prompt" id="casePromptBox"></div>
+            <div class="signal-row" id="signalRow"></div>
+            <div class="detector-verdict" id="detectorVerdict"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: 4D UPSTANDER ACTION SIMULATOR -->
+    <section class="stage" id="stage-4">
+      <div class="glass-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <span class="stage-kicker" data-en="Stage 4 of 6 • KiVa Defending Skills — 4D Upstander Simulator" data-te="దశ 4 / 6 • 4D Upstander నైపుణ్య సాధన">Stage 4 of 6 • KiVa Defending Skills — 4D Upstander Simulator</span>
+            <h2 class="stage-title" data-en="Safe, Non-Violent Upstander Moves (Role-Play Out Loud!)" data-te="గొడవ లేకుండా అండగా నిలబడే 4D పద్ధతులు (గట్టిగా సాధన చేద్దాం!)">Safe, Non-Violent Upstander Moves (Role-Play Out Loud!)</h2>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="pill-btn" style="cursor:default;"><span data-en="Mastery:" data-te="ఖచ్చితత్వం:">Mastery:</span> <strong id="simAccLive" style="color:#fde68a;">—</strong></span>
+            <button type="button" class="pill-btn" onclick="resetSimulator()">↻ Restart</button>
+          </div>
+        </div>
+
+        <div class="fourd-bar">
+          <div class="d-pill-card"><strong data-en="1. Direct" data-te="1. Direct (నేరుగా)">1. Direct</strong><span data-en="Calm 'Not cool, stop'" data-te="ప్రశాంతంగా ఆపమని చెప్పడం">Calm "Not cool, stop"</span></div>
+          <div class="d-pill-card"><strong data-en="2. Distract" data-te="2. Distract (దృష్టి మళ్లించు)">2. Distract</strong><span data-en="Pull target away smoothly" data-te="మాట మార్చి దూరంగా తీసుకెళ్లడం">Pull target away smoothly</span></div>
+          <div class="d-pill-card"><strong data-en="3. Delegate" data-te="3. Delegate (పెద్దలకు చెప్పు)">3. Delegate</strong><span data-en="Alert Teacher/Counsellor" data-te="టీచర్/కౌన్సెలర్‌కు చెప్పడం">Alert Teacher/Counsellor</span></div>
+          <div class="d-pill-card"><strong data-en="4. Delay/Comfort" data-te="4. Delay (ఓదార్పు)">4. Delay/Comfort</strong><span data-en="Check in & sit with them" data-te="వెంటనే తోడుగా నిలబడటం">Check in &amp; sit with them</span></div>
+        </div>
+
+        <div class="sim-progress"><div class="sim-progress-fill" id="simProgressFill"></div></div>
+        <div class="sim-box" id="simStageBox"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: CBSE ANTI-BULLYING SHIELD + HELPLINES + POST-CHECK -->
+    <section class="stage" id="stage-5">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 5 of 6 • CBSE Circular Acad.-17/2015 & Final Courage Check" data-te="దశ 5 / 6 • CBSE వేధింపుల నివారణ రక్షణ & ముగింపు స్థాయి">Stage 5 of 6 • CBSE Circular Acad.-17/2015 &amp; Final Courage Check</span>
+        <h2 class="stage-title" data-en="Your Official School Protection & Updated Upstander Courage" data-te="పాఠశాల రక్షణ కవచం & సెషన్ తర్వాత మీ ఆత్మవిశ్వాసం">Your Official School Protection &amp; Updated Upstander Courage</h2>
+        <p class="stage-prompt" data-en="Share these 3 pillars from CBSE's Anti-Bullying Guidelines (Circular Acad.-17/2015), then record each student's updated Upstander Courage score (0–10)."
+           data-te="CBSE వేధింపుల నివారణ మార్గదర్శకాలలోని 3 ప్రధాన అంశాలను తెలుసుకుని, ఆపై సెషన్ తర్వాత మీ Upstander ధైర్యాన్ని నమోదు చేయండి.">
+          Share these 3 pillars from CBSE's Anti-Bullying Guidelines (Circular Acad.-17/2015), then record each student's updated Upstander Courage score (0–10).
+        </p>
+
+        <div class="law-grid">
+          <div class="law-card">
+            <h4 data-en="🏛️ Anti-Bullying Committee & Peer Sentinels" data-te="🏛️ యాంటీ-బుల్లీయింగ్ కమిటీ & పీర్ సెంటినెల్స్">🏛️ Anti-Bullying Committee &amp; Peer Sentinels</h4>
+            <p data-en="CBSE Circular Acad.-17/2015 mandates every school to run an Anti-Bullying Committee with trained student Peer Sentinels observing risky spots safely." data-te="ప్రతి పాఠశాలలో యాంటీ-బుల్లీయింగ్ కమిటీ & శిక్షణ పొందిన విద్యార్థి పీర్ సెంటినెల్స్ ఉండాలని CBSE ఆదేశించింది.">CBSE Circular Acad.-17/2015 mandates every school to run an Anti-Bullying Committee with trained student Peer Sentinels observing risky spots safely.</p>
+          </div>
+          <div class="law-card">
+            <h4 data-en="🔒 Confidential Reporting (Not 'Snitching')" data-te="🔒 గోప్యమైన ఫిర్యాదు — ఇది చాడీ కాదు, రక్షణ!">🔒 Confidential Reporting (Not "Snitching")</h4>
+            <p data-en="Snitching tries to get someone in trouble for fun; Reporting keeps a classmate safe from real harm—you can inform the Counsellor, Warden, or Principal privately." data-te="తోటి విద్యార్థిని ప్రమాదం నుండి కాపాడటానికి కౌన్సెలర్, వార్డెన్ లేదా ప్రిన్సిపాల్‌కు గోప్యంగా చెప్పడం నిజమైన బాధ్యత.">Snitching tries to get someone in trouble for fun; Reporting keeps a classmate safe from real harm—you can inform the Counsellor, Warden, or Principal privately.</p>
+          </div>
+          <div class="law-card">
+            <h4 data-en="🌱 Zero-Branding & Restorative Growth" data-te="🌱 ఎవరికీ శాశ్వత ముద్ర వేయరు — మార్పుకు అవకాశం">🌱 Zero-Branding &amp; Restorative Growth</h4>
+            <p data-en="CBSE explicitly instructs schools that neither the target nor the student who bullied should be permanently branded—everyone deserves guidance and a chance to change." data-te="బాధితుడికి రక్షణతో పాటు, తప్పు చేసిన విద్యార్థికి కూడా శాశ్వత ముద్ర వేయకుండా కౌన్సెలింగ్ ద్వారా మారే అవకాశం కల్పిస్తారు.">CBSE explicitly instructs schools that neither the target nor the student who bullied should be permanently branded—everyone deserves guidance and a chance to change.</p>
+          </div>
+        </div>
+
+        <div class="helpline-bar">
+          <strong style="font-size:0.93rem; color:#ccfbf1;" data-en="Safe Campus & 24×7 Confidential Support:" data-te="సురక్షిత పాఠశాల & 24×7 గోప్యమైన సహాయం:">Safe Campus &amp; 24×7 Confidential Support:</strong>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span class="hl-pill">🧑‍🏫 School Counsellor / Principal / Warden</span>
+            <span class="hl-pill">🧒 1098 — Childline India</span>
+            <span class="hl-pill">🛡️ 1930 — Cyberbullying Helpline</span>
+            <span class="hl-pill">🧠 14416 — Tele-MANAS</span>
+          </div>
+        </div>
+
+        <div class="scale-card">
+          <div class="thermo-legend">
+            <span data-en="Post-Session Check-Out: After practising the 4D Upstander moves, how confident do you feel to help keep our class & hostel bullying-free? (0–10)" data-te="సెషన్ తర్వాత పరిశీలన: 4D పద్ధతులు నేర్చుకున్నాక ఇప్పుడు వేధింపులకు వ్యతిరేకంగా అండగా నిలబడగలననే ధైర్యం ఎంత? (0–10)">Post-Session Check-Out: After practising the 4D Upstander moves, how confident do you feel to help keep our class &amp; hostel bullying-free? (0–10)</span>
+          </div>
+          <div class="thermo-stage" id="postThermo"></div>
+          <div class="live-strip">
+            <div class="live-metrics">
+              <span><span data-en="Post Responses:" data-te="నమోదైనవి:">Post Responses:</span> <strong id="postCount">0</strong></span>
+              <span><span data-en="Post Mean:" data-te="తర్వాత సగటు:">Post Mean:</span> <strong id="postMean">—</strong></span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="pill-btn" onclick="undoScore('post')">↩ Undo</button>
+              <button type="button" class="pill-btn" onclick="clearScore('post')">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <h3 style="font-size:1.1rem; font-weight:800; color:#fde68a;" data-en="Quick Classroom Feedback (Show of Hands — Tap Count)" data-te="విద్యార్థుల అభిప్రాయం (చేతులు ఎత్తి సంఖ్యను నొక్కండి)">Quick Classroom Feedback (Show of Hands — Tap Count)</h3>
+          <div class="fb-row">
+            <button type="button" class="fb-tile" onclick="tapFb('safe')"><strong data-en="❤️ Understood How Teasing Hurts Quietly" data-te="❤️ వేధింపులు మనసును ఎంత బాధిస్తాయో అర్థమైంది">❤️ Understood How Teasing Hurts Quietly</strong><span class="fb-num" id="fbSafe">0</span></button>
+            <button type="button" class="fb-tile" onclick="tapFb('skill')"><strong data-en="🛡️ Can Use 1 Safe 4D Upstander Move" data-te="🛡️ కనీసం ఒక 4D పద్ధతిని వాడగలను">🛡️ Can Use 1 Safe 4D Upstander Move</strong><span class="fb-num" id="fbSkill">0</span></button>
+            <button type="button" class="fb-tile" onclick="tapFb('more')"><strong data-en="🤝 Pledge to Never Laugh Along at Bullying" data-te="🤝 వేధింపులను చూసి ఎప్పుడూ నవ్వనని ప్రతిజ్ఞ">🤝 Pledge to Never Laugh Along at Bullying</strong><span class="fb-num" id="fbMore">0</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 6: EXECUTIVE STATISTICAL REPORT -->
+    <section class="stage" id="stage-6">
+      <div class="report-paper">
+        <div class="print-only-header">
+          <h2 style="font-size:1.3rem;">MINDBRIDGE COUNSELLING LAB — ANTI-BULLYING &amp; UPSTANDER OUTCOME REPORT</h2>
+          <p id="printMetaLine" style="font-size:0.88rem; color:#334155;"></p>
+        </div>
+
+        <div class="alert-redflag" id="redFlagBox"></div>
+
+        <div class="vault-banner no-print">
+          <span>✅ Session saved automatically to this device's Session Records (Zero PII).</span>
+          <a href="../dashboard.html" id="vaultDashBtn" style="color:#166534; font-weight:800;">Open Session Records Dashboard →</a>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:10px;">
+          <div>
+            <h2 style="font-size:1.42rem; font-weight:900; color:#0f172a;">Module 09: Anti-Bullying, Empathy &amp; Upstander Action — Session Report</h2>
+            <p id="reportMetaBanner" style="font-size:0.9rem; color:#475569;"></p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="report-btn solid" onclick="window.print()">🖨️ Print / Save PDF</button>
+            <button type="button" class="report-btn" onclick="exportCurrentCSV()">⬇️ Download CSV</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="charts-grid">
+          <div class="chart-card"><h4>1. Pre vs. Post Upstander Courage (Mean ± 1 SD)</h4><div id="chartErrorBars"></div></div>
+          <div class="chart-card"><h4>2. Upstander Courage Distribution (0–10)</h4><div id="chartHistogram"></div></div>
+          <div class="chart-card"><h4>3. Campus Bullying Hotspots Poll (Chi-Square χ²)</h4><div id="chartCategoryChi"></div></div>
+          <div class="chart-card"><h4>4. 4D Upstander Action Mastery</h4><div id="chartMasteryDonut"></div></div>
+        </div>
+
+        <h3 style="font-size:1.03rem; margin-top:14px;">Table 1: Comprehensive Descriptives</h3>
+        <table class="stats-table">
+          <thead><tr><th>Variable</th><th>N</th><th>Mean (M)</th><th>Median</th><th>Mode</th><th>SD</th><th>Variance</th><th>Min–Max (Range)</th><th>IQR</th></tr></thead>
+          <tbody id="descTableBody"></tbody>
+        </table>
+
+        <h3 style="font-size:1.03rem; margin-top:14px;">Table 2: Inferential Statistics &amp; Climate Indicators</h3>
+        <table class="stats-table">
+          <thead><tr><th>Statistical Test / Indicator</th><th>Statistic</th><th>df</th><th>p-value</th><th>Effect Size / 95% CI</th><th>Interpretation</th></tr></thead>
+          <tbody id="infTableBody"></tbody>
+        </table>
+
+        <div class="narrative-box" id="narrativeBox"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="stage-footer no-print">
+    <div class="footer-inner">
+      <button type="button" class="nav-cta nav-prev" id="prevBtn" onclick="stepStage(-1)">← Previous</button>
+      <span id="stageStatusLabel" style="font-weight:700; color:#cbd5e1; font-size:0.93rem;">Stage 1 of 6</span>
+      <button type="button" class="nav-cta nav-next" id="nextBtn" onclick="stepStage(1)">Start Crowd Ring →</button>
+    </div>
+  </footer>
+
+  <script src="../mindbridge-engine.js"></script>
+  <script>
+    if (!window.MindBridgeEngine) document.write('<script src="mindbridge-engine.js"><\/script>');
+  </script>
+  <script>
+    if (!window.location.pathname.includes("/worksheets/")) {
+      document.getElementById("backHomeLink").href = "index.html";
+      document.getElementById("dashLink").href = "dashboard.html";
+      document.getElementById("vaultDashBtn").href = "dashboard.html";
+    }
+
+    let lang = "en";
+    let currentStage = 1;
+    let cohort = "Boys";
+    let preScores = [];
+    let postScores = [];
+    let feedback = { safe: 0, skill: 0, more: 0 };
+    let currentSessionId = null;
+
+    // Stage 2: Salmivalli Crowd Ring State
+    let crowdShifted = false;
+
+    // Stage 3A: Bullying Hotspots Poll (Chi-Square)
+    const bullyingHotspots = [
+      { key: "verbal",   icon: "🗣️", en: "Verbal Teasing, Nicknames & Mockery", te: "మాటలతో ఏడిపించడం & వెక్కిరింత పేర్లు", desc_en: "Making fun of looks, accent, height, or marks", desc_te: "రూపం, మాట తీరు లేదా మార్కులపై ఎగతాళి", count: 0, color: "#e11d48" },
+      { key: "hostel",   icon: "🏢", en: "Hostel / Senior Pressure & Bossing", te: "హాస్టల్ / సీనియర్ల ఒత్తిడి & పనులు చెప్పడం", desc_en: "Forcing juniors to do chores or give belongings", desc_te: "జూనియర్లతో బలవంతంగా పనులు చేయించడం", count: 0, color: "#d97706" },
+      { key: "exclude",  icon: "🚫", en: "Social Exclusion & Spreading Rumours", te: "కలుపుకోకపోవడం & పుకార్లు వ్యాపింపజేయడం", desc_en: "Intentionally leaving someone out of games/groups", desc_te: "ఉద్దేశపూర్వకంగా ఆటలు/గ్రూపుల నుండి పక్కన పెట్టడం", count: 0, color: "#7c3aed" },
+      { key: "physical", icon: "👊", en: "Pushing, Hitting or Hiding Books", te: "నెట్టడం, కొట్టడం లేదా పుస్తకాలు దాచడం", desc_en: "Physical intimidation or damaging notebooks/items", desc_te: "శారీరక బెదిరింపులు లేదా వస్తువులు పాడుచేయడం", count: 0, color: "#0284c7" },
+      { key: "cyber",    icon: "📱", en: "Cyber / Group-Chat Mockery", te: "ఆన్‌లైన్ / గ్రూప్ చాట్ వేధింపులు", desc_en: "Edited photos, mean stickers, or online teasing", desc_te: "ఫోటోలు ఎడిట్ చేయడం లేదా చాట్‌లో అవమానించడం", count: 0, color: "#0d9488" }
+    ];
+
+    // Stage 3B: Banter vs. Bullying 3-Signal Detector Cases
+    const detectorCases = [
+      { id: "c1", label_en: "Case 1: Sports Joke", label_te: "కేసు 1: ఆటలో సరదా",
+        prompt_en: "Two close friends laugh together after both miss an easy cricket catch, and stop joking the moment the game resumes.",
+        prompt_te: "ఇద్దరు మంచి స్నేహితులు క్రికెట్ క్యాచ్ మిస్ అయినందుకు ఇద్దరూ కలిసి నవ్వుకుని, వెంటనే ఆట కొనసాగిస్తారు.",
+        signals: [false, false, false],
+        verdict_en: "✅ FRIENDLY BANTER (0/3 signals): Mutual laughter, equal power, zero intent to hurt. Everyone feels safe!",
+        verdict_te: "✅ సరదా హాస్యం (0/3 సంకేతాలు): ఇద్దరూ సంతోషంగా నవ్వుకున్నారు—ఎవరినీ బాధపెట్టే ఉద్దేశం లేదు!"
+      },
+      { id: "c2", label_en: "Case 2: Daily Nickname", label_te: "కేసు 2: రోజూ వెక్కిరింత పేరు",
+        prompt_en: "Every day for 3 weeks, a group of 4 classmates calls a quiet boy by a hurtful body nickname even after he asks them to stop.",
+        prompt_te: "వద్దని చెప్పినా సరే, నలుగురు విద్యార్థులు 3 వారాలుగా ఒక నిశ్శబ్ద అబ్బాయిని బాధపెట్టే పేరుతో రోజూ పిలుస్తూ నవ్వుతున్నారు.",
+        signals: [true, true, true],
+        verdict_en: "🚨 TRUE VERBAL BULLYING (3/3 signals): Intentional hurt + repeated daily + group power imbalance (4 vs 1). Needs Upstander action!",
+        verdict_te: "🚨 ఇది ఖచ్చితంగా వేధింపే (3/3 సంకేతాలు): ఉద్దేశపూర్వకం + పదేపదే + నలుగురు కలిసి ఒక్కరిపై చేయడం!"
+      },
+      { id: "c3", label_en: "Case 3: Senior Dorm Errands", label_te: "కేసు 3: సీనియర్ల బలవంతపు పనులు",
+        prompt_en: "Two older hostel seniors repeatedly make a new Class 6 student wash their plates and threaten him not to tell the warden.",
+        prompt_te: "ఇద్దరు సీనియర్లు కొత్తగా వచ్చిన 6వ తరగతి విద్యార్థితో పదేపదే తమ ప్లేట్లు కడిగిస్తూ, వార్డెన్‌కు చెప్పొద్దని బెదిరిస్తున్నారు.",
+        signals: [true, true, true],
+        verdict_en: "🚨 HOSTEL BULLYING / RAGGING (3/3 signals): Intentional + repeated + clear age/status power imbalance. Report via CBSE Anti-Bullying Committee / Warden!",
+        verdict_te: "🚨 ఇది హాస్టల్ ర్యాగింగ్ / వేధింపు (3/3 సంకేతాలు): వెంటనే వార్డెన్ / కౌన్సెలర్‌కు గోప్యంగా తెలియజేయాలి!"
+      },
+      { id: "c4", label_en: "Case 4: One-Time Disagreement", label_te: "కేసు 4: ఒక్కసారి వాదన",
+        prompt_en: "Two classmates of equal standing argue once over whose turn it is to bat, cool down, and apologise the next period.",
+        prompt_te: "ఇద్దరు స్నేహితులు బ్యాటింగ్ వంతు విషయంలో ఒక్కసారి వాదించుకుని, తర్వాతి పీరియడ్‌లో సారీ చెప్పుకుని కలిసిపోతారు.",
+        signals: [false, false, false],
+        verdict_en: "🤝 NORMAL PEER CONFLICT (0/3 signals): Equal power, one-time friction, resolved respectfully—not bullying!",
+        verdict_te: "🤝 సాధారణ భేదాభిప్రాయం (0/3 సంకేతాలు): ఇది వేధింపు కాదు—సహజమైన చిన్న గొడవ, ప్రశాంతంగా సర్దుకున్నారు!"
+      }
+    ];
+    let activeDetectorIdx = 0;
+
+    // Stage 4: 4D Upstander Simulator (5 Indian Campus & Hostel Scenarios)
+    const simScenarios = [
+      {
+        id: "b1",
+        tag_en: "Scenario 1 of 5 • Dining Hall / Mess Queue",
+        tag_te: "సందర్భం 1 / 5 • భోజనశాల (మెస్) క్యూ",
+        ctx_en: "KiVa Defending — Distract or Direct Without Violence:",
+        ctx_te: "గొడవ లేకుండా అండగా నిలబడటం:",
+        text_en: "A few students are mimicking a new student's village accent in the mess queue and laughing loudly while the student looks down holding their plate.",
+        text_te: "మెస్ క్యూలో కొత్తగా వచ్చిన విద్యార్థి మాట్లాడే యాసను కొందరు ఎగతాళి చేస్తూ గట్టిగా నవ్వుతున్నారు. ఆ విద్యార్థి తల దించుకుని బాధపడుతున్నాడు.",
+        options: [
+          { type: "Distract", isSafe: true, en: "Distract & Include: Walk right up and say warmly, \"Hey, come sit at our table today—we saved a spot!\"", te: "Distract: దగ్గరికి వెళ్లి ఆప్యాయంగా \"అరేయ్, పద ఈరోజు మా టేబుల్ దగ్గర కలిసి భోజనం చేద్దాం!\" అని తీసుకెళ్లడం.", script_en: "\"Hey, come sit with us today—let's eat together!\"", script_te: "\"పద, ఈరోజు మాతో కలిసి భోజనం చేద్దాం!\"", fb_en: "Distraction breaks the teasers' momentum smoothly without starting a fight AND gives the target instant belonging!", fb_te: "గొడవ లేకుండానే వేధింపును ఆపి, ఆ విద్యార్థికి ఆత్మవిశ్వాసాన్ని ఇచ్చే అద్భుతమైన పద్ధతి!" },
+          { type: "Direct", isSafe: true, en: "Direct Calm Line: \"Come on guys, mocking someone's accent isn't funny—leave it.\"", te: "Direct: ప్రశాంతంగా \"ఒరేయ్, ఒకరి యాసను ఎగతాళి చేయడం బాగోదు—ఆపండి\" అని చెప్పడం.", script_en: "\"Not cool, guys—let's not mock how anyone talks.\"", script_te: "\"ఇలా ఎగతాళి చేయడం తప్పు—దయచేసి ఆపండి.\"", fb_en: "KiVa research shows a single calm peer removing social approval makes bullies stop fast.", fb_te: "ఒక్క స్నేహితుడు ప్రశాంతంగా ఆపమని చెప్పినా వేధించేవారి ధైర్యం తగ్గిపోతుంది." },
+          { type: "TRAP", isSafe: false, en: "Laugh awkwardly so the group doesn't turn on you next.", te: "నన్నూ ఏడిపిస్తారేమో అని భయపడి వారితో పాటు నవ్వడం.", script_en: "", script_te: "", fb_en: "Laughing makes you a 'Reinforcer'—it tells the teaser the crowd approves and hurts the target twice as much.", fb_te: "నవ్వడం వల్ల వేధించేవారికి ప్రోత్సాహం లభిస్తుంది మరియు బాధితుడి బాధ రెట్టింపు అవుతుంది." }
+        ]
+      },
+      {
+        id: "b2",
+        tag_en: "Scenario 2 of 5 • Hidden Notebook & Spectacles",
+        tag_te: "సందర్భం 2 / 5 • పుస్తకం & కళ్లజోడు దాచడం",
+        ctx_en: "Delegate & Delay/Comfort (When Teasers Are Bigger):",
+        ctx_te: "పెద్దవారు/బలవంతులు వేధిస్తున్నప్పుడు:",
+        text_en: "Two physically bigger students keep hiding a quiet classmate's notebook and spectacles before Maths period. You don't feel safe confronting them face-to-face.",
+        text_te: "ఇద్దరు బలమైన విద్యార్థులు మ్యాథ్స్ పీరియడ్ ముందు ఒక నిశ్శబ్ద విద్యార్థి పుస్తకం & కళ్లజోడు పదేపదే దాచేస్తున్నారు. వారిని నేరుగా ఎదుర్కోవడానికి మీకు భయంగా ఉంది.",
+        options: [
+          { type: "Delegate", isSafe: true, en: "Delegate Safely: Quietly inform the Class Teacher or School Counsellor privately right away so an adult resolves it safely.", te: "Delegate: వెంటనే క్లాస్ టీచర్ లేదా స్కూల్ కౌన్సెలర్‌కు గోప్యంగా తెలియజేయడం—పెద్దలు సురక్షితంగా పరిష్కరిస్తారు.", script_en: "\"Ma'am/Sir, could I share something privately? A classmate's books and specs are being hidden repeatedly.\"", script_te: "\"సార్/మేడమ్, ఒక విషయం ప్రైవేట్‌గా చెప్పాలి—ఒక విద్యార్థి పుస్తకాలు, కళ్లజోడు పదేపదే దాచేస్తున్నారు.\"", fb_en: "Smart safety! Upstanders NEVER put themselves in physical danger—Delegating to a trusted adult is brave, responsible reporting.", fb_te: "చాలా తెలివైన నిర్ణయం! మీ భద్రతను కాపాడుకుంటూ పెద్దలకు చెప్పడమే నిజమైన ధైర్యం." },
+          { type: "Delay", isSafe: true, en: "Delay & Comfort + Delegate: Walk with your classmate afterward, help look for the items, and go together to inform the counsellor.", te: "Delay & Comfort: తర్వాత ఆ స్నేహితుడికి తోడుగా నిలబడి, ఇద్దరూ కలిసి కౌన్సెలర్ దగ్గరికి వెళ్లడం.", script_en: "\"That wasn't okay at all. I'm with you—let's tell the Counsellor together.\"", script_te: "\"వారు చేసింది తప్పు. నేను నీకు తోడుగా ఉంటాను—పద కౌన్సెలర్‌కు చెప్పుదాం.\"", fb_en: "Research shows having even ONE supportive peer dramatically reduces anxiety and depression in bullied students.", fb_te: "ఒక్క స్నేహితుడు తోడుగా నిలబడినా బాధితుడి భయం & మానసిక వేదన సగానికి తగ్గిపోతాయి." },
+          { type: "TRAP", isSafe: false, en: "Pick a physical fight with the two bigger students in the classroom.", te: "ఆ ఇద్దరితో క్లాస్‌రూమ్‌లో గొడవపడి కొట్లాటకు దిగడం.", script_en: "", script_te: "", fb_en: "Violence escalates harm and gets you hurt or suspended—always use non-violent 4D moves.", fb_te: "కొట్లాట వల్ల గాయాలు & క్రమశిక్షణ సమస్యలు వస్తాయి—ఎప్పుడూ శాంతియుత 4D పద్ధతులే వాడాలి." }
+        ]
+      },
+      {
+        id: "b3",
+        tag_en: "Scenario 3 of 5 • Group Project Exclusion",
+        tag_te: "సందర్భం 3 / 5 • గ్రూప్ ప్రాజెక్టులో కలుపుకోకపోవడం",
+        ctx_en: "Affective Empathy & Inclusion (KiVa Core Mechanism):",
+        ctx_te: "సానుభూతి & అందరినీ కలుపుకోవడం:",
+        text_en: "During a Science model activity, everyone forms teams quickly, and one student who struggled on the last test is whispered about and left standing completely alone.",
+        text_te: "సైన్స్ ప్రాజెక్ట్ సమయంలో అందరూ టీమ్‌లుగా ఏర్పడ్డారు, కానీ గత పరీక్షలో తక్కువ మార్కులు వచ్చిన ఒక విద్యార్థి గురించి గుసగుసలాడుతూ ఒంటరిగా వదిలేశారు.",
+        options: [
+          { type: "Direct", isSafe: true, en: "Include Directly: Wave them over warmly—\"Hey, join our team! You're great at drawing/organising, we'd love your help.\"", te: "Direct: ప్రేమగా పిలవడం—\"అరేయ్, మా టీమ్‌లోకి రా! నీకు డ్రాయింగ్/సహాయం బాగా వచ్చు, కలిసి చేద్దాం.\"", script_en: "\"Hey, come join our team—we have a spot for you!\"", script_te: "\"రా, మా టీమ్‌లో చేరు—మనం కలిసి చేద్దాం!\"", fb_en: "Social exclusion hurts the same brain regions as physical pain—one warm invitation changes a classmate's entire week!", fb_te: "పక్కన పెట్టడం వల్ల కలిగే బాధ చాలా తీవ్రంగా ఉంటుంది—ఒక్క ఆప్యాయపు పిలుపు వారిలో గొప్ప ధైర్యాన్ని నింపుతుంది!" },
+          { type: "TRAP", isSafe: false, en: "Feel slightly bad inside, but stay quiet so your team doesn't get annoyed.", te: "మనసులో బాధగా ఉన్నా టీమ్ ఏమంటుందో అని మౌనంగా ఉండటం.", script_en: "", script_te: "", fb_en: "Empathy only changes a classroom when turned into a small visible action.", fb_te: "సానుభూతి చిన్న సహాయక చర్యగా మారినప్పుడే తరగతి మారుతుంది." },
+          { type: "TRAP", isSafe: false, en: "Whisper to your friend that they might slow your project down.", te: "వారు వస్తే ప్రాజెక్ట్ ఆలస్యం అవుతుందని గుసగుసలాడటం.", script_en: "", script_te: "", fb_en: "Spreading exclusion hurts class trust and breaks team spirit.", fb_te: "గుసగుసలు తరగతి ఐక్యతను దెబ్బతీస్తాయి." }
+        ]
+      },
+      {
+        id: "b4",
+        tag_en: "Scenario 4 of 5 • Hostel Dorm Corridor After Lights-Out",
+        tag_te: "సందర్భం 4 / 5 • రాత్రి హాస్టల్ కారిడార్",
+        ctx_en: "CBSE Anti-Bullying & Residential Safety:",
+        ctx_te: "హాస్టల్ భద్రత & నివేదిక:",
+        text_en: "You notice a junior student quietly crying in the dorm corridor because an older hostel mate repeatedly threatens him for snacks and pocket money.",
+        text_te: "ఒక సీనియర్ పదేపదే స్నాక్స్ & డబ్బుల కోసం బెదిరిస్తున్నాడని ఒక జూనియర్ విద్యార్థి రాత్రి హాస్టల్ కారిడార్‌లో నిశ్శబ్దంగా ఏడుస్తున్నాడు.",
+        options: [
+          { type: "Delay", isSafe: true, en: "Comfort + Delegate: Sit calmly with the junior, reassure him it is NOT his fault, and walk with him to the Warden / School Counsellor immediately.", te: "Comfort + Delegate: అతని పక్కన కూర్చుని ధైర్యం చెప్పి, వెంటనే వార్డెన్ లేదా స్కూల్ కౌన్సెలర్ వద్దకు తీసుకెళ్లడం.", script_en: "\"You didn't do anything wrong. Let's go tell the Warden/Counsellor right now so you stay safe.\"", script_te: "\"నీ తప్పు ఏమీ లేదు. నేను తోడుగా వస్తాను—ఇప్పుడే వార్డెన్/కౌన్సెలర్‌కు చెబుదాం.\"", fb_en: "100% right! In residential schools, extortion/threats must ALWAYS be reported to the Warden/Counsellor/Anti-Bullying Committee.", fb_te: "పూర్తిగా సరైన చర్య! హాస్టల్‌లో బెదిరింపులు జరిగితే వెంటనే వార్డెన్/కౌన్సెలర్ దృష్టికి తీసుకెళ్లాలి." },
+          { type: "TRAP", isSafe: false, en: "Tell the junior to just hand over his snacks quietly so the problem goes away.", te: "గొడవ ఎందుకులే అని స్నాక్స్ ఇచ్చేయమని జూనియర్‌కు చెప్పడం.", script_en: "", script_te: "", fb_en: "Giving in to threats never stops bullying—it teaches the bully that intimidation works.", fb_te: "బెదిరింపులకు లొంగిపోతే వేధింపులు ఇంకా ఎక్కువవుతాయి." },
+          { type: "TRAP", isSafe: false, en: "Walk past pretending you didn't see him crying because you don't want to get involved.", te: "నాకెందుకులే అని చూడనట్లు నటిస్తూ అక్కడి నుండి వెళ్లిపోవడం.", script_en: "", script_te: "", fb_en: "Silence leaves vulnerable younger students trapped—one caring senior changes everything.", fb_te: "మౌనంగా వెళ్లిపోతే చిన్న విద్యార్థి ఒంటరిగా బాధపడతాడు." }
+        ]
+      },
+      {
+        id: "b5",
+        tag_en: "Scenario 5 of 5 • Hurtful Meme Shared in a Student Group",
+        tag_te: "సందర్భం 5 / 5 • గ్రూప్ చాట్‌లో అవమానకరమైన మీమ్",
+        ctx_en: "Digital Upstander Action (Anti-Cyberbullying):",
+        ctx_te: "డిజిటల్ Upstander బాధ్యత:",
+        text_en: "During holidays, someone posts a cruel edited meme mocking a classmate's appearance in a student WhatsApp group. Three people send laughing emojis.",
+        text_te: "సెలవుల్లో స్టూడెంట్ వాట్సాప్ గ్రూప్‌లో ఒక క్లాస్‌మేట్ రూపాన్ని ఎగతాళి చేస్తూ ఎడిట్ చేసిన మీమ్ పెట్టారు. ముగ్గురు నవ్వే ఎమోజీలు పంపారు.",
+        options: [
+          { type: "Direct", isSafe: true, en: "Refuse to forward/laugh, speak up calmly (\"Not cool, please delete this\"), screenshot evidence, check on your classmate privately, and alert a trusted adult/teacher.", te: "ఫార్వార్డ్ చేయకుండా, ప్రశాంతంగా \"ఇది తప్పు, వెంటనే డిలీట్ చేయండి\" అని చెప్పి, స్క్రీన్‌షాట్ తీసి స్నేహితుడికి ధైర్యం చెప్పడం & పెద్దలకు తెలియజేయడం.", script_en: "\"Not funny at all—please delete that. (Private message to target: I'm with you, don't let this get to you.)\"", script_te: "\"ఇది అస్సలు సరదా కాదు—వెంటనే డిలీట్ చేయండి. (స్నేహితుడికి: నేను నీకు అండగా ఉన్నాను.)\"", fb_en: "Gold-standard Digital Upstander! Breaking the emoji-laugh chain online removes the bully's reward instantly.", fb_te: "అద్భుతమైన డిజిటల్ Upstander చర్య! ఆన్‌లైన్‌లో వేధింపును ఆపడమే నిజమైన స్నేహం." },
+          { type: "TRAP", isSafe: false, en: "Forward the meme to just 1 friend saying 'Look how bad this is'.", te: "'చూడు ఎంత చెత్తగా పెట్టారో' అంటూ ఆ మీమ్‌ను ఇంకో స్నేహితుడికి ఫార్వార్డ్ చేయడం.", script_en: "", script_te: "", fb_en: "Even forwarding 'to show how bad it is' spreads the humiliation further—never forward hurtful content!", fb_te: "ఫార్వార్డ్ చేస్తే ఆ అవమానం ఇంకా ఎక్కువ మందికి వ్యాపిస్తుంది—అస్సలు ఫార్వార్డ్ చేయకండి!" },
+          { type: "TRAP", isSafe: false, en: "Reply with a laughing emoji so you fit in with the group.", te: "గ్రూప్‌లో కలిసిపోవడానికి మీరూ నవ్వే ఎమోజీ పంపడం.", script_en: "", script_te: "", fb_en: "Online reactions amplify cyberbullying 10×—refusing to laugh starves it of oxygen.", fb_te: "నవ్వే ఎమోజీ పంపడం వల్ల సైబర్ వేధింపు ఇంకా ప్రోత్సహించబడుతుంది." }
+        ]
+      }
+    ];
+
+    let simIndex = 0;
+    let simResults = [];
+    let simTriedWrongOnCurrent = false;
+    let dCounts = { Direct: 0, Distract: 0, Delegate: 0, Delay: 0 };
+
+    // -------------------------------------------------------------------------
+    // FULLSCREEN, LANGUAGE & NAVIGATION
+    // -------------------------------------------------------------------------
+    function togglePageFullscreen() {
+      const doc = document, el = doc.documentElement;
+      const fsEl = doc.fullscreenElement || doc.webkitFullscreenElement || doc.msFullscreenElement;
+      const isF11 = !fsEl && (window.innerHeight >= screen.height - 2 && window.innerWidth >= screen.width - 2);
+      if (isF11) { alert("You are in browser F11 Full Screen. Press F11 or Esc to exit."); return; }
+      if (!fsEl) {
+        const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+        if (req) Promise.resolve(req.call(el)).catch(() => alert("Press F11 on your keyboard to enter Full Screen."));
+        else alert("Press F11 on your keyboard to enter Full Screen.");
+      } else {
+        const exit = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+        if (exit) Promise.resolve(exit.call(doc)).catch(() => {});
+      }
+    }
+    function syncFullscreenButton() {
+      const btn = document.getElementById("fsBtn"); if (!btn) return;
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+      btn.classList.toggle("lang-active", isFs);
+      const span = btn.querySelector("span");
+      if (span) {
+        span.setAttribute("data-en", isFs ? "Exit Full Screen" : "Full Screen");
+        span.setAttribute("data-te", isFs ? "ఫుల్ స్క్రీన్ మూసివేయి" : "ఫుల్ స్క్రీన్");
+        span.textContent = lang === "en" ? (isFs ? "Exit Full Screen" : "Full Screen") : (isFs ? "ఫుల్ స్క్రీన్ మూసివేయి" : "ఫుల్ స్క్రీన్");
+      }
+    }
+    document.addEventListener("fullscreenchange", syncFullscreenButton);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenButton);
+
+    function toggleGuide() { document.getElementById("guideDrawer").classList.toggle("open"); }
+
+    function toggleLanguage() {
+      lang = lang === "en" ? "te" : "en";
+      document.getElementById("langBtn").classList.toggle("lang-active", lang === "te");
+      document.querySelectorAll("[data-en]").forEach(el => el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-te"));
+      renderCrowdRing();
+      renderCategories();
+      renderDetector();
+      renderSimulator();
+    }
+
+    function setCohort(c) {
+      cohort = c;
+      ["Boys", "Girls", "Mixed"].forEach(k => document.getElementById("btn" + k).classList.toggle("active", k === c));
+    }
+
+    function goStage(n) {
+      if (n < 1 || n > 6) return;
+      if (n === 6) { declareAndOpenReport(); return; }
+      currentStage = n;
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      document.getElementById("stage-" + n).classList.add("active");
+      for (let i = 1; i <= 6; i++) {
+        const tab = document.getElementById("tab-" + i);
+        tab.classList.toggle("active", i === n);
+        tab.classList.toggle("done", i < n);
+      }
+      document.getElementById("prevBtn").style.visibility = n === 1 ? "hidden" : "visible";
+      const nextBtn = document.getElementById("nextBtn");
+      const topNext = document.getElementById("topNextBtn");
+      const label = (n === 1)
+        ? (lang === "en" ? "Start Crowd Ring →" : "ప్రారంభించండి →")
+        : (n === 5)
+          ? (lang === "en" ? "📊 Finish & Declare Results →" : "📊 ఫలితాలను ప్రకటించండి →")
+          : (lang === "en" ? "Next Stage →" : "తదుపరి దశ →");
+      nextBtn.style.visibility = "visible";
+      nextBtn.textContent = label;
+      if (topNext) { topNext.style.display = "inline-flex"; topNext.textContent = label; }
+      document.getElementById("stageStatusLabel").textContent = `Stage ${n} of 6`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stepStage(d) {
+      if (currentStage === 5 && d === 1) { declareAndOpenReport(); return; }
+      if (currentStage === 6 && d === -1) { goStage(5); return; }
+      goStage(currentStage + d);
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 2: SALMIVALLI BYSTANDER CROWD RING SVG
+    // -------------------------------------------------------------------------
+    function toggleCrowdShift() {
+      crowdShifted = !crowdShifted;
+      renderCrowdRing();
+    }
+
+    function renderCrowdRing() {
+      const box = document.getElementById("crowdStatusBox");
+      const btn = document.getElementById("shiftCrowdBtn");
+      if (crowdShifted) {
+        box.className = "crowd-status safe";
+        box.innerHTML = lang === "en"
+          ? "🛡️ <strong>Audience Reward Broken!</strong> Just 3 calm Upstanders stepping beside the target removes the bully's status reward—and inspires quiet classmates to back them up (KiVa RCT)!"
+          : "🛡️ <strong>వేధింపు బలం తగ్గిపోయింది!</strong> ముగ్గురు విద్యార్థులు ప్రశాంతంగా అండగా నిలబడగానే వేధించేవారి ప్రోత్సాహం ఆగిపోయి, బాధితుడికి రక్షణ కవచం ఏర్పడుతుంది!";
+        btn.textContent = lang === "en" ? "↻ Reset to Silent Crowd" : "↻ మళ్లీ మౌన గుంపును చూడండి";
+      } else {
+        box.className = "crowd-status danger";
+        box.innerHTML = lang === "en"
+          ? "⚠️ <strong>Silent Crowd Effect:</strong> The bully feels cheered on by laughers and silent onlookers. The target feels isolated and scared."
+          : "⚠️ <strong>మౌన గుంపు ప్రభావం:</strong> చుట్టూ ఉన్నవారు నవ్వడం లేదా మౌనంగా ఉండటం వల్ల వేధించేవారికి ధైర్యం పెరిగి, బాధితుడు ఒంటరిగా బాధపడతాడు.";
+        btn.textContent = lang === "en" ? "🛡️ Shift 3 Silent Bystanders → Upstanders" : "🛡️ ముగ్గురు మౌన ప్రేక్షకులను Upstanders గా మార్చండి";
+      }
+
+      // 10 peers around the circle: 1 Teaser, 2 Laughers, 7 Outsiders (or 3 become Upstanders!)
+      const cx = 150, cy = 118, r = 82;
+      const roles = crowdShifted
+        ? ["teaser", "reinforcer", "outsider", "upstander", "upstander", "upstander", "outsider", "outsider", "outsider", "outsider"]
+        : ["teaser", "reinforcer", "reinforcer", "outsider", "outsider", "outsider", "outsider", "outsider", "outsider", "outsider"];
+
+      const colors = { teaser: "#ef4444", reinforcer: "#f59e0b", outsider: "#94a3b8", upstander: "#10b981" };
+      const icons  = { teaser: "😠", reinforcer: "😂", outsider: "😶", upstander: "🛡️" };
+
+      let nodes = "", lines = "";
+      roles.forEach((role, i) => {
+        const ang = (-90 + i * 36) * Math.PI / 180;
+        const x = cx + Math.cos(ang) * r;
+        const y = cy + Math.sin(ang) * r;
+        if (role === "upstander") {
+          lines += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${cx}" y2="${cy}" stroke="#34d399" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+        } else if (role === "teaser" && !crowdShifted) {
+          lines += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${cx}" y2="${cy}" stroke="#f87171" stroke-width="2.5"/>`;
+        }
+        nodes += `
+          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15" fill="${colors[role]}" fill-opacity="${role === 'outsider' ? 0.35 : 0.85}" stroke="#fff" stroke-width="${role === 'upstander' ? 2.5 : 1.2}"/>
+          <text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="13">${icons[role]}</text>
+        `;
+      });
+
+      document.getElementById("crowdSvgWrap").innerHTML = `
+        <svg viewBox="0 0 300 238" width="100%" height="232" aria-label="Salmivalli Bystander Crowd Ring">
+          ${crowdShifted ? `<circle cx="${cx}" cy="${cy}" r="42" fill="rgba(16, 185, 129, 0.22)" stroke="#34d399" stroke-width="2.5" stroke-dasharray="5 3"/>` : `<circle cx="${cx}" cy="${cy}" r="36" fill="rgba(239, 68, 68, 0.18)" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4 4"/>`}
+          ${lines}
+          ${nodes}
+          <circle cx="${cx}" cy="${cy}" r="23" fill="${crowdShifted ? '#059669' : '#334155'}" stroke="#fff" stroke-width="2"/>
+          <text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="18">${crowdShifted ? "🙂" : "😔"}</text>
+          <text x="${cx}" y="228" text-anchor="middle" font-size="11" font-weight="800" fill="${crowdShifted ? '#6ee7b7' : '#fca5a5'}">${crowdShifted ? "PROTECTED BY UPSTANDERS" : "TARGET ISOLATED BY SILENCE"}</text>
+        </svg>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // THERMOMETER (0-10)
+    // -------------------------------------------------------------------------
+    function scoreColor(i) { return i <= 3 ? "#f87171" : (i <= 6 ? "#fbbf24" : "#34d399"); }
+    function renderThermo(phase) {
+      const container = document.getElementById(phase === "pre" ? "preThermo" : "postThermo");
+      const arr = phase === "pre" ? preScores : postScores;
+      const counts = Array(11).fill(0);
+      arr.forEach(v => counts[v]++);
+      const maxC = Math.max(1, ...counts);
+      container.innerHTML = "";
+      for (let i = 0; i <= 10; i++) {
+        const col = document.createElement("div");
+        col.className = "thermo-col";
+        const pct = counts[i] ? Math.max(14, Math.round((counts[i] / maxC) * 100)) : 0;
+        const color = scoreColor(i);
+        col.innerHTML = `
+          <div class="col-count" style="background:${counts[i] ? color : 'rgba(255,255,255,0.14)'}; color:${counts[i] ? '#0f172a' : '#fff'};">${counts[i]}</div>
+          <div class="bar-track"><div class="bar-fill" style="height:${pct}%; background:${color};"></div></div>
+          <div class="col-num" style="color:${color}">${i}</div>
+        `;
+        col.onclick = () => {
+          arr.push(i);
+          renderThermo(phase);
+          const cEl = container.children[i];
+          if (cEl) {
+            const p = document.createElement("span"); p.className = "pop-plus"; p.textContent = "+1";
+            cEl.appendChild(p); setTimeout(() => p.remove(), 650);
+          }
+        };
+        container.appendChild(col);
+      }
+      const d = MindBridgeEngine.descriptives(arr);
+      document.getElementById(phase === "pre" ? "preCount" : "postCount").textContent = d.n;
+      document.getElementById(phase === "pre" ? "preMean" : "postMean").textContent = d.n ? d.mean.toFixed(2) + " / 10" : "—";
+    }
+    function undoScore(p) { const a = p === "pre" ? preScores : postScores; if (a.length) a.pop(); renderThermo(p); }
+    function clearScore(p) { if (p === "pre") preScores = []; else postScores = []; renderThermo(p); }
+
+    // -------------------------------------------------------------------------
+    // STAGE 3: HOTSPOT RADAR + 3-SIGNAL DETECTOR
+    // -------------------------------------------------------------------------
+    function renderCategories() {
+      const list = document.getElementById("categoryList");
+      const total = bullyingHotspots.reduce((s, c) => s + c.count, 0);
+      const maxC = Math.max(1, ...bullyingHotspots.map(c => c.count));
+      list.innerHTML = "";
+      bullyingHotspots.forEach(c => {
+        const pct = total ? Math.round((c.count / total) * 100) : 0;
+        const w = c.count ? Math.round((c.count / maxC) * 100) : 0;
+        const el = document.createElement("div");
+        el.className = "race-card";
+        el.onclick = () => { c.count++; renderCategories(); };
+        el.innerHTML = `
+          <div class="race-bg" style="width:${w}%; background:${c.color};"></div>
+          <div class="race-info">
+            <strong>${c.icon} ${lang === "en" ? c.en : c.te}</strong>
+            <span>${lang === "en" ? c.desc_en : c.desc_te} ${total ? `• ${pct}%` : ""}</span>
+          </div>
+          <div class="race-badge" style="background:${c.color}">${c.count}</div>
+        `;
+        list.appendChild(el);
+      });
+      document.getElementById("catTotalLabel").textContent = total;
+    }
+    function resetCategories() { bullyingHotspots.forEach(c => c.count = 0); renderCategories(); }
+
+    function renderDetector() {
+      const tabs = document.getElementById("caseTabs");
+      tabs.innerHTML = "";
+      detectorCases.forEach((c, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "case-tab " + (idx === activeDetectorIdx ? "active" : "");
+        b.textContent = lang === "en" ? c.label_en : c.label_te;
+        b.onclick = () => { activeDetectorIdx = idx; renderDetector(); };
+        tabs.appendChild(b);
+      });
+
+      const cur = detectorCases[activeDetectorIdx];
+      document.getElementById("casePromptBox").textContent = lang === "en" ? cur.prompt_en : cur.prompt_te;
+      const sigLabels = [
+        { en: "1. Intentional Hurt", te: "1. ఉద్దేశపూర్వక బాధ" },
+        { en: "2. Repeated Pattern", te: "2. పదేపదే చేయడం" },
+        { en: "3. Power Imbalance", te: "3. బలప్రదర్శన / గుంపు" }
+      ];
+      document.getElementById("signalRow").innerHTML = sigLabels.map((s, i) => `
+        <div class="signal-lamp ${cur.signals[i] ? 'lit' : 'clear'}">
+          <strong>${lang === "en" ? s.en : s.te}</strong>
+          <span>${cur.signals[i] ? "🔴 DETECTED" : "🟢 Absent"}</span>
+        </div>
+      `).join("");
+
+      const v = document.getElementById("detectorVerdict");
+      const isBully = cur.signals.every(Boolean);
+      v.style.background = isBully ? "rgba(239, 68, 68, 0.22)" : "rgba(16, 185, 129, 0.2)";
+      v.style.borderColor = isBully ? "#f87171" : "#34d399";
+      v.style.color = isBully ? "#fee2e2" : "#d1fae5";
+      v.textContent = lang === "en" ? cur.verdict_en : cur.verdict_te;
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 4: 4D UPSTANDER SIMULATOR
+    // -------------------------------------------------------------------------
+    function resetSimulator() {
+      simIndex = 0; simResults = []; simTriedWrongOnCurrent = false;
+      dCounts = { Direct: 0, Distract: 0, Delegate: 0, Delay: 0 };
+      renderSimulator();
+    }
+    function updateSimMetrics() {
+      const done = simResults.length, total = simScenarios.length;
+      const good = simResults.filter(r => r.firstTrySafe).length;
+      document.getElementById("simProgressFill").style.width = `${Math.round((done / total) * 100)}%`;
+      document.getElementById("simAccLive").textContent = done ? `${Math.round((good / done) * 100)}% (${good}/${done})` : "—";
+    }
+    function dTagColor(t) {
+      if (t === "Direct") return "background:#059669; color:#fff;";
+      if (t === "Distract") return "background:#0284c7; color:#fff;";
+      if (t === "Delegate") return "background:#7c3aed; color:#fff;";
+      if (t === "Delay") return "background:#d97706; color:#fff;";
+      return "background:#475569; color:#fff;";
+    }
+    function renderSimulator() {
+      updateSimMetrics();
+      const box = document.getElementById("simStageBox");
+      if (simIndex >= simScenarios.length) {
+        const good = simResults.filter(r => r.firstTrySafe).length;
+        const pct = Math.round((good / simScenarios.length) * 100);
+        box.innerHTML = `
+          <div style="text-align:center; padding:18px 10px;">
+            <div style="font-size:2.6rem; margin-bottom:6px;">🤝🎉</div>
+            <h3 style="font-size:1.6rem; font-weight:900; margin-bottom:6px;">${lang === "en" ? "All 5 Upstander Scenarios Rehearsed!" : "అన్ని 5 Upstander సందర్భాలు విజయవంతంగా పూర్తయ్యాయి!"}</h3>
+            <p style="font-size:1.05rem; color:#ccfbf1; margin-bottom:14px;">${lang === "en" ? `First-Try Upstander Mastery: <b>${pct}% (${good}/${simScenarios.length})</b>` : `మొదటి ప్రయత్నంలో సరైన నిర్ణయాలు: <b>${pct}% (${good}/${simScenarios.length})</b>`}</p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="pill-btn" onclick="resetSimulator()">↻ Replay Simulator</button>
+              <button type="button" class="nav-cta nav-next" onclick="goStage(5)">Continue to CBSE Shield &amp; Post-Check →</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const sc = simScenarios[simIndex];
+      let optsHtml = "";
+      sc.options.forEach((opt, idx) => {
+        const lbl = opt.type === "TRAP" ? (lang === "en" ? "Response Option" : "ప్రతిస్పందన") : `4D • ${opt.type}`;
+        optsHtml += `
+          <button type="button" class="choice-btn" id="simOpt-${idx}" onclick="pickSimOption(${idx})">
+            <span class="c-tag" style="${dTagColor(opt.type)}">${lbl}</span>
+            <span class="c-line">${lang === "en" ? opt.en : opt.te}</span>
+          </button>`;
+      });
+
+      box.innerHTML = `
+        <span class="scene-tag">${lang === "en" ? sc.tag_en : sc.tag_te}</span>
+        <div class="dilemma-card">
+          <div class="dilemma-ctx">${lang === "en" ? sc.ctx_en : sc.ctx_te}</div>
+          <div class="dilemma-text">${lang === "en" ? sc.text_en : sc.text_te}</div>
+        </div>
+        <p style="font-size:0.9rem; font-weight:700; color:#fde68a; margin-bottom:10px;">${lang === "en" ? "Choose your class's safe Upstander move:" : "సురక్షితమైన Upstander చర్యను ఎంచుకోండి:"}</p>
+        <div class="choice-grid">${optsHtml}</div>
+        <div class="rehearsal-box" id="rehearsalBox"></div>
+      `;
+    }
+    function pickSimOption(idx) {
+      const sc = simScenarios[simIndex];
+      const opt = sc.options[idx];
+      const rBox = document.getElementById("rehearsalBox");
+      if (!opt.isSafe) {
+        simTriedWrongOnCurrent = true;
+        document.getElementById(`simOpt-${idx}`).classList.add("picked-trap");
+        rBox.className = "rehearsal-box show trap";
+        rBox.innerHTML = `
+          <strong style="color:#fde68a;">⚠️ ${lang === "en" ? "Bystander Trap!" : "జాగ్రత్త — ఇది వేధింపును పెంచుతుంది!"}</strong>
+          <p style="font-size:0.94rem; margin-top:4px;">${lang === "en" ? opt.fb_en : opt.fb_te}</p>
+          <p style="font-size:0.86rem; color:#fef3c7; margin-top:6px;"><em>${lang === "en" ? "Tap one of the safe 4D Upstander moves above!" : "పైన ఉన్న సురక్షిత 4D ఎంపికను ఎంచుకోండి!"}</em></p>
+        `;
+        return;
+      }
+      document.getElementById(`simOpt-${idx}`).classList.add("picked-good");
+      rBox.className = "rehearsal-box show good";
+      rBox.innerHTML = `
+        <strong style="color:#6ee7b7;">✓ ${lang === "en" ? `Strong ${opt.type} Upstander Move!` : `అద్భుతమైన ${opt.type} చర్య!`}</strong>
+        <p style="font-size:0.92rem; margin-top:4px;">${lang === "en" ? opt.fb_en : opt.fb_te}</p>
+        <div class="speak-script">🗣️ ${lang === "en" ? "Class Say Aloud Together: " : "కలిసి గట్టిగా చెప్పండి: "} ${lang === "en" ? opt.script_en : opt.script_te}</div>
+        <button type="button" class="nav-cta" style="background:var(--safe-grad); color:#fff;" onclick="confirmScenario('${opt.type}')">✅ ${lang === "en" ? "Practised! Next Scenario →" : "సాధన పూర్తయింది! తదుపరి సందర్భం →"}</button>
+      `;
+    }
+    function confirmScenario(t) {
+      simResults.push({ id: simScenarios[simIndex].id, firstTrySafe: !simTriedWrongOnCurrent, type: t });
+      if (dCounts[t] !== undefined) dCounts[t]++;
+      simIndex++;
+      simTriedWrongOnCurrent = false;
+      renderSimulator();
+    }
+
+    function tapFb(k) {
+      feedback[k]++;
+      document.getElementById("fbSafe").textContent = feedback.safe;
+      document.getElementById("fbSkill").textContent = feedback.skill;
+      document.getElementById("fbMore").textContent = feedback.more;
+    }
+
+    // -------------------------------------------------------------------------
+    // DEMO LOADER & STAGE 6 EXECUTIVE REPORT
+    // -------------------------------------------------------------------------
+    function loadDemoBatch() {
+      crowdShifted = true;
+      preScores = [4,5,3,4,5,6,4,3,5,4,5,4,3,5,4,6,4,5,3,4,5,4,5,3,4,5,4,5,4,4];
+      postScores = [8,9,8,8,9,9,8,7,9,8,9,8,8,9,8,9,8,9,8,8,9,8,9,7,8,9,8,9,8,9];
+      const demoH = [12, 7, 5, 4, 2];
+      bullyingHotspots.forEach((c, i) => c.count = demoH[i]);
+      activeDetectorIdx = 1;
+      simResults = simScenarios.map((sc, i) => ({ id: sc.id, firstTrySafe: i !== 1, type: ["Distract","Delegate","Direct","Delay","Direct"][i] }));
+      dCounts = { Direct: 2, Distract: 1, Delegate: 1, Delay: 1 };
+      simIndex = simScenarios.length;
+      feedback = { safe: 29, skill: 28, more: 30 };
+      document.getElementById("fbSafe").textContent = 29;
+      document.getElementById("fbSkill").textContent = 28;
+      document.getElementById("fbMore").textContent = 30;
+
+      renderCrowdRing(); renderThermo("pre"); renderThermo("post"); renderCategories(); renderDetector(); renderSimulator();
+      declareAndOpenReport();
+    }
+
+    function declareAndOpenReport() {
+      if (preScores.length < 2) {
+        alert("Please record at least 2 baseline Upstander Courage scores in Stage 2 (Step B), or click '⚡ Load Demo Batch' in Stage 1 to preview.");
+        goStage(2);
+        return;
+      }
+      const E = MindBridgeEngine;
+      const schoolType = document.getElementById("schoolType").value;
+      const school = document.getElementById("schoolName").value || "EMRS, Gangaraju Madugula";
+      const grade = document.getElementById("classGrade").value;
+      const facilitator = document.getElementById("facilitatorName").value || "School Counsellor";
+      const dateStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+      const preD = E.descriptives(preScores), postD = E.descriptives(postScores);
+      const paired = E.pairedTTest(preScores, postScores, true);
+      const catSorted = bullyingHotspots.map(c => ({ label: c.en, count: c.count, color: c.color })).sort((a, b) => b.count - a.count);
+      const chiRes = E.chiSquareGoodnessOfFit(catSorted.map(c => c.count));
+
+      const totS = simResults.length, corrS = simResults.filter(r => r.firstTrySafe).length;
+      const masteryPct = totS ? (corrS / totS) * 100 : null;
+      const avgFb = preD.n ? Math.min(100, Math.round(((feedback.safe + feedback.skill + feedback.more) / (3 * preD.n)) * 100)) : 0;
+
+      const lowPost = postScores.filter(v => v <= 3).length;
+      const rfBox = document.getElementById("redFlagBox");
+      if (lowPost > 0) {
+        rfBox.style.display = "block";
+        rfBox.innerHTML = `<strong>⚠️ Safe Campus Follow-Up Notice:</strong> ${lowPost} student(s) rated post-session upstander comfort at <b>≤ 3/10</b>. Remain available privately after class to ensure no student is experiencing ongoing intimidation. Escalate safely via <b>School Anti-Bullying Committee</b> / <b>Childline 1098</b> / <b>Cyber Helpline 1930</b>.`;
+      } else { rfBox.style.display = "none"; }
+
+      const metaText = `${school} (${schoolType}) | ${grade} — ${cohort} Cohort | Date: ${dateStr} | Facilitator: ${facilitator}`;
+      document.getElementById("reportMetaBanner").textContent = metaText;
+      document.getElementById("printMetaLine").textContent = metaText;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Batch Sample</div><div class="kpi-val">N = ${preD.n}</div><div class="kpi-sub">${grade} • ${cohort}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Pre Upstander Courage</div><div class="kpi-val">${preD.mean.toFixed(2)} ± ${preD.sd.toFixed(2)}</div><div class="kpi-sub">Median: ${preD.median.toFixed(1)} | Mode: ${preD.mode.label}</div></div>
+        <div class="kpi-card ${paired && paired.meanDiff > 0 ? 'good' : ''}"><div class="kpi-label">Post Upstander Courage</div><div class="kpi-val">${postD.n ? postD.mean.toFixed(2) + " ± " + postD.sd.toFixed(2) : "Pending"}</div><div class="kpi-sub">${paired ? `${paired.improvedPct.toFixed(0)}% students improved` : "Complete Stage 5"}</div></div>
+        <div class="kpi-card ${paired && paired.p < 0.05 ? 'good' : ''}"><div class="kpi-label">Paired t-Test & Effect</div><div class="kpi-val">${paired ? "p " + E.formatP(paired.p) : "—"}</div><div class="kpi-sub">${paired ? `d = ${paired.cohenD.toFixed(2)} (${paired.effectLabel})` : "—"}</div></div>
+        <div class="kpi-card"><div class="kpi-label">4D Action Mastery</div><div class="kpi-val">${masteryPct !== null ? Math.round(masteryPct) + "%" : "—"}</div><div class="kpi-sub">Acceptability: ${avgFb ? avgFb + "%" : "—"}</div></div>
+      `;
+
+      E.drawPrePostErrorBarChart(document.getElementById("chartErrorBars"), preD, postD, { preLabel: "Pre-Courage", postLabel: "Post-Courage", preColor: "#e11d48", postColor: "#0d9488" });
+      E.drawDistributionHistogram(document.getElementById("chartHistogram"), preScores, postScores, { preColor: "#e11d48", postColor: "#0d9488" });
+      E.drawChiSquareBarChart(document.getElementById("chartCategoryChi"), catSorted, chiRes);
+      E.drawDonutChart(document.getElementById("chartMasteryDonut"), masteryPct || 0, "1st-Try 4D", "Retried", corrS, totS - corrS);
+
+      const fmtRow = (l, d) => d.n ? `<tr><td><strong>${l}</strong></td><td>${d.n}</td><td>${d.mean.toFixed(2)}</td><td>${d.median.toFixed(2)}</td><td>${d.mode.label}</td><td>${d.sd.toFixed(2)}</td><td>${d.variance.toFixed(2)}</td><td>${d.min}–${d.max} (${d.range})</td><td>${d.iqr.toFixed(2)}</td></tr>` : "";
+      document.getElementById("descTableBody").innerHTML = fmtRow("Pre-Session Upstander Courage (0–10)", preD) + fmtRow("Post-Session Upstander Courage (0–10)", postD);
+
+      let inf = "";
+      if (paired) inf += `<tr><td><strong>Paired-Samples t-Test (Upstander Courage)</strong></td><td>t = ${paired.t.toFixed(2)}</td><td>${paired.df}</td><td>${E.formatP(paired.p)}</td><td>d = ${paired.cohenD.toFixed(2)} | 95% CI [${paired.ciLow.toFixed(2)}, ${paired.ciHigh.toFixed(2)}]</td><td>${paired.p < 0.05 ? "Statistically Significant Gain (" + paired.effectLabel + ")" : "Not statistically significant"}</td></tr>`;
+      if (chiRes) inf += `<tr><td><strong>Chi-Square Goodness-of-Fit (Bullying Hotspots)</strong></td><td>χ² = ${chiRes.chi2.toFixed(2)}</td><td>${chiRes.df}</td><td>${E.formatP(chiRes.p)}</td><td>Expected = ${chiRes.expected.toFixed(1)} (Total = ${chiRes.total})</td><td>${chiRes.significant ? "Primary hotspot: " + catSorted[0].label : "Evenly distributed"}</td></tr>`;
+      document.getElementById("infTableBody").innerHTML = inf || `<tr><td colspan="6">Complete Stages 3 and 5 to compute inferential statistics.</td></tr>`;
+
+      let nar = `<h4 style="margin-bottom:6px;">Automated Session Summary (CBSE Circular Acad.-17/2015 / KiVa Safe Campus Record)</h4><p>`;
+      nar += `An evidence-based group intervention (<b>Module 09: Anti-Bullying, Empathy &amp; Upstander Action</b>) grounded in <b>Salmivalli's Participant Role Theory (KiVa RCT)</b>, the <b>3-Signal Bullying Detector</b>, <b>4D non-violent Upstander rehearsal</b>, and <b>CBSE Circular Acad.-17/2015</b> was facilitated for <b>${grade} (${cohort} Cohort, N = ${preD.n})</b> at <b>${school}</b>. `;
+      if (paired) {
+        nar += `Upstander intervention confidence increased from <i>M</i> = ${preD.mean.toFixed(2)} (<i>SD</i> = ${preD.sd.toFixed(2)}) to <i>M</i> = ${postD.mean.toFixed(2)} (<i>SD</i> = ${postD.sd.toFixed(2)}), yielding a mean gain of <b>+${paired.meanDiff.toFixed(2)} points</b> (95% CI [${paired.ciLow.toFixed(2)}, ${paired.ciHigh.toFixed(2)}]), <i>t</i>(${paired.df}) = ${paired.t.toFixed(2)}, <i>p</i> ${E.formatP(paired.p)}, Cohen's <i>d</i> = ${paired.cohenD.toFixed(2)} (${paired.effectLabel}), with <b>${paired.improvedPct.toFixed(0)}%</b> of students showing improvement. `;
+      }
+      if (chiRes) nar += `The top observed campus hotspot was <b>${catSorted[0].label} (${catSorted[0].count} votes)</b>, χ²(${chiRes.df}) = ${chiRes.chi2.toFixed(2)}, <i>p</i> ${E.formatP(chiRes.p)}. `;
+      if (masteryPct !== null) nar += `In the 5-scenario 4D Upstander Action Simulator, students achieved <b>${Math.round(masteryPct)}% first-try mastery (${corrS}/${totS})</b>.`;
+      nar += `</p>`;
+      document.getElementById("narrativeBox").innerHTML = nar;
+
+      const saveRes = E.saveSession({
+        id: currentSessionId || undefined,
+        moduleId: "09_antibullying_upstander",
+        moduleName: "09 — Anti-Bullying & Upstander Action",
+        higherIsBetter: true,
+        schoolType, school, classGrade: grade, genderCohort: cohort, facilitator,
+        dateISO: new Date().toISOString().slice(0, 10),
+        preScores: [...preScores], postScores: [...postScores],
+        categories: catSorted, masteryPct, feedback: { ...feedback }
+      });
+      if (saveRes.ok) currentSessionId = saveRes.id;
+
+      currentStage = 6;
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      document.getElementById("stage-6").classList.add("active");
+      for (let i = 1; i <= 6; i++) {
+        const tab = document.getElementById("tab-" + i);
+        tab.classList.toggle("active", i === 6);
+        tab.classList.toggle("done", i < 6);
+      }
+      document.getElementById("prevBtn").style.visibility = "visible";
+      document.getElementById("nextBtn").style.visibility = "hidden";
+      const tnb = document.getElementById("topNextBtn"); if (tnb) tnb.style.display = "none";
+      document.getElementById("stageStatusLabel").textContent = "Stage 6 of 6 • Report Ready";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function exportCurrentCSV() {
+      const school = (document.getElementById("schoolName").value || "EMRS").replace(/,/g, " ");
+      const schoolType = document.getElementById("schoolType").value.replace(/,/g, " ");
+      const grade = document.getElementById("classGrade").value;
+      const dateISO = new Date().toISOString().slice(0, 10);
+      const n = Math.max(preScores.length, postScores.length, 1);
+      const totS = simResults.length, corrS = simResults.filter(r => r.firstTrySafe).length;
+      const masteryPct = totS ? Math.round((corrS / totS) * 100) : "";
+
+      let csv = "session_date,school_type,school,module,class_grade,gender_cohort,student_index,pre_score,post_score,change_score,mastery_pct\n";
+      for (let i = 0; i < n; i++) {
+        const pre = preScores[i] !== undefined ? preScores[i] : "";
+        const post = postScores[i] !== undefined ? postScores[i] : "";
+        const diff = (pre !== "" && post !== "") ? (post - pre) : "";
+        csv += `${dateISO},"${schoolType}","${school}",09_AntiBullying_Upstander,"${grade}",${cohort},${i+1},${pre},${post},${diff},${masteryPct}\n`;
+      }
+      MindBridgeEngine.triggerDownload(new Blob([csv], { type: "text/csv;charset=utf-8;" }), `MindBridge_AntiBullyingUpstander_${grade.replace(/\s+/g,"")}_${cohort}_${dateISO}.csv`);
+    }
+
+    // Init
+    renderCrowdRing();
+    renderThermo("pre");
+    renderThermo("post");
+    renderCategories();
+    renderDetector();
+    renderSimulator();
+  </script>
+</body>
+</html>

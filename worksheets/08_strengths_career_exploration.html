@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>08 — Strengths &amp; Career Exploration | MindBridge Counselling Lab</title>
+  <style>
+    :root {
+      --bg-deep: #0c091f;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-strong: rgba(255, 255, 255, 0.13);
+      --text-light: #f8fafc;
+      --text-dim: rgba(226, 232, 240, 0.86);
+      --accent-1: #9333ea;
+      --accent-2: #06b6d4;
+      --accent-glow: rgba(147, 51, 234, 0.36);
+      --grad: linear-gradient(135deg, #9333ea, #06b6d4);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { min-height: 100%; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
+      background:
+        radial-gradient(ellipse at 14% 16%, rgba(147, 51, 234, 0.34) 0%, transparent 48%),
+        radial-gradient(ellipse at 86% 22%, rgba(6, 182, 212, 0.3) 0%, transparent 46%),
+        radial-gradient(ellipse at 50% 96%, rgba(245, 158, 11, 0.2) 0%, transparent 48%),
+        linear-gradient(155deg, #09071a 0%, #171238 52%, #0a2433 100%);
+      background-attachment: fixed;
+      color: var(--text-light);
+      line-height: 1.54;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: relative; z-index: 90;
+      background: rgba(9, 7, 26, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 9px 20px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .top-title h1 { font-size: 1.14rem; font-weight: 800; letter-spacing: -0.2px; }
+    .top-title p { font-size: 0.78rem; color: var(--text-dim); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff; text-decoration: none;
+      padding: 8px 15px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .pill-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+    .pill-btn.lang-active { background: #fbbf24; color: #0f172a; border-color: #fbbf24; }
+
+    /* Guide Drawer */
+    .guide-drawer { display: none; max-width: 1120px; margin: 14px auto 0; padding: 0 20px; }
+    .guide-drawer.open { display: block; }
+    .guide-inner {
+      background: rgba(18, 13, 44, 0.96); border: 1.5px solid rgba(192, 132, 252, 0.42);
+      border-radius: 20px; padding: 20px;
+    }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 12px; }
+    .guide-card { background: rgba(255,255,255,0.06); border-radius: 14px; padding: 14px; font-size: 0.88rem; color: #e2e8f0; }
+    .guide-card h4 { color: #d8b4fe; margin-bottom: 5px; font-size: 0.94rem; }
+
+    /* Stepper */
+    .stepper-wrap { max-width: 1120px; width: 100%; margin: 12px auto 0; padding: 0 20px; }
+    .stepper-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stepper {
+      flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px; padding: 6px; overflow-x: auto;
+    }
+    .step-tab {
+      flex: 1; min-width: 112px;
+      background: transparent; border: none; color: rgba(226,232,240,0.74);
+      padding: 9px 11px; border-radius: 999px;
+      font-size: 0.83rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .step-tab:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .step-tab.active { background: var(--grad); color: #fff; box-shadow: 0 6px 18px var(--accent-glow); }
+    .step-tab.done { color: #d8b4fe; }
+    .step-dot {
+      width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.18);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800;
+    }
+
+    /* Stage Shell */
+    .stage-shell { flex: 1; max-width: 1120px; width: 100%; margin: 14px auto 16px; padding: 0 20px; }
+    .stage { display: none; animation: stageFade 0.34s cubic-bezier(.22,1,.36,1); }
+    .stage.active { display: block; }
+    @keyframes stageFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .glass-panel {
+      background: rgba(18, 16, 46, 0.74);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: var(--radius-xl);
+      padding: 24px 26px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.36);
+    }
+    .stage-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(192, 132, 252, 0.16); border: 1px solid rgba(192, 132, 252, 0.4);
+      padding: 4px 13px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
+      color: #e9d5ff; margin-bottom: 8px;
+    }
+    .stage-title {
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem); font-weight: 900; line-height: 1.18; letter-spacing: -0.4px;
+      margin-bottom: 6px;
+      background: linear-gradient(95deg, #ffffff 0%, #e9d5ff 58%, #67e8f9 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stage-prompt { font-size: clamp(0.95rem, 1.5vw, 1.1rem); color: var(--text-dim); margin-bottom: 18px; max-width: 890px; }
+
+    /* Setup Grid */
+    .setup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .field-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 12px 14px; }
+    .field-box label { display: block; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #d8b4fe; margin-bottom: 7px; }
+    .field-box input, .field-box select {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.2); background: rgba(9, 7, 26, 0.78); color: #fff;
+      font-size: 1rem; font-weight: 600;
+    }
+    .field-box select option { background: #0f172a; color: #fff; }
+    .big-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .big-pill {
+      flex: 1; min-width: 78px; padding: 9px 10px; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.07); color: #e2e8f0;
+      font-size: 0.96rem; font-weight: 800; cursor: pointer;
+    }
+    .big-pill.active { background: var(--grad); color: #fff; border-color: transparent; }
+
+    .evidence-strip { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .ev-badge { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 11px 13px; font-size: 0.84rem; color: #cbd5e1; }
+    .ev-badge strong { display: block; color: #fde68a; font-size: 0.86rem; margin-bottom: 2px; }
+
+    /* =====================================================================
+       STAGE 2: ARULMANI JIVA CAREER BELIEF BUSTER + BASELINE CLARITY
+       ===================================================================== */
+    .myth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 13px; margin-bottom: 20px; }
+    .myth-card {
+      background: rgba(245, 158, 11, 0.14); border: 1.5px solid rgba(251, 191, 36, 0.42);
+      border-radius: 18px; padding: 16px; cursor: pointer; transition: all 0.25s ease;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .myth-card:hover { transform: translateY(-2px); background: rgba(245, 158, 11, 0.2); }
+    .myth-card.busted {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.2));
+      border-color: #34d399;
+    }
+    .myth-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px;
+      padding: 3px 9px; border-radius: 999px; background: rgba(245, 158, 11, 0.3); color: #fde68a; margin-bottom: 8px;
+    }
+    .myth-card.busted .myth-tag { background: #10b981; color: #052e16; }
+    .myth-card h3 { font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 6px; line-height: 1.3; }
+    .myth-card p { font-size: 0.84rem; color: var(--text-dim); }
+    .myth-source { margin-top: 8px; font-size: 0.75rem; font-weight: 700; color: #67e8f9; }
+
+    /* Scale Card (0-10) */
+    .scale-card { background: rgba(9, 7, 26, 0.56); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 16px; }
+    .thermo-legend { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 0.94rem; font-weight: 700; color: #e2e8f0; }
+    .thermo-stage { display: grid; grid-template-columns: repeat(11, 1fr); gap: 7px; align-items: end; min-height: 170px; }
+    @media (max-width: 820px) { .thermo-stage { grid-template-columns: repeat(6, 1fr); min-height: auto; } }
+    .thermo-col {
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      cursor: pointer; user-select: none; position: relative;
+      padding: 7px 3px 8px; border-radius: 14px;
+      background: rgba(255,255,255,0.04); border: 2px solid rgba(255,255,255,0.1);
+      transition: transform 0.12s, background 0.15s;
+    }
+    .thermo-col:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+    .bar-track { width: 22px; height: 68px; border-radius: 999px; background: rgba(255,255,255,0.08); display: flex; align-items: flex-end; overflow: hidden; margin-bottom: 6px; }
+    .bar-fill { width: 100%; height: 0%; border-radius: 999px; transition: height 0.3s ease; }
+    .col-count { font-size: 0.88rem; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-bottom: 5px; }
+    .col-num { font-size: 1.25rem; font-weight: 900; line-height: 1; }
+    .pop-plus { position: absolute; top: 4px; font-weight: 900; font-size: 1rem; color: #fde047; pointer-events: none; animation: floatUp 0.65s ease-out forwards; }
+    @keyframes floatUp { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-28px); } }
+
+    .live-strip {
+      margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; padding: 10px 15px;
+    }
+    .live-metrics { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.98rem; }
+    .live-metrics strong { color: #fde68a; font-size: 1.15rem; }
+
+    /* =====================================================================
+       STAGE 3: LIVE HOLLAND RIASEC HEXAGON RADAR + VALUES CLARIFICATION BOARD
+       ===================================================================== */
+    .split-stage { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 20px; align-items: start; }
+    @media (max-width: 920px) { .split-stage { grid-template-columns: 1fr; } }
+
+    .sub-card {
+      background: rgba(9, 7, 26, 0.58); border: 1.5px solid rgba(255,255,255,0.14);
+      border-radius: 20px; padding: 18px;
+    }
+    .sub-card h3 { font-size: 1.08rem; font-weight: 800; color: #fde68a; margin-bottom: 5px; }
+    .sub-card p.sub-desc { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 12px; }
+
+    .riasec-layout { display: grid; grid-template-columns: 235px 1fr; gap: 14px; align-items: center; }
+    @media (max-width: 660px) { .riasec-layout { grid-template-columns: 1fr; justify-items: center; } }
+
+    .riasec-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+    .riasec-btn {
+      position: relative; overflow: hidden;
+      background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: 13px; padding: 9px 12px; cursor: pointer; user-select: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #fff; text-align: left;
+      transition: transform 0.12s, border-color 0.2s;
+    }
+    .riasec-btn:hover { transform: translateX(3px); border-color: rgba(255,255,255,0.4); }
+    .riasec-fill { position: absolute; inset: 0 auto 0 0; width: 0%; opacity: 0.26; transition: width 0.35s ease; pointer-events: none; }
+    .riasec-info { position: relative; z-index: 1; }
+    .riasec-info strong { display: block; font-size: 0.92rem; font-weight: 800; }
+    .riasec-info span { font-size: 0.76rem; color: var(--text-dim); }
+    .riasec-cnt {
+      position: relative; z-index: 1; min-width: 34px; height: 34px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1rem; color: #fff;
+    }
+
+    .pathway-spotlight {
+      margin-top: 12px; background: rgba(147, 51, 234, 0.16); border: 1.5px solid rgba(192, 132, 252, 0.4);
+      border-radius: 14px; padding: 12px 14px; font-size: 0.85rem;
+    }
+    .pathway-spotlight strong { display: block; color: #fde68a; margin-bottom: 4px; font-size: 0.92rem; }
+
+    /* Work Values Board (Whiston 2017 Critical Ingredient ES = 0.522) */
+    .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+    @media (max-width: 480px) { .values-grid { grid-template-columns: 1fr; } }
+    .val-chip {
+      background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.18);
+      border-radius: 13px; padding: 11px 12px; cursor: pointer; text-align: left; color: #e2e8f0;
+      transition: all 0.18s;
+    }
+    .val-chip:hover { background: rgba(255,255,255,0.13); }
+    .val-chip.picked { background: rgba(6, 182, 212, 0.24); border-color: #22d3ee; color: #ecfeff; }
+    .val-chip strong { display: block; font-size: 0.88rem; }
+    .val-chip small { display: block; font-size: 0.75rem; color: #94a3b8; margin-top: 2px; }
+    .val-chip.picked small { color: #cffafe; }
+
+    .tamanna-box {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(103, 232, 249, 0.3);
+      border-radius: 14px; padding: 12px 14px; font-size: 0.83rem; color: #e0f2fe;
+    }
+
+    /* =====================================================================
+       STAGE 4: SAVICKAS 4Cs CAREER CROSSROADS LAB
+       ===================================================================== */
+    .fourc-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 16px; }
+    @media (max-width: 700px) { .fourc-bar { grid-template-columns: repeat(2, 1fr); } }
+    .c-pill-card {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 13px; padding: 9px 11px; text-align: center;
+    }
+    .c-pill-card strong { display: block; color: #fde68a; font-size: 0.9rem; }
+    .c-pill-card span { font-size: 0.76rem; color: var(--text-dim); }
+
+    .sim-progress { width: 100%; height: 9px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; margin-bottom: 16px; }
+    .sim-progress-fill { height: 100%; width: 0%; background: var(--grad); transition: width 0.35s ease; }
+    .sim-box {
+      background: rgba(9, 7, 26, 0.68); border: 1.5px solid rgba(255,255,255,0.18);
+      border-radius: 22px; padding: 22px;
+    }
+    .scene-tag {
+      display: inline-block; background: #0f172a; color: #d8b4fe; border: 1px solid rgba(192,132,252,0.45);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; margin-bottom: 12px;
+    }
+    .dilemma-card {
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.24), rgba(6, 182, 212, 0.2));
+      border: 1.5px solid rgba(192, 132, 252, 0.45);
+      border-radius: 18px; padding: 18px 20px; margin-bottom: 18px;
+    }
+    .dilemma-ctx { font-size: 0.82rem; font-weight: 800; color: #fde68a; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+    .dilemma-text { font-size: clamp(1.12rem, 2.1vw, 1.4rem); font-weight: 800; color: #fff; line-height: 1.36; }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 11px; }
+    .choice-btn {
+      background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 15px; padding: 14px 15px; color: #fff; text-align: left; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .choice-btn:hover { background: rgba(255,255,255,0.16); transform: translateY(-2px); border-color: #22d3ee; }
+    .choice-btn .c-line { display: block; font-size: 0.95rem; font-weight: 700; line-height: 1.36; }
+    .choice-btn.picked-good { background: rgba(16, 185, 129, 0.3); border-color: #34d399; }
+    .choice-btn.picked-trap { background: rgba(239, 68, 68, 0.28); border-color: #f87171; }
+
+    .rehearsal-box { display: none; margin-top: 16px; border-radius: 16px; padding: 16px 18px; animation: stageFade 0.25s ease; }
+    .rehearsal-box.show { display: block; }
+    .rehearsal-box.good { background: rgba(16, 185, 129, 0.22); border: 1.5px solid #34d399; }
+    .rehearsal-box.trap { background: rgba(245, 158, 11, 0.22); border: 1.5px solid #fbbf24; }
+    .ifthen-box {
+      background: rgba(9, 7, 26, 0.68); border-left: 4px solid #22d3ee;
+      padding: 11px 14px; border-radius: 10px; margin: 10px 0 12px; font-size: 0.98rem; font-weight: 700; color: #ecfeff;
+    }
+
+    /* =====================================================================
+       STAGE 5: FREE INDIAN CAREER PORTALS + POST-CHECK
+       ===================================================================== */
+    .law-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .law-card { background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 15px; }
+    .law-card h4 { color: #67e8f9; font-size: 0.95rem; margin-bottom: 4px; }
+    .law-card p { font-size: 0.84rem; color: var(--text-dim); }
+    .helpline-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.22), rgba(6, 182, 212, 0.2));
+      border: 1px solid rgba(192, 132, 252, 0.42); border-radius: 16px; padding: 13px 16px;
+      align-items: center; justify-content: space-between;
+    }
+    .hl-pill { background: rgba(9, 7, 26, 0.78); border: 1px solid rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; color: #fde68a; }
+
+    .fb-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 16px; }
+    .fb-tile {
+      background: rgba(255,255,255,0.09); border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 16px; padding: 15px; color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;
+    }
+    .fb-tile:hover { background: rgba(255,255,255,0.16); }
+    .fb-num { background: var(--grad); padding: 5px 13px; border-radius: 999px; font-size: 1.1rem; font-weight: 900; }
+
+    /* Footer Navigation */
+    .stage-footer { max-width: 1120px; width: 100%; margin: 6px auto 54px; padding: 0 20px; }
+    .footer-inner {
+      background: rgba(18, 16, 46, 0.84); backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255,255,255,0.16); border-radius: 20px; padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .nav-cta {
+      padding: 11px 22px; border-radius: 999px; border: none; font-size: 0.96rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .nav-prev { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+    .nav-next { background: var(--grad); color: #fff; box-shadow: 0 8px 20px var(--accent-glow); }
+
+    /* Stage 6: Light Executive Statistical Report */
+    .report-paper { background: #ffffff; color: #0f172a; border-radius: var(--radius-xl); padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+    .alert-redflag { display: none; background: #fef2f2; border: 2px solid #dc2626; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; color: #991b1b; font-size: 0.93rem; }
+    .vault-banner { background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 10px 15px; border-radius: 12px; font-size: 0.9rem; font-weight: 700; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 14px 0; }
+    .kpi-card { background: #f1f5f9; border-radius: 13px; padding: 14px; border-left: 4px solid #9333ea; }
+    .kpi-card.good { background: #f0fdf4; border-left-color: #16a34a; }
+    .kpi-label { font-size: 0.73rem; font-weight: 800; color: #64748b; text-transform: uppercase; }
+    .kpi-val { font-size: 1.4rem; font-weight: 900; color: #0f172a; margin: 3px 0; }
+    .kpi-sub { font-size: 0.8rem; color: #334155; }
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 16px; margin: 16px 0; }
+    .chart-card { border: 1px solid #e2e8f0; border-radius: 15px; padding: 14px; background: #fff; }
+    .chart-card h4 { font-size: 0.94rem; color: #0f172a; margin-bottom: 8px; }
+    .stats-table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 0.87rem; overflow-x: auto; display: block; }
+    .stats-table th, .stats-table td { border: 1px solid #cbd5e1; padding: 8px 11px; text-align: left; white-space: nowrap; }
+    .stats-table th { background: #0f172a; color: #fff; }
+    .stats-table tr:nth-child(even) { background: #f8fafc; }
+    .narrative-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-top: 12px; font-size: 0.93rem; }
+    .report-btn { padding: 9px 15px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: 1.5px solid #0f172a; background: #fff; color: #0f172a; }
+    .report-btn.solid { background: #0f172a; color: #fff; }
+    .print-only-header { display: none; }
+
+    @media print {
+      body { background: #fff !important; color: #000; padding: 0; }
+      .topbar, .stepper-wrap, .stage-footer, .guide-drawer, .no-print { display: none !important; }
+      .stage-shell { margin: 0; padding: 0; max-width: 100%; }
+      .stage { display: none !important; }
+      #stage-6 { display: block !important; }
+      .report-paper { box-shadow: none; padding: 0; border-radius: 0; }
+      .print-only-header { display: block; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar no-print">
+    <div class="top-left">
+      <a href="../index.html" id="backHomeLink" class="pill-btn">← Home</a>
+      <div class="top-title">
+        <h1 data-en="Module 08: Strengths & Career Exploration" data-te="మాడ్యూల్ 08: ప్రతిభ గుర్తింపు & కెరీర్ మార్గదర్శనం">Module 08: Strengths &amp; Career Exploration</h1>
+        <p data-en="Evidence-Based Career Guidance • Jiva Beliefs, RIASEC Hexagon, NCERT Tamanna & NCS Pathways" data-te="శాస్త్రీయ కెరీర్ మార్గదర్శనం • ఆసక్తుల షట్కోణం, విలువలు & భారత ప్రభుత్వ అవకాశాలు">Evidence-Based Career Guidance • Jiva Beliefs, RIASEC Hexagon, NCERT Tamanna &amp; NCS Pathways</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="pill-btn" onclick="toggleGuide()">📘 <span data-en="Evidence Base" data-te="శాస్త్రీయ ఆధారం">Evidence Base</span></button>
+      <button type="button" class="pill-btn" id="langBtn" onclick="toggleLanguage()">తెలుగు / EN</button>
+      <button type="button" class="pill-btn" id="fsBtn" onclick="togglePageFullscreen()">⛶ <span data-en="Full Screen" data-te="ఫుల్ స్క్రీన్">Full Screen</span></button>
+      <a href="../dashboard.html" id="dashLink" class="pill-btn">📊 <span data-en="Records" data-te="రికార్డులు">Records</span></a>
+    </div>
+  </header>
+
+  <section class="guide-drawer no-print" id="guideDrawer">
+    <div class="guide-inner">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:1rem; color:#d8b4fe;">Verified Career Psychology &amp; Indian Vocational Guidance Frameworks</strong>
+        <button type="button" class="pill-btn" onclick="toggleGuide()">Close ✕</button>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h4>Meta-Analytic Proof (Whiston et al., 2017)</h4>
+          <p><b>Whiston et al. (2017, <i>Journal of Vocational Behavior</i>):</b> Group career counselling achieved an average effect size of <b>0.586</b>—far stronger than self-guided tools alone. Top critical ingredients: <b>Counsellor Support (ES=0.825)</b>, <b>Values Clarification (ES=0.522)</b>, and <b>Decision-Making Psychoeducation (ES=0.506)</b>.</p>
+        </div>
+        <div class="guide-card">
+          <h4>Indian Cultural Preparedness (Arulmani, Jiva)</h4>
+          <p><b>Dr. Gideon Arulmani's Jiva Approach (India, 2011):</b> Addresses Indian career beliefs (prestige bias, narrow "doctor/engineer only" thinking) while grounding effort and family dialogue in culturally resonant career self-mediation.</p>
+        </div>
+        <div class="guide-card">
+          <h4>NCERT Tamanna, NCS &amp; Savickas 4Cs</h4>
+          <p>Integrates <b>NCERT Tamanna e-Aptitude Test</b> (7 aptitudes, 50+ Career Cards, <i>tamanna.ncert.gov.in</i> — scores are suggestive, never pass/fail), <b>National Career Service (NCS)</b> (3,000+ careers across 53 sectors), <b>Holland's RIASEC</b>, and <b>Savickas's 4Cs</b> (Concern, Control, Curiosity, Confidence).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stepper-wrap no-print">
+    <div class="stepper-row">
+      <div class="stepper">
+        <button type="button" class="step-tab active" id="tab-1" onclick="goStage(1)"><span class="step-dot">1</span> <span data-en="Setup" data-te="ప్రారంభం">Setup</span></button>
+        <button type="button" class="step-tab" id="tab-2" onclick="goStage(2)"><span class="step-dot">2</span> <span data-en="Myth Buster" data-te="అపోహల నివారణ">Myth Buster</span></button>
+        <button type="button" class="step-tab" id="tab-3" onclick="goStage(3)"><span class="step-dot">3</span> <span data-en="RIASEC & Values" data-te="ఆసక్తులు & విలువలు">RIASEC &amp; Values</span></button>
+        <button type="button" class="step-tab" id="tab-4" onclick="goStage(4)"><span class="step-dot">4</span> <span data-en="4Cs Lab" data-te="4Cs నిర్ణయాలు">4Cs Lab</span></button>
+        <button type="button" class="step-tab" id="tab-5" onclick="goStage(5)"><span class="step-dot">5</span> <span data-en="Portals & Out" data-te="పోర్టల్స్">Portals &amp; Out</span></button>
+        <button type="button" class="step-tab" id="tab-6" onclick="declareAndOpenReport()"><span class="step-dot">6</span> <span data-en="Report" data-te="నివేదిక">Report</span></button>
+      </div>
+      <button type="button" class="nav-cta nav-next" id="topNextBtn" style="padding:10px 18px; font-size:0.88rem; white-space:nowrap;" onclick="stepStage(1)">Start Myth Buster →</button>
+    </div>
+  </div>
+
+  <main class="stage-shell">
+
+    <!-- STAGE 1: SETUP -->
+    <section class="stage active" id="stage-1">
+      <div class="glass-panel">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div>
+            <span class="stage-kicker" data-en="Stage 1 of 6 • Strengths & Career Exploration Launch" data-te="దశ 1 / 6 • కెరీర్ మార్గదర్శనం ప్రారంభం">Stage 1 of 6 • Strengths &amp; Career Exploration Launch</span>
+            <h2 class="stage-title" data-en="Module 08: Strengths & Career Exploration" data-te="మాడ్యూల్ 08: ప్రతిభ గుర్తింపు & కెరీర్ మార్గదర్శనం">Module 08: Strengths &amp; Career Exploration</h2>
+            <p class="stage-prompt" data-en="Career clarity is not about memorising one degree—it is about matching your strengths (Holland RIASEC), work values (Whiston 2017), and adaptability (Savickas 4Cs) with real Indian academic, technical, and vocational pathways."
+               data-te="కెరీర్ ఎంపిక అంటే కేవలం ఒకే కోర్సు వైపు పరిగెత్తడం కాదు—మీ సహజ ఆసక్తులు, విలువలు & బలాలను భారతదేశంలోని 3,000+ విద్యా, సాంకేతిక & వృత్తి అవకాశాలతో అనుసంధానించుకోవడం.">
+              Career clarity is not about memorising one degree—it is about matching your strengths (Holland RIASEC), work values (Whiston 2017), and adaptability (Savickas 4Cs) with real Indian academic, technical, and vocational pathways.
+            </p>
+          </div>
+          <button type="button" class="pill-btn" onclick="loadDemoBatch()">⚡ Load Demo Batch (N=30)</button>
+        </div>
+
+        <div class="setup-grid">
+          <div class="field-box">
+            <label data-en="School Category" data-te="పాఠశాల రకం">School Category</label>
+            <select id="schoolType">
+              <option value="EMRS / Central Residential">EMRS / Central Residential</option>
+              <option value="AP Residential (APREIS / Gurukulam)">AP Residential (APREIS / Gurukulam)</option>
+              <option value="Central Day School (KVS / CBSE)">Central Day School (KVS / CBSE)</option>
+              <option value="State Govt. / ZPHS">State Govt. / ZPHS</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label data-en="School Name" data-te="పాఠశాల పేరు">School Name</label>
+            <input type="text" id="schoolName" value="EMRS, Gangaraju Madugula" />
+          </div>
+          <div class="field-box">
+            <label data-en="Class / Grade" data-te="తరగతి">Class / Grade</label>
+            <select id="classGrade">
+              <option value="Class 8">Class 8</option>
+              <option value="Class 9">Class 9</option>
+              <option value="Class 10" selected>Class 10</option>
+              <option value="Class 11">Class 11</option>
+              <option value="Class 12">Class 12</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label data-en="Student Cohort" data-te="విద్యార్థుల గ్రూప్">Student Cohort</label>
+            <div class="big-pills">
+              <button type="button" class="big-pill active" id="btnBoys" onclick="setCohort('Boys')" data-en="Boys" data-te="బాలురు">Boys</button>
+              <button type="button" class="big-pill" id="btnGirls" onclick="setCohort('Girls')" data-en="Girls" data-te="బాలికలు">Girls</button>
+              <button type="button" class="big-pill" id="btnMixed" onclick="setCohort('Mixed')" data-en="Mixed" data-te="మిశ్రమం">Mixed</button>
+            </div>
+          </div>
+          <div class="field-box">
+            <label data-en="Counsellor / Facilitator" data-te="కౌన్సెలర్">Counsellor / Facilitator</label>
+            <input type="text" id="facilitatorName" value="B. Bhuvan, School Counsellor" />
+          </div>
+        </div>
+
+        <div class="evidence-strip">
+          <div class="ev-badge"><strong>1. Jiva Career Beliefs</strong><span>Dr. Gideon Arulmani (India): Bust prestige bias &amp; expand realistic options</span></div>
+          <div class="ev-badge"><strong>2. RIASEC + Values</strong><span>Holland Hexagon + Whiston (2017) Values Clarification (ES = 0.522)</span></div>
+          <div class="ev-badge"><strong>3. NCERT Tamanna</strong><span>7 official aptitudes &amp; 50+ Career Cards — suggestive, never pass/fail</span></div>
+          <div class="ev-badge"><strong>4. Savickas 4Cs &amp; NCS</strong><span>Concern • Control • Curiosity • Confidence + 3,000+ NCS careers</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: JIVA INDIAN CAREER MYTH BUSTER + BASELINE CAREER CLARITY -->
+    <section class="stage" id="stage-2">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 2 of 6 • Cultural Preparedness Belief Check (Arulmani Jiva & NCS)" data-te="దశ 2 / 6 • కెరీర్ అపోహలను తొలగిద్దాం">Stage 2 of 6 • Cultural Preparedness Belief Check (Arulmani Jiva &amp; NCS)</span>
+        <h2 class="stage-title" data-en="Bust 4 Big Indian Career Myths Before Picking Your Path" data-te="కెరీర్ ఎంచుకునే ముందు ఈ 4 పెద్ద అపోహలను తొలగిద్దాం">Bust 4 Big Indian Career Myths Before Picking Your Path</h2>
+        <p class="stage-prompt" data-en="Indian career research (Jiva, Arulmani) shows limiting beliefs shrink student dreams before they even explore. Tap all 4 Myth Cards below to flip them into official Indian facts!"
+           data-te="మన దేశంలో చాలా మంది విద్యార్థులు కొన్ని అపోహల వల్ల మంచి అవకాశాలను వదులుకుంటారు. క్రింది 4 కార్డులను నొక్కి నిజమైన భారతదేశ వాస్తవాలను తెలుసుకోండి!">
+          Indian career research (Jiva, Arulmani) shows limiting beliefs shrink student dreams before they even explore. Tap all 4 Myth Cards below to flip them into official Indian facts!
+        </p>
+
+        <div class="myth-grid" id="mythGrid"></div>
+
+        <!-- Step B: Baseline Career Clarity Rating (0-10) -->
+        <div class="scale-card">
+          <div class="thermo-legend">
+            <span data-en="Step B: Baseline Career Clarity — Right now, how clear do you feel about your personal strengths and realistic career options after Class 10/12? (0–10)" data-te="అడుగు B: ప్రస్తుతం మీ బలాలు & 10/12వ తరగతి తర్వాత ఉన్న సరైన కెరీర్ మార్గాలపై మీకు ఎంత స్పష్టత ఉంది? (0–10)">Step B: Baseline Career Clarity — Right now, how clear do you feel about your personal strengths and realistic career options after Class 10/12? (0–10)</span>
+          </div>
+          <div class="thermo-legend" style="font-size:0.85rem; color:#94a3b8;">
+            <span data-en="😟 0 — Completely Confused" data-te="😟 0 — అస్సలు స్పష్టత లేదు">😟 0 — Completely Confused</span>
+            <span data-en="10 — Clear & Confident 🌟" data-te="10 — పూర్తి స్పష్టత ఉంది 🌟">10 — Clear &amp; Confident 🌟</span>
+          </div>
+          <div class="thermo-stage" id="preThermo"></div>
+          <div class="live-strip">
+            <div class="live-metrics">
+              <span><span data-en="Students Recorded:" data-te="నమోదైనవి:">Students Recorded:</span> <strong id="preCount">0</strong></span>
+              <span><span data-en="Pre Mean:" data-te="ప్రారంభ సగటు:">Pre Mean:</span> <strong id="preMean">—</strong></span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="pill-btn" onclick="undoScore('pre')">↩ Undo</button>
+              <button type="button" class="pill-btn" onclick="clearScore('pre')">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: LIVE HOLLAND RIASEC HEXAGON RADAR + WORK VALUES CLARIFICATION -->
+    <section class="stage" id="stage-3">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 3 of 6 • Holland RIASEC Hexagon + Whiston (2017) Values Lab" data-te="దశ 3 / 6 • ఆసక్తుల షట్కోణం & విలువల పరీక్ష">Stage 3 of 6 • Holland RIASEC Hexagon + Whiston (2017) Values Lab</span>
+        <h2 class="stage-title" data-en="Build Your Class Strength Hexagon & Match Indian Careers" data-te="మీ తరగతి ప్రతిభా షట్కోణాన్ని నిర్మించి భారతీయ కెరీర్లను గుర్తించండి">Build Your Class Strength Hexagon &amp; Match Indian Careers</h2>
+        <p class="stage-prompt" data-en="Invite students to tap the work style that energizes them most (left)—watch the live RIASEC radar expand! Then tap top Work Values (right) to discover matching academic, technical & vocational paths."
+           data-te="ఎడమవైపు విద్యార్థులకు అత్యంత ఇష్టమైన పని శైలిని నొక్కండి—షట్కోణ గ్రాఫ్ ఎలా మారుతుందో చూడండి! ఆపై కుడివైపు మీ విలువలను ఎంచుకోండి.">
+          Invite students to tap the work style that energizes them most (left)—watch the live RIASEC radar expand! Then tap top Work Values (right) to discover matching academic, technical &amp; vocational paths.
+        </p>
+
+        <div class="split-stage">
+          <!-- Left: Live RIASEC SVG Radar + Poll -->
+          <div class="sub-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+              <h3 style="margin:0;" data-en="1. Live Holland RIASEC Class Radar" data-te="1. లైవ్ ఆసక్తుల షట్కోణం (ఓట్లు వేయండి)">1. Live Holland RIASEC Class Radar</h3>
+              <button type="button" class="pill-btn" style="padding:5px 11px; font-size:0.78rem;" onclick="resetCategories()">Reset Radar</button>
+            </div>
+            <p class="sub-desc" data-en="Each tap adds a student vote and highlights real Indian careers for that strength." data-te="ప్రతి ట్యాప్ తరగతి ఆసక్తిని చూపిస్తూ, సంబంధిత భారతీయ కెరీర్లను సూచిస్తుంది.">Each tap adds a student vote and highlights real Indian careers for that strength.</p>
+
+            <div class="riasec-layout">
+              <div id="riasecSvgWrap" style="width:230px;"></div>
+              <div class="riasec-list" id="categoryList"></div>
+            </div>
+
+            <div class="pathway-spotlight" id="pathwaySpotlight"></div>
+            <div class="live-strip">
+              <div class="live-metrics"><span><span data-en="Total Interest Votes:" data-te="మొత్తం ఓట్లు:">Total Interest Votes:</span> <strong id="catTotalLabel">0</strong></span></div>
+              <span style="font-size:0.82rem; color:#d8b4fe;" id="topRiasecCode">Top Code: —</span>
+            </div>
+          </div>
+
+          <!-- Right: Whiston (2017) Values Clarification + NCERT Tamanna 7 Aptitudes -->
+          <div class="sub-card">
+            <h3 data-en="2. Work Values Clarification (Whiston 2017, ES = 0.52)" data-te="2. మీ జీవిత & వృత్తి విలువలు (ముఖ్యమైనవి నొక్కండి)">2. Work Values Clarification (Whiston 2017, ES = 0.52)</h3>
+            <p class="sub-desc" data-en="Interests show WHAT you enjoy; Values show WHY a career feels meaningful. Tap the class's top 3 values:" data-te="మీకు ఏది ఆనందం ఇస్తుందో ఆసక్తులు చెప్తాయి; ఏది సంతృప్తి ఇస్తుందో విలువలు చెప్తాయి. ముఖ్యమైనవి నొక్కండి:">Interests show WHAT you enjoy; Values show WHY a career feels meaningful. Tap the class's top 3 values:</p>
+            <div class="values-grid" id="valuesGrid"></div>
+
+            <div class="tamanna-box">
+              <strong style="display:block; color:#67e8f9; margin-bottom:4px;" data-en="📋 NCERT Tamanna: 7 Official Aptitudes (Classes 9 & 10)" data-te="📋 NCERT తమన్నా: 7 అధికారిక ఆప్టిట్యూడ్లు (9 & 10 తరగతులు)">📋 NCERT Tamanna: 7 Official Aptitudes (Classes 9 &amp; 10)</strong>
+              <span data-en="Free Govt. of India e-Aptitude Test (tamanna.ncert.gov.in • 70 mins • No negative marking): Language, Abstract, Verbal, Mechanical, Numerical, Spatial & Perceptual Aptitude — plus 50+ official Career Cards! Remember: scores guide exploration, never pass or fail you."
+                    data-te="భారత ప్రభుత్వ ఉచిత ఆప్టిట్యూడ్ పరీక్ష (tamanna.ncert.gov.in • 70 నిమిషాలు): భాషా, గణిత, యాంత్రిక, ప్రాదేశిక & తార్కిక సామర్థ్యాలను అంచనా వేసి 50+ కెరీర్ కార్డులను అందిస్తుంది. ఇందులో పాస్/ఫెయిల్ ఉండదు!">
+                Free Govt. of India e-Aptitude Test (<b>tamanna.ncert.gov.in</b> • 70 mins • No negative marking): <b>Language, Abstract, Verbal, Mechanical, Numerical, Spatial &amp; Perceptual Aptitude</b> — plus <b>50+ official Career Cards</b>! Remember: scores guide exploration, never pass or fail you.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: SAVICKAS 4Cs CAREER CROSSROADS LAB -->
+    <section class="stage" id="stage-4">
+      <div class="glass-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <span class="stage-kicker" data-en="Stage 4 of 6 • Savickas Career Adaptability (4Cs) Decision Lab" data-te="దశ 4 / 6 • కెరీర్ నిర్ణయాల సాధన (4Cs)">Stage 4 of 6 • Savickas Career Adaptability (4Cs) Decision Lab</span>
+            <h2 class="stage-title" data-en="5 Real Indian Career Crossroads — Decide With Your 4Cs!" data-te="5 నిజమైన భారతీయ కెరీర్ సందర్భాలు — తెలివిగా నిర్ణయించండి!">5 Real Indian Career Crossroads — Decide With Your 4Cs!</h2>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="pill-btn" style="cursor:default;"><span data-en="Mastery:" data-te="ఖచ్చితత్వం:">Mastery:</span> <strong id="simAccLive" style="color:#fde68a;">—</strong></span>
+            <button type="button" class="pill-btn" onclick="resetSimulator()">↻ Restart</button>
+          </div>
+        </div>
+
+        <div class="fourc-bar">
+          <div class="c-pill-card"><strong data-en="1. Concern" data-te="1. Concern (దృష్టి)">1. Concern</strong><span data-en="Plan ahead calmly" data-te="భవిష్యత్తు ప్రణాళిక">Plan ahead calmly</span></div>
+          <div class="c-pill-card"><strong data-en="2. Control" data-te="2. Control (నియంత్రణ)">2. Control</strong><span data-en="Own your choices" data-te="సొంత బాధ్యత">Own your choices</span></div>
+          <div class="c-pill-card"><strong data-en="3. Curiosity" data-te="3. Curiosity (ఆసక్తి)">3. Curiosity</strong><span data-en="Explore real data" data-te="అవకాశాల అన్వేషణ">Explore real data</span></div>
+          <div class="c-pill-card"><strong data-en="4. Confidence" data-te="4. Confidence (ధైర్యం)">4. Confidence</strong><span data-en="Solve barriers step-by-step" data-te="అడ్డంకులను అధిగమించడం">Solve barriers step-by-step</span></div>
+        </div>
+
+        <div class="sim-progress"><div class="sim-progress-fill" id="simProgressFill"></div></div>
+        <div class="sim-box" id="simStageBox"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: FREE INDIAN CAREER PORTALS + POST-CHECK -->
+    <section class="stage" id="stage-5">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 5 of 6 • Free Govt. Career Portals & Final Clarity Check" data-te="దశ 5 / 6 • ఉచిత భారత ప్రభుత్వ కెరీర్ పోర్టల్స్ & ముగింపు స్థాయి">Stage 5 of 6 • Free Govt. Career Portals &amp; Final Clarity Check</span>
+        <h2 class="stage-title" data-en="Official Free Indian Portals & Your Updated Career Clarity" data-te="ఉచిత ప్రభుత్వ కెరీర్ పోర్టల్స్ & సెషన్ తర్వాత మీ స్పష్టత">Official Free Indian Portals &amp; Your Updated Career Clarity</h2>
+        <p class="stage-prompt" data-en="Share these 3 free official Indian student platforms (including scholarships for EMRS/SC/ST/OBC/merit students), then record each student's updated Career Clarity (0–10)."
+           data-te="ఈ 3 ఉచిత భారత ప్రభుత్వ పోర్టల్స్ & స్కాలర్‌షిప్ వివరాలను నోట్ చేసుకుని, ఆపై సెషన్ తర్వాత మీ కెరీర్ స్పష్టత స్థాయిని నమోదు చేయండి.">
+          Share these 3 free official Indian student platforms (including scholarships for EMRS/SC/ST/OBC/merit students), then record each student's updated Career Clarity (0–10).
+        </p>
+
+        <div class="law-grid">
+          <div class="law-card">
+            <h4 data-en="🧭 NCERT Tamanna (tamanna.ncert.gov.in)" data-te="🧭 NCERT తమన్నా (tamanna.ncert.gov.in)">🧭 NCERT Tamanna (tamanna.ncert.gov.in)</h4>
+            <p data-en="Free official e-Aptitude Test for Classes 9–10 plus 50+ detailed NCERT Career Cards covering subjects, colleges, and pathways." data-te="9–10 తరగతులకు ఉచిత ఆప్టిట్యూడ్ పరీక్ష మరియు 50+ అధికారిక NCERT కెరీర్ కార్డులు.">Free official e-Aptitude Test for Classes 9–10 plus 50+ detailed NCERT Career Cards covering subjects, colleges, and pathways.</p>
+          </div>
+          <div class="law-card">
+            <h4 data-en="🇮🇳 National Career Service (ncs.gov.in)" data-te="🇮🇳 నేషనల్ కెరీర్ సర్వీస్ (ncs.gov.in)">🇮🇳 National Career Service (ncs.gov.in)</h4>
+            <p data-en="Explore 3,000+ careers across 53 sectors, 11,000+ ITIs, vocational courses, and 407 Model Career Centres free across India." data-te="53 రంగాలలో 3,000+ కెరీర్లు, ITI, పాలిటెక్నిక్ & స్కిల్ కోర్సుల పూర్తి సమాచారం.">Explore 3,000+ careers across 53 sectors, 11,000+ ITIs, vocational courses, and 407 Model Career Centres free across India.</p>
+          </div>
+          <div class="law-card">
+            <h4 data-en="🎓 National Scholarship Portal (scholarships.gov.in)" data-te="🎓 నేషనల్ స్కాలర్‌షిప్ పోర్టల్ (scholarships.gov.in)">🎓 National Scholarship Portal (scholarships.gov.in)</h4>
+            <p data-en="Central & State scholarships (Pre/Post-Matric, NMMS, ST/SC/OBC/EWS & Top Class Education) so finances never stop talent." data-te="ఆర్థిక ఇబ్బందులు చదువుకు అడ్డుకాకుండా కేంద్ర, రాష్ట్ర ప్రభుత్వ స్కాలర్‌షిప్‌లు (NMMS, పోస్ట్-మెట్రిక్).">Central &amp; State scholarships (Pre/Post-Matric, NMMS, ST/SC/OBC/EWS &amp; Top Class Education) so finances never stop talent.</p>
+          </div>
+        </div>
+
+        <div class="helpline-bar">
+          <strong style="font-size:0.92rem; color:#e9d5ff;" data-en="Multiple Pathways Are Equal — Explore Beyond 2 Degrees:" data-te="అన్ని మార్గాలూ విలువైనవే — విభిన్న అవకాశాలు:">Multiple Pathways Are Equal — Explore Beyond 2 Degrees:</strong>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span class="hl-pill">🏛️ CUET / Degree / Civil Services</span>
+            <span class="hl-pill">⚙️ Polytechnic / ITI / Skill India</span>
+            <span class="hl-pill">🎖️ NDA / Armed Forces / Police</span>
+            <span class="hl-pill">🩺 Allied Health / Nursing / Biotech</span>
+            <span class="hl-pill">🎨 Design / Media / Digital Tech</span>
+          </div>
+        </div>
+
+        <div class="scale-card">
+          <div class="thermo-legend">
+            <span data-en="Post-Session Check-Out: How clear and confident do you feel now about exploring careers that fit YOUR strengths? (0–10)" data-te="సెషన్ తర్వాత పరిశీలన: ఇప్పుడు మీ బలాలకు తగిన కెరీర్ మార్గాలను అన్వేషించగలననే స్పష్టత ఎంత పెరిగింది? (0–10)">Post-Session Check-Out: How clear and confident do you feel now about exploring careers that fit YOUR strengths? (0–10)</span>
+          </div>
+          <div class="thermo-stage" id="postThermo"></div>
+          <div class="live-strip">
+            <div class="live-metrics">
+              <span><span data-en="Post Responses:" data-te="నమోదైనవి:">Post Responses:</span> <strong id="postCount">0</strong></span>
+              <span><span data-en="Post Mean:" data-te="తర్వాత సగటు:">Post Mean:</span> <strong id="postMean">—</strong></span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="pill-btn" onclick="undoScore('post')">↩ Undo</button>
+              <button type="button" class="pill-btn" onclick="clearScore('post')">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <h3 style="font-size:1.1rem; font-weight:800; color:#fde68a;" data-en="Quick Classroom Feedback (Show of Hands — Tap Count)" data-te="విద్యార్థుల అభిప్రాయం (చేతులు ఎత్తి సంఖ్యను నొక్కండి)">Quick Classroom Feedback (Show of Hands — Tap Count)</h3>
+          <div class="fb-row">
+            <button type="button" class="fb-tile" onclick="tapFb('safe')"><strong data-en="🧭 Discovered New Career Options" data-te="🧭 కొత్త కెరీర్ అవకాశాలు తెలిశాయి">🧭 Discovered New Career Options</strong><span class="fb-num" id="fbSafe">0</span></button>
+            <button type="button" class="fb-tile" onclick="tapFb('skill')"><strong data-en="✨ Identified My Top RIASEC Strength" data-te="✨ నా ప్రధాన ఆసక్తి / బలం తెలిసింది">✨ Identified My Top RIASEC Strength</strong><span class="fb-num" id="fbSkill">0</span></button>
+            <button type="button" class="fb-tile" onclick="tapFb('more')"><strong data-en="📋 Want to Explore Tamanna / NCS" data-te="📋 Tamanna / NCS పోర్టల్ చూడాలనుకుంటున్నాను">📋 Want to Explore Tamanna / NCS</strong><span class="fb-num" id="fbMore">0</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 6: EXECUTIVE STATISTICAL REPORT -->
+    <section class="stage" id="stage-6">
+      <div class="report-paper">
+        <div class="print-only-header">
+          <h2 style="font-size:1.3rem;">MINDBRIDGE COUNSELLING LAB — CAREER EXPLORATION OUTCOME REPORT</h2>
+          <p id="printMetaLine" style="font-size:0.88rem; color:#334155;"></p>
+        </div>
+
+        <div class="alert-redflag" id="redFlagBox"></div>
+
+        <div class="vault-banner no-print">
+          <span>✅ Session saved automatically to this device's Session Records (Zero PII).</span>
+          <a href="../dashboard.html" id="vaultDashBtn" style="color:#166534; font-weight:800;">Open Session Records Dashboard →</a>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:10px;">
+          <div>
+            <h2 style="font-size:1.42rem; font-weight:900; color:#0f172a;">Module 08: Strengths &amp; Career Exploration — Session Report</h2>
+            <p id="reportMetaBanner" style="font-size:0.9rem; color:#475569;"></p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="report-btn solid" onclick="window.print()">🖨️ Print / Save PDF</button>
+            <button type="button" class="report-btn" onclick="exportCurrentCSV()">⬇️ Download CSV</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="charts-grid">
+          <div class="chart-card"><h4>1. Pre vs. Post Career Clarity (Mean ± 1 SD)</h4><div id="chartErrorBars"></div></div>
+          <div class="chart-card"><h4>2. Career Clarity Distribution (0–10)</h4><div id="chartHistogram"></div></div>
+          <div class="chart-card"><h4>3. Class Holland RIASEC Interest Profile (Chi-Square χ²)</h4><div id="chartCategoryChi"></div></div>
+          <div class="chart-card"><h4>4. 4Cs Career Crossroads Mastery</h4><div id="chartMasteryDonut"></div></div>
+        </div>
+
+        <h3 style="font-size:1.03rem; margin-top:14px;">Table 1: Comprehensive Descriptives</h3>
+        <table class="stats-table">
+          <thead><tr><th>Variable</th><th>N</th><th>Mean (M)</th><th>Median</th><th>Mode</th><th>SD</th><th>Variance</th><th>Min–Max (Range)</th><th>IQR</th></tr></thead>
+          <tbody id="descTableBody"></tbody>
+        </table>
+
+        <h3 style="font-size:1.03rem; margin-top:14px;">Table 2: Inferential Statistics &amp; Career Profile Summary</h3>
+        <table class="stats-table">
+          <thead><tr><th>Statistical Test / Indicator</th><th>Statistic</th><th>df</th><th>p-value</th><th>Effect Size / 95% CI</th><th>Interpretation</th></tr></thead>
+          <tbody id="infTableBody"></tbody>
+        </table>
+
+        <div class="narrative-box" id="narrativeBox"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="stage-footer no-print">
+    <div class="footer-inner">
+      <button type="button" class="nav-cta nav-prev" id="prevBtn" onclick="stepStage(-1)">← Previous</button>
+      <span id="stageStatusLabel" style="font-weight:700; color:#cbd5e1; font-size:0.93rem;">Stage 1 of 6</span>
+      <button type="button" class="nav-cta nav-next" id="nextBtn" onclick="stepStage(1)">Start Myth Buster →</button>
+    </div>
+  </footer>
+
+  <script src="../mindbridge-engine.js"></script>
+  <script>
+    if (!window.MindBridgeEngine) document.write('<script src="mindbridge-engine.js"><\/script>');
+  </script>
+  <script>
+    if (!window.location.pathname.includes("/worksheets/")) {
+      document.getElementById("backHomeLink").href = "index.html";
+      document.getElementById("dashLink").href = "dashboard.html";
+      document.getElementById("vaultDashBtn").href = "dashboard.html";
+    }
+
+    let lang = "en";
+    let currentStage = 1;
+    let cohort = "Boys";
+    let preScores = [];
+    let postScores = [];
+    let feedback = { safe: 0, skill: 0, more: 0 };
+    let currentSessionId = null;
+
+    // Stage 2: Arulmani Jiva Indian Career Myths
+    const careerMyths = [
+      { id: "m1", busted: false,
+        myth_en: "\"Only Medicine or Engineering lead to respected, well-paid careers.\"",
+        myth_te: "\"కేవలం డాక్టర్ లేదా ఇంజనీర్ అయితేనే మంచి గౌరవం, ఉద్యోగం ఉంటుంది.\"",
+        fact_en: "India's National Career Service (ncs.gov.in) maps 3,000+ careers across 53 sectors—from Forensics, Biotech, Aviation, Design, Civil Services, Agriculture Tech & Allied Health to Skilled Trades!",
+        fact_te: "భారత ప్రభుత్వ NCS పోర్టల్‌లో 53 రంగాల్లో 3,000+ కెరీర్ అవకాశాలు ఉన్నాయి—ఫోరెన్సిక్స్, డిజైన్, అగ్రికల్చర్ టెక్, సివిల్స్, ఆరోగ్య & సాంకేతిక రంగాలు ఎన్నో ఉన్నాయి!",
+        src: "Source: National Career Service (MoLE) & NCERT Career Cards"
+      },
+      { id: "m2", busted: false,
+        myth_en: "\"Choosing Arts/Humanities, Commerce, or Polytechnic means you weren't smart enough.\"",
+        myth_te: "\"ఆర్ట్స్, కామర్స్ లేదా పాలిటెక్నిక్ ఎంచుకుంటే చదువులో వెనుకబడినట్లు.\"",
+        fact_en: "False prestige bias (Arulmani Jiva)! IAS/IPS officers, Corporate Lawyers, Psychologists, Economists, Chartered Accountants, and hands-on Diploma Engineers thrive across every stream.",
+        fact_te: "ఇది తప్పుడు అపోహ! IAS/IPS, న్యాయవాదులు, సైకాలజిస్టులు, CA లు మరియు డిప్లొమా ఇంజనీర్లు అన్ని స్ట్రీమ్స్ నుండి అద్భుతంగా రాణిస్తున్నారు.",
+        src: "Source: Jiva Cultural Preparedness (Arulmani, 2011)"
+      },
+      { id: "m3", busted: false,
+        myth_en: "\"An aptitude test decides my career for me like a pass/fail exam.\"",
+        myth_te: "\"ఆప్టిట్యూడ్ పరీక్ష పాస్/ఫెయిల్ లాగా నా భవిష్యత్తును నిర్ణయిస్తుంది.\"",
+        fact_en: "NCERT's Tamanna Teacher Guide explicitly states: there is NO pass or fail, and aptitude scores are only suggestive—never to be used to force subjects on any student.",
+        fact_te: "NCERT తమన్నా మార్గదర్శకాల ప్రకారం ఇందులో పాస్/ఫెయిల్ ఉండదు—ఇవి కేవలం మీ బలాలను సూచించే సాధనాలు మాత్రమే!",
+        src: "Source: NCERT Tamanna Guide (DEPFE, NIE)"
+      },
+      { id: "m4", busted: false,
+        myth_en: "\"Students from rural or hostel backgrounds can't afford top colleges.\"",
+        myth_te: "\"గ్రామీణ లేదా హాస్టల్ విద్యార్థులకు ఉన్నత చదువులకు ఆర్థిక సహాయం దొరకదు.\"",
+        fact_en: "India offers free central/state scholarships (NSP, NMMS, Post-Matric ST/SC/OBC/EWS, Top Class Education) plus low-fee Central Universities (CUET), Govt. Polytechnics, ITIs, and Defence Academies (NDA).",
+        fact_te: "NSP, NMMS, పోస్ట్-మెట్రిక్ స్కాలర్‌షిప్‌లు, ప్రభుత్వ పాలిటెక్నిక్, సెంట్రల్ యూనివర్సిటీలు & NDA ద్వారా తక్కువ ఖర్చుతో ఉన్నత శిఖరాలకు చేరుకోవచ్చు.",
+        src: "Source: National Scholarship Portal & NEP 2020"
+      }
+    ];
+
+    // Stage 3A: Holland RIASEC Hexagon Domains (Chi-Square Poll)
+    const riasecList = [
+      { key: "R", short: "R", en: "Realistic (Doer / Builder)", te: "Realistic (ప్రాక్టికల్ / నిర్మాణ శక్తి)", desc_en: "Machines, sports, outdoors, hands-on fixing", desc_te: "యంత్రాలు, క్రీడలు, ప్రకృతి, ప్రాక్టికల్ పనులు", count: 0, color: "#10b981",
+        paths_en: "Polytechnic / ITI Engineering, Defence (NDA/Agniveer), Agriculture Tech, Forest Services, Architecture, Sports Coaching",
+        paths_te: "పాలిటెక్నిక్ / ITI, డిఫెన్స్ (NDA), అగ్రికల్చర్ టెక్, ఫారెస్ట్ సర్వీసెస్, స్పోర్ట్స్ కోచింగ్" },
+      { key: "I", short: "I", en: "Investigative (Thinker / Explorer)", te: "Investigative (పరిశోధన / విశ్లేషణ)", desc_en: "Science, maths, coding, solving mysteries", desc_te: "సైన్స్, మ్యాథ్స్, కోడింగ్, పరిశోధనలు", count: 0, color: "#0ea5e9",
+        paths_en: "ISRO/DRDO Research, Medicine & Allied Health, Forensic Science (NFSU), Data Science / AI, Pharmacy, Clinical Psychology",
+        paths_te: "సైన్స్ పరిశోధన (ISRO/DRDO), వైద్యం & ఫార్మసీ, ఫోరెన్సిక్ సైన్స్, డేటా సైన్స్ / AI, సైకాలజీ" },
+      { key: "A", short: "A", en: "Artistic (Creator / Designer)", te: "Artistic (సృజనాత్మకత / డిజైన్)", desc_en: "Drawing, music, writing, media, craft", desc_te: "చిత్రలేఖనం, సంగీతం, రచన, డిజైన్ & మీడియా", count: 0, color: "#ec4899",
+        paths_en: "UI/UX & Graphic Design (NID/NIFT), Animation & Film, Journalism & Mass Media, Architecture, Performing Arts, Content Creation",
+        paths_te: "గ్రాఫిక్ / ఫ్యాషన్ డిజైన్ (NID/NIFT), యానిమేషన్, జర్నలిజం, ఆర్కిటెక్చర్, కళలు" },
+      { key: "S", short: "S", en: "Social (Helper / Mentor)", te: "Social (సేవ / బోధన / మార్గదర్శనం)", desc_en: "Teaching, healing, guiding, teamwork", desc_te: "బోధన, వైద్య సేవ, కౌన్సెలింగ్, సమాజ సేవ", count: 0, color: "#f59e0b",
+        paths_en: "Teaching (RIE/B.Ed./D.El.Ed.), Nursing & Physiotherapy, School Counselling, Social Work (MSW), Public Health, Civil Services",
+        paths_te: "ఉపాధ్యాయ వృత్తి (RIE/B.Ed.), నర్సింగ్, కౌన్సెలింగ్, సోషల్ వర్క్, సివిల్ సర్వీసెస్" },
+      { key: "E", short: "E", en: "Enterprising (Leader / Builder)", te: "Enterprising (నాయకత్వం / వ్యాపారం)", desc_en: "Leading teams, debating, law, business", desc_te: "నాయకత్వం, వాదించడం, చట్టం, వ్యాపారం", count: 0, color: "#8b5cf6",
+        paths_en: "Law (CLAT/LLB), Civil Services (UPSC/APPSC), Management (BBA/MBA), Entrepreneurship / Startups, Banking & Public Policy",
+        paths_te: "లా (CLAT), సివిల్ సర్వీసెస్ (UPSC/APPSC), మేనేజ్‌మెంట్, స్టార్టప్ / వ్యాపారం, బ్యాంకింగ్" },
+      { key: "C", short: "C", en: "Conventional (Organiser / Analyst)", te: "Conventional (క్రమశిక్షణ / గణాంకాలు)", desc_en: "Numbers, accuracy, finance, systems", desc_te: "లెక్కలు, ఖచ్చితత్వం, ఫైనాన్స్, నిర్వహణ", count: 0, color: "#06b6d4",
+        paths_en: "Chartered Accountancy (CA), Banking & RBI/SSC Exams, Actuarial & Statistics, Cybersecurity Auditing, Supply Chain & Govt. Admin",
+        paths_te: "చార్టర్డ్ అకౌంటెన్సీ (CA), బ్యాంకింగ్ / SSC, గణాంక శాస్త్రం, సైబర్ ఆడిటింగ్, ప్రభుత్వ పరిపాలన" }
+    ];
+    let lastTappedRiasec = riasecList[1];
+
+    // Stage 3B: Work Values Clarification (Whiston 2017 ES=0.522)
+    const workValues = [
+      { id: "v1", picked: false, en: "🏛️ Job Security & Stability", te: "🏛️ ఉద్యోగ భద్రత & స్థిరత్వం", sub_en: "Govt. exams, PSU, Banking, Teaching", sub_te: "ప్రభుత్వ ఉద్యోగాలు, బ్యాంకింగ్, బోధన" },
+      { id: "v2", picked: false, en: "❤️ Helping People & Society", te: "❤️ సమాజానికి & ప్రజలకు సేవ", sub_en: "Healthcare, Counselling, Civil Services", sub_te: "వైద్యం, కౌన్సెలింగ్, ప్రజా సేవ" },
+      { id: "v3", picked: false, en: "💡 Creativity & Independence", te: "💡 సృజనాత్మకత & స్వేచ్ఛ", sub_en: "Design, Media, Tech, Entrepreneurship", sub_te: "డిజైన్, మీడియా, టెక్నాలజీ, స్టార్టప్" },
+      { id: "v4", picked: false, en: "🔧 Building & Hands-On Action", te: "🔧 ప్రత్యక్షంగా నిర్మించడం & కృషి", sub_en: "Polytechnic, Defence, Agri-Tech, Sports", sub_te: "పాలిటెక్నిక్, డిఫెన్స్, క్రీడలు" },
+      { id: "v5", picked: false, en: "📈 High Growth & Innovation", te: "📈 వేగవంతమైన పురోగతి & నూతనత్వం", sub_en: "AI/Data, Biotech, Finance, Research", sub_te: "AI/డేటా, బయోటెక్, పరిశోధన" },
+      { id: "v6", picked: false, en: "🏡 Staying Close to Family/Region", te: "🏡 కుటుంబం & ప్రాంతానికి దగ్గరగా", sub_en: "State Services, Teaching, Local Enterprise", sub_te: "రాష్ట్ర ప్రభుత్వ సేవలు, స్థానిక వ్యాపారం" }
+    ];
+
+    // Stage 4: Savickas 4Cs Career Crossroads (5 Realistic Indian Student Dilemmas)
+    const simScenarios = [
+      {
+        id: "c1",
+        tag_en: "Crossroad 1 of 5 • Stream Selection After Class 10 (Control)",
+        tag_te: "సందర్భం 1 / 5 • 10వ తరగతి తర్వాత గ్రూప్ ఎంపిక",
+        ctx_en: "Peer Herd Mentality vs. Personal Fit (Holland + Whiston):",
+        ctx_te: "స్నేహితులను అనుసరించడం vs. సొంత బలాలు:",
+        text_en: "Your 4 best friends are all taking Science (MPC/BiPC) after Class 10, but you genuinely enjoy Economics, Law, and debating—and struggle with Chemistry.",
+        text_te: "మీ నలుగురు స్నేహితులూ 10వ తరగతి తర్వాత సైన్స్ (MPC/BiPC) తీసుకుంటున్నారు. కానీ మీకు ఎకనామిక్స్, లా & చర్చలంటే ఇష్టం—కెమిస్ట్రీ కష్టంగా అనిపిస్తుంది.",
+        options: [
+          { isSafe: true, en: "Use Control & Curiosity: Check your interests + NCERT Tamanna profile and explore Commerce/Humanities pathways (CLAT, CA, UPSC, Economics) calmly with parents.", te: "మీ ఆసక్తులు & NCERT తమన్నా ప్రొఫైల్ పరిశీలించి, కామర్స్/హ్యుమానిటీస్ (CLAT, CA, UPSC) అవకాశాలను అమ్మానాన్నలతో చర్చించడం.", action_en: "4C Action (Control): Choose streams by Strength + Interest + Values—never by copying friends.", action_te: "4C నియమం: స్నేహితులను కాపీ చేసి కాదు—మీ బలం & ఆసక్తి ఆధారంగా గ్రూప్ ఎంచుకోండి.", fb_en: "Smart move! Choosing a stream where you can excel opens top national colleges (NLUs, SRCC, Central Universities) instead of burning out.", fb_te: "చాలా తెలివైన నిర్ణయం! మీకు ఆసక్తి ఉన్న రంగంలో రాణిస్తే అత్యుత్తమ జాతీయ కళాశాలల్లో సీటు సాధించవచ్చు." },
+          { isSafe: false, en: "Pick Science anyway just so you stay in the same classroom as your 4 friends.", te: "స్నేహితులతో కలిసే ఉండటానికి ఇష్టం లేకపోయినా సైన్స్ తీసుకోవడం.", action_en: "", action_te: "", fb_en: "Friendships last across classes, but a mismatched stream causes 2 years of heavy stress and low grades.", fb_te: "స్నేహం ఎప్పుడూ ఉంటుంది, కానీ ఆసక్తి లేని గ్రూప్ ఎంచుకుంటే 2 ఏళ్లు తీవ్ర ఒత్తిడి కలుగుతుంది." },
+          { isSafe: false, en: "Don't think about Class 11 at all until the final admission day.", te: "అడ్మిషన్ చివరి రోజు వరకు గ్రూప్ గురించి అస్సలు ఆలోచించకపోవడం.", action_en: "", action_te: "", fb_en: "Waiting until the last day removes your time to research scholarships, subjects, and backup plans.", fb_te: "చివరి నిమిషం వరకు ఆగితే మంచి అవకాశాలను తెలుసుకునే సమయం ఉండదు." }
+        ]
+      },
+      {
+        id: "c2",
+        tag_en: "Crossroad 2 of 5 • Family Wants One Career, You Want Another (Concern)",
+        tag_te: "సందర్భం 2 / 5 • కుటుంబం అంచనాలు vs. మీ ఆసక్తి",
+        ctx_en: "Culturally Respectful Family Dialogue (Arulmani Jiva):",
+        ctx_te: "కుటుంబంతో గౌరవపూర్వక చర్చ:",
+        text_en: "Your parents dream of seeing you become a Doctor, because they only know 2–3 secure professions. You love computers, robotics, and fixing electronics.",
+        text_te: "తల్లిదండ్రులకు 2–3 సురక్షిత ఉద్యోగాలే తెలియడం వల్ల మిమ్మల్ని డాక్టర్ చేయాలనుకుంటున్నారు. కానీ మీకు కంప్యూటర్లు, రోబోటిక్స్ & ఎలక్ట్రానిక్స్ అంటే ప్రాణం.",
+        options: [
+          { isSafe: true, en: "Respect their care for your security—bring printed NCERT Career Cards / NCS salary & college facts on Tech/Polytechnic/Biomedical Engineering to show a concrete plan.", te: "వారి శ్రద్ధను గౌరవిస్తూనే, NCERT కెరీర్ కార్డులు / NCS వివరాలతో టెక్, పాలిటెక్నిక్ లేదా బయోమెడికల్ ఇంజనీరింగ్ భవిష్యత్తును స్పష్టంగా వివరించడం.", action_en: "4C Action (Concern): Parents want your security—show them real data, colleges, and a step-by-step plan!", action_te: "4C నియమం: తల్లిదండ్రులు మీ భద్రత కోరుకుంటారు—నిజమైన డేటా & స్పష్టమైన ప్లాన్ చూపించి ఒప్పించండి!", fb_en: "Jiva research shows Indian parents aren't against new careers—they fear uncertainty! Real NCERT/NCS facts turn conflict into teamwork.", fb_te: "అమ్మానాన్నలు మీ భవిష్యత్తు భద్రత కోసమే ఆందోళన పడతారు—నిజమైన సమాచారం చూపితే తప్పకుండా అర్థం చేసుకుంటారు!" },
+          { isSafe: false, en: "Fight angrily with your parents and refuse to talk to them for weeks.", te: "తల్లిదండ్రులతో కోపంగా గొడవపడి వారాల తరబడి మాట్లాడకుండా ఉండటం.", action_en: "", action_te: "", fb_en: "Anger shuts down trust; calm evidence and involving your School Counsellor opens doors.", fb_te: "కోపంతో వాదిస్తే నమ్మకం తగ్గుతుంది—కౌన్సెలర్ సహాయంతో ప్రశాంతంగా మాట్లాడటమే ఉత్తమం." },
+          { isSafe: false, en: "Stay silent forever and never mention what you are actually good at.", te: "మీ బలాల గురించి ఎప్పటికీ చెప్పకుండా మౌనంగా ఉండిపోవడం.", action_en: "", action_te: "", fb_en: "Sharing your strengths early gives your family time to understand and support your path.", fb_te: "మీ ప్రతిభను ముందే పంచుకుంటే కుటుంబం మిమ్మల్ని ప్రోత్సహించే అవకాశం ఉంటుంది." }
+        ]
+      },
+      {
+        id: "c3",
+        tag_en: "Crossroad 3 of 5 • Hands-On Learner Exploring Faster Employment (Curiosity)",
+        tag_te: "సందర్భం 3 / 5 • ప్రాక్టికల్ నైపుణ్యాలు & త్వరగా ఉద్యోగం",
+        ctx_en: "Vocational & Technical Parity (NEP 2020 & NCS):",
+        ctx_te: "వృత్తి & సాంకేతిక విద్య విలువ (NEP 2020):",
+        text_en: "You love hands-on electrical, mechanical, or lab work and want to start earning within 3 years after Class 10 to support your family—while keeping higher study open later.",
+        text_te: "మీకు ప్రాక్టికల్ ఎలక్ట్రికల్/మెకానికల్ పనులంటే ఇష్టం. 10వ తరగతి తర్వాత 3 ఏళ్లలో కుటుంబానికి అండగా నిలబడి, తర్వాత ఉన్నత చదువులు కూడా కొనసాగించాలనుకుంటున్నారు.",
+        options: [
+          { isSafe: true, en: "Explore Govt. Polytechnic Diploma (3 yrs) or ITI + Apprenticeship—which lead to early technical jobs AND lateral entry directly into 2nd-year B.Tech later!", te: "ప్రభుత్వ పాలిటెక్నిక్ డిప్లొమా (3 ఏళ్లు) లేదా ITI + అప్రెంటిస్‌షిప్ ఎంచుకోవడం—త్వరగా ఉద్యోగంతో పాటు తర్వాత నేరుగా B.Tech 2వ ఏడాదిలో చేరే అవకాశం ఉంటుంది!", action_en: "4C Action (Curiosity): Polytechnic & ITI are smart, high-demand ladders—not dead ends!", action_te: "4C నియమం: పాలిటెక్నిక్ & ITI లు త్వరగా స్థిరపడటానికి & ఉన్నత విద్యకు అద్భుతమైన మెట్లు!", fb_en: "Spot on! NCS lists 11,000+ ITIs and State Polytechnics offering strong technical careers plus lateral entry to engineering degrees.", fb_te: "సరైన అవగాహన! పాలిటెక్నిక్ & ITI ద్వారా ప్రభుత్వ/ప్రైవేట్ ఉద్యోగాలతో పాటు B.Tech కు కూడా మార్గం ఉంటుంది." },
+          { isSafe: false, en: "Assume only a 4-year private degree can lead to a technical job and take a huge family loan.", te: "కేవలం ప్రైవేట్ డిగ్రీ మాత్రమే ఉద్యోగం ఇస్తుందని భావించి పెద్ద అప్పు చేయడం.", action_en: "", action_te: "", fb_en: "Debt isn't required when low-cost Government Polytechnics, ITIs, and Skill India apprenticeships exist.", fb_te: "తక్కువ ఖర్చుతో ప్రభుత్వ పాలిటెక్నిక్ & స్కాలర్‌షిప్ అవకాశాలు ఉన్నప్పుడు అనవసర అప్పు చేయనక్కర్లేదు." },
+          { isSafe: false, en: "Drop out right after Class 10 without any skill certification.", te: "ఏ నైపుణ్య సర్టిఫికెట్ లేకుండానే 10వ తరగతి తర్వాత చదువు ఆపేయడం.", action_en: "", action_te: "", fb_en: "Even a 1–2 year certified ITI or Diploma dramatically increases lifetime income and job safety.", fb_te: "కనీసం ITI లేదా డిప్లొమా సర్టిఫికెట్ ఉంటే జీవితాంతం మెరుగైన ఆదాయం & భద్రత లభిస్తాయి." }
+        ]
+      },
+      {
+        id: "c4",
+        tag_en: "Crossroad 4 of 5 • Plan A Is Competitive — What About Plan B? (Confidence)",
+        tag_te: "సందర్భం 4 / 5 • పోటీ పరీక్షకు ప్లాన్ A + ప్లాన్ B",
+        ctx_en: "Smart Backup Planning (Savickas Confidence):",
+        ctx_te: "తెలివైన ప్రత్యామ్నాయ ప్రణాళిక:",
+        text_en: "You are preparing hard for a tough national exam (NEET / JEE / UPSC / NDA), and you start worrying: 'What if I don't clear it on my first try? My whole life will be ruined!'",
+        text_te: "మీరు NEET / JEE / NDA వంటి కఠిన పరీక్షకు సిద్ధమవుతున్నారు. 'మొదటి ప్రయత్నంలో రాకపోతే నా జీవితం వృథా అవుతుందేమో!' అనే భయం కలుగుతోంది.",
+        options: [
+          { isSafe: true, en: "Build a strong Parallel Plan B in the same interest zone (e.g., Allied Health/Biotech/B.Sc. Nursing alongside NEET; CUET/Data/Polytechnic alongside JEE) so effort is never wasted!", te: "అదే రంగంలో బలమైన ప్లాన్ B సిద్ధం చేసుకోవడం (ఉదా: NEET తో పాటు నర్సింగ్/ఫార్మసీ/బయోటెక్; JEE తో పాటు CUET/సైన్స్)—అప్పుడు మీ కష్టం ఎప్పుడూ వృథా కాదు!", action_en: "4C Action (Confidence): One exam never defines your worth—a strong Plan A + Plan B kills panic!", action_te: "4C నియమం: ఒక్క పరీక్ష మీ జీవితాన్ని నిర్ణయించదు—బలమైన ప్లాన్ A + ప్లాన్ B ధైర్యాన్ని ఇస్తాయి!", fb_en: "Research proves having parallel pathways lowers exam panic AND actually improves Plan A performance because your brain works without fear!", fb_te: "ప్రత్యామ్నాయ మార్గం సిద్ధంగా ఉంటే భయం తగ్గి, ప్రధాన పరీక్షలో కూడా మరింత బాగా రాణించగలరు!" },
+          { isSafe: false, en: "Refuse to fill any other college or CUET form because you think Plan B means weakness.", te: "ప్లాన్ B అంటే బలహీనత అని భావించి వేరే ఏ కళాశాల లేదా CUET ఫారం నింపకపోవడం.", action_en: "", action_te: "", fb_en: "Top achievers always keep smart options open—filling CUET/State entrance forms takes 1 hour and saves a whole year.", fb_te: "తెలివైన విద్యార్థులు ఎప్పుడూ CUET & స్టేట్ ఎంట్రన్స్ ఫారాలు నింపి సురక్షిత మార్గాలు ఉంచుకుంటారు." },
+          { isSafe: false, en: "Quit preparing altogether because the competition looks high.", te: "పోటీ ఎక్కువగా ఉందని ప్రయత్నమే పూర్తిగా ఆపేయడం.", action_en: "", action_te: "", fb_en: "Consistent effort builds skills that transfer across dozens of related exams and degrees.", fb_te: "మీరు చేసే కృషి ఎన్నో ఇతర పరీక్షల్లో & డిగ్రీల్లో తప్పకుండా ఉపయోగపడుతుంది." }
+        ]
+      },
+      {
+        id: "c5",
+        tag_en: "Crossroad 5 of 5 • Turning a Personal Talent Into a Real Roadmap (Curiosity)",
+        tag_te: "సందర్భం 5 / 5 • ప్రతిభను నిజమైన కెరీర్‌గా మార్చడం",
+        ctx_en: "Information Gathering (Whiston 2017 & NCS):",
+        ctx_te: "సరైన సమాచార సేకరణ:",
+        text_en: "You discovered today that you love Investigative + Artistic work (e.g., Forensics, Psychology, or Digital Design), but nobody in your village has ever done that job. What is your best next step?",
+        text_te: "ఈరోజు మీకు ఫోరెన్సిక్ సైన్స్, సైకాలజీ లేదా డిజిటల్ డిజైన్ అంటే ఆసక్తి అని తెలిసింది, కానీ మీ ఊరిలో ఎవరూ ఆ ఉద్యోగం చేయలేదు. మీ తదుపరి అడుగు ఏమిటి?",
+        options: [
+          { isSafe: true, en: "Check the NCERT Career Card / ncs.gov.in for eligibility & Govt. colleges, take NCERT Tamanna, and talk to your School Counsellor to map subjects and scholarships!", te: "NCERT కెరీర్ కార్డ్ / ncs.gov.in లో అర్హతలు, ప్రభుత్వ కళాశాలలు చూసి, కౌన్సెలర్‌తో మాట్లాడి సబ్జెక్టులు & స్కాలర్‌షిప్ ప్లాన్ చేసుకోవడం!", action_en: "4C Action (Curiosity): Being the first in your village to explore a career is courage—use NCERT, NCS & your Counsellor!", action_te: "4C నియమం: మీ ఊరిలో కొత్త రంగంలో అడుగుపెట్టే మొదటి వ్యక్తి కావడం గర్వకారణం—NCERT & కౌన్సెలర్ సహాయం తీసుకోండి!", fb_en: "Whiston et al. (2017) proved Counsellor Support (ES = 0.825) is the #1 booster of student career success—you don't have to figure it out alone!", fb_te: "కౌన్సెలర్ మార్గదర్శనం & అధికారిక సమాచారం మిమ్మల్ని సరైన గమ్యానికి చేరుస్తాయి!" },
+          { isSafe: false, en: "Drop the interest immediately because nobody in your neighbourhood works in that field.", te: "మన పరిసరాల్లో ఎవరూ చేయలేదు కదా అని ఆ ఆసక్తిని వెంటనే వదిలేయడం.", action_en: "", action_te: "", fb_en: "Many of India's fastest-growing 2026–2036 careers didn't even exist 15 years ago—being first is an opportunity!", fb_te: "నేటి అత్యుత్తమ కెరీర్లు 15 ఏళ్ల క్రితం లేవు—కొత్త రంగాన్ని అన్వేషించడం గొప్ప అవకాశం!" },
+          { isSafe: false, en: "Pay a random coaching agent online who promises a 'guaranteed shortcut job'.", te: "'గ్యారెంటీ ఉద్యోగం' అని చెప్పే నకిలీ ఆన్‌లైన్ ఏజెంట్లకు డబ్బులు కట్టడం.", action_en: "", action_te: "", fb_en: "Always verify courses and colleges on official .gov.in / .nic.in portals (NCERT, NCS, AICTE, UGC)—never pay shortcut agents.", fb_te: "ఎప్పుడూ అధికారిక ప్రభుత్వ (.gov.in / .nic.in) వెబ్‌సైట్లలోనే వివరాలు నిర్ధారించుకోండి." }
+        ]
+      }
+    ];
+
+    let simIndex = 0;
+    let simResults = [];
+    let simTriedWrongOnCurrent = false;
+
+    // -------------------------------------------------------------------------
+    // FULLSCREEN, LANGUAGE & NAVIGATION
+    // -------------------------------------------------------------------------
+    function togglePageFullscreen() {
+      const doc = document, el = doc.documentElement;
+      const fsEl = doc.fullscreenElement || doc.webkitFullscreenElement || doc.msFullscreenElement;
+      const isF11 = !fsEl && (window.innerHeight >= screen.height - 2 && window.innerWidth >= screen.width - 2);
+      if (isF11) { alert("You are in browser F11 Full Screen. Press F11 or Esc to exit."); return; }
+      if (!fsEl) {
+        const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+        if (req) Promise.resolve(req.call(el)).catch(() => alert("Press F11 on your keyboard to enter Full Screen."));
+        else alert("Press F11 on your keyboard to enter Full Screen.");
+      } else {
+        const exit = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+        if (exit) Promise.resolve(exit.call(doc)).catch(() => {});
+      }
+    }
+    function syncFullscreenButton() {
+      const btn = document.getElementById("fsBtn"); if (!btn) return;
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+      btn.classList.toggle("lang-active", isFs);
+      const span = btn.querySelector("span");
+      if (span) {
+        span.setAttribute("data-en", isFs ? "Exit Full Screen" : "Full Screen");
+        span.setAttribute("data-te", isFs ? "ఫుల్ స్క్రీన్ మూసివేయి" : "ఫుల్ స్క్రీన్");
+        span.textContent = lang === "en" ? (isFs ? "Exit Full Screen" : "Full Screen") : (isFs ? "ఫుల్ స్క్రీన్ మూసివేయి" : "ఫుల్ స్క్రీన్");
+      }
+    }
+    document.addEventListener("fullscreenchange", syncFullscreenButton);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenButton);
+
+    function toggleGuide() { document.getElementById("guideDrawer").classList.toggle("open"); }
+
+    function toggleLanguage() {
+      lang = lang === "en" ? "te" : "en";
+      document.getElementById("langBtn").classList.toggle("lang-active", lang === "te");
+      document.querySelectorAll("[data-en]").forEach(el => el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-te"));
+      renderMyths();
+      renderCategories();
+      renderValues();
+      renderSimulator();
+    }
+
+    function setCohort(c) {
+      cohort = c;
+      ["Boys", "Girls", "Mixed"].forEach(k => document.getElementById("btn" + k).classList.toggle("active", k === c));
+    }
+
+    function goStage(n) {
+      if (n < 1 || n > 6) return;
+      if (n === 6) { declareAndOpenReport(); return; }
+      currentStage = n;
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      document.getElementById("stage-" + n).classList.add("active");
+      for (let i = 1; i <= 6; i++) {
+        const tab = document.getElementById("tab-" + i);
+        tab.classList.toggle("active", i === n);
+        tab.classList.toggle("done", i < n);
+      }
+      document.getElementById("prevBtn").style.visibility = n === 1 ? "hidden" : "visible";
+      const nextBtn = document.getElementById("nextBtn");
+      const topNext = document.getElementById("topNextBtn");
+      const label = (n === 1)
+        ? (lang === "en" ? "Start Myth Buster →" : "ప్రారంభించండి →")
+        : (n === 5)
+          ? (lang === "en" ? "📊 Finish & Declare Results →" : "📊 ఫలితాలను ప్రకటించండి →")
+          : (lang === "en" ? "Next Stage →" : "తదుపరి దశ →");
+      nextBtn.style.visibility = "visible";
+      nextBtn.textContent = label;
+      if (topNext) { topNext.style.display = "inline-flex"; topNext.textContent = label; }
+      document.getElementById("stageStatusLabel").textContent = `Stage ${n} of 6`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stepStage(d) {
+      if (currentStage === 5 && d === 1) { declareAndOpenReport(); return; }
+      if (currentStage === 6 && d === -1) { goStage(5); return; }
+      goStage(currentStage + d);
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 2: JIVA MYTH BUSTER CARDS
+    // -------------------------------------------------------------------------
+    function renderMyths() {
+      const grid = document.getElementById("mythGrid");
+      grid.innerHTML = "";
+      careerMyths.forEach(m => {
+        const card = document.createElement("div");
+        card.className = "myth-card " + (m.busted ? "busted" : "");
+        card.onclick = () => { m.busted = !m.busted; renderMyths(); };
+        card.innerHTML = `
+          <div>
+            <span class="myth-tag">${m.busted ? (lang === "en" ? "✓ MYTH BUSTED — REALITY" : "✓ నిజమైన వాస్తవం") : (lang === "en" ? "Tap to Bust Myth ↻" : "నిజం తెలుసుకోవడానికి నొక్కండి ↻")}</span>
+            <h3>${m.busted ? (lang === "en" ? m.fact_en : m.fact_te) : (lang === "en" ? m.myth_en : m.myth_te)}</h3>
+          </div>
+          <div class="myth-source">${m.busted ? m.src : (lang === "en" ? "Common limiting career belief" : "సాధారణ కెరీర్ అపోహ")}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // THERMOMETER (0-10)
+    // -------------------------------------------------------------------------
+    function scoreColor(i) { return i <= 3 ? "#f87171" : (i <= 6 ? "#fbbf24" : "#34d399"); }
+    function renderThermo(phase) {
+      const container = document.getElementById(phase === "pre" ? "preThermo" : "postThermo");
+      const arr = phase === "pre" ? preScores : postScores;
+      const counts = Array(11).fill(0);
+      arr.forEach(v => counts[v]++);
+      const maxC = Math.max(1, ...counts);
+      container.innerHTML = "";
+      for (let i = 0; i <= 10; i++) {
+        const col = document.createElement("div");
+        col.className = "thermo-col";
+        const pct = counts[i] ? Math.max(14, Math.round((counts[i] / maxC) * 100)) : 0;
+        const color = scoreColor(i);
+        col.innerHTML = `
+          <div class="col-count" style="background:${counts[i] ? color : 'rgba(255,255,255,0.14)'}; color:${counts[i] ? '#0f172a' : '#fff'};">${counts[i]}</div>
+          <div class="bar-track"><div class="bar-fill" style="height:${pct}%; background:${color};"></div></div>
+          <div class="col-num" style="color:${color}">${i}</div>
+        `;
+        col.onclick = () => {
+          arr.push(i);
+          renderThermo(phase);
+          const cEl = container.children[i];
+          if (cEl) {
+            const p = document.createElement("span"); p.className = "pop-plus"; p.textContent = "+1";
+            cEl.appendChild(p); setTimeout(() => p.remove(), 650);
+          }
+        };
+        container.appendChild(col);
+      }
+      const d = MindBridgeEngine.descriptives(arr);
+      document.getElementById(phase === "pre" ? "preCount" : "postCount").textContent = d.n;
+      document.getElementById(phase === "pre" ? "preMean" : "postMean").textContent = d.n ? d.mean.toFixed(2) + " / 10" : "—";
+    }
+    function undoScore(p) { const a = p === "pre" ? preScores : postScores; if (a.length) a.pop(); renderThermo(p); }
+    function clearScore(p) { if (p === "pre") preScores = []; else postScores = []; renderThermo(p); }
+
+    // -------------------------------------------------------------------------
+    // STAGE 3: LIVE HOLLAND RIASEC SVG HEXAGON RADAR + WORK VALUES
+    // -------------------------------------------------------------------------
+    function renderRiasecRadarSVG() {
+      const cx = 115, cy = 115, maxR = 82;
+      const maxC = Math.max(1, ...riasecList.map(r => r.count));
+      const angles = riasecList.map((_, i) => (-90 + i * 60) * Math.PI / 180);
+
+      const ringPoly = scale => angles.map(a => `${(cx + Math.cos(a) * maxR * scale).toFixed(1)},${(cy + Math.sin(a) * maxR * scale).toFixed(1)}`).join(" ");
+      const dataPoly = riasecList.map((r, i) => {
+        const frac = r.count ? Math.max(0.2, r.count / maxC) : 0.14;
+        return `${(cx + Math.cos(angles[i]) * maxR * frac).toFixed(1)},${(cy + Math.sin(angles[i]) * maxR * frac).toFixed(1)}`;
+      }).join(" ");
+
+      let axes = "", labels = "", dots = "";
+      riasecList.forEach((r, i) => {
+        const xEnd = cx + Math.cos(angles[i]) * maxR;
+        const yEnd = cy + Math.sin(angles[i]) * maxR;
+        const xLbl = cx + Math.cos(angles[i]) * (maxR + 18);
+        const yLbl = cy + Math.sin(angles[i]) * (maxR + 18);
+        const frac = r.count ? Math.max(0.2, r.count / maxC) : 0.14;
+        const xd = cx + Math.cos(angles[i]) * maxR * frac;
+        const yd = cy + Math.sin(angles[i]) * maxR * frac;
+
+        axes += `<line x1="${cx}" y1="${cy}" x2="${xEnd.toFixed(1)}" y2="${yEnd.toFixed(1)}" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>`;
+        labels += `<text x="${xLbl.toFixed(1)}" y="${(yLbl + 4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="900" fill="${r.color}">${r.short}</text>`;
+        dots += `<circle cx="${xd.toFixed(1)}" cy="${yd.toFixed(1)}" r="5" fill="${r.color}" stroke="#fff" stroke-width="1.5"/>`;
+      });
+
+      document.getElementById("riasecSvgWrap").innerHTML = `
+        <svg viewBox="0 0 230 230" width="230" height="230" aria-label="Live Holland RIASEC Hexagon">
+          <polygon points="${ringPoly(1.0)}" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+          <polygon points="${ringPoly(0.66)}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 3"/>
+          <polygon points="${ringPoly(0.33)}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 3"/>
+          ${axes}
+          <polygon points="${dataPoly}" fill="rgba(6, 182, 212, 0.34)" stroke="#22d3ee" stroke-width="2.5"/>
+          ${dots}
+          ${labels}
+        </svg>
+      `;
+    }
+
+    function renderCategories() {
+      const list = document.getElementById("categoryList");
+      const total = riasecList.reduce((s, c) => s + c.count, 0);
+      const maxC = Math.max(1, ...riasecList.map(c => c.count));
+      list.innerHTML = "";
+      riasecList.forEach(c => {
+        const w = c.count ? Math.round((c.count / maxC) * 100) : 0;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "riasec-btn";
+        btn.onclick = () => { c.count++; lastTappedRiasec = c; renderCategories(); };
+        btn.innerHTML = `
+          <div class="riasec-fill" style="width:${w}%; background:${c.color};"></div>
+          <div class="riasec-info">
+            <strong>${lang === "en" ? c.en : c.te}</strong>
+            <span>${lang === "en" ? c.desc_en : c.desc_te}</span>
+          </div>
+          <div class="riasec-cnt" style="background:${c.color}">${c.count}</div>
+        `;
+        list.appendChild(btn);
+      });
+
+      document.getElementById("catTotalLabel").textContent = total;
+      const sorted = [...riasecList].sort((a, b) => b.count - a.count);
+      const topCode = total ? sorted.slice(0, 3).filter(x => x.count > 0).map(x => x.short).join("-") : "—";
+      document.getElementById("topRiasecCode").textContent = `Class Top Holland Code: ${topCode}`;
+
+      const spot = document.getElementById("pathwaySpotlight");
+      const cur = lastTappedRiasec;
+      spot.innerHTML = `
+        <strong>✨ ${lang === "en" ? `Indian Career Pathways for ${cur.en}:` : `${cur.te} కోసం భారతీయ కెరీర్ మార్గాలు:`}</strong>
+        <span>${lang === "en" ? cur.paths_en : cur.paths_te}</span>
+      `;
+      renderRiasecRadarSVG();
+    }
+    function resetCategories() { riasecList.forEach(c => c.count = 0); renderCategories(); }
+
+    function renderValues() {
+      const grid = document.getElementById("valuesGrid");
+      grid.innerHTML = "";
+      workValues.forEach(v => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "val-chip " + (v.picked ? "picked" : "");
+        b.onclick = () => { v.picked = !v.picked; renderValues(); };
+        b.innerHTML = `<strong>${lang === "en" ? v.en : v.te}</strong><small>${lang === "en" ? v.sub_en : v.sub_te}</small>`;
+        grid.appendChild(b);
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 4: SAVICKAS 4Cs CAREER CROSSROADS LAB
+    // -------------------------------------------------------------------------
+    function resetSimulator() {
+      simIndex = 0; simResults = []; simTriedWrongOnCurrent = false;
+      renderSimulator();
+    }
+    function updateSimMetrics() {
+      const done = simResults.length, total = simScenarios.length;
+      const good = simResults.filter(r => r.firstTrySafe).length;
+      document.getElementById("simProgressFill").style.width = `${Math.round((done / total) * 100)}%`;
+      document.getElementById("simAccLive").textContent = done ? `${Math.round((good / done) * 100)}% (${good}/${done})` : "—";
+    }
+    function renderSimulator() {
+      updateSimMetrics();
+      const box = document.getElementById("simStageBox");
+      if (simIndex >= simScenarios.length) {
+        const good = simResults.filter(r => r.firstTrySafe).length;
+        const pct = Math.round((good / simScenarios.length) * 100);
+        box.innerHTML = `
+          <div style="text-align:center; padding:18px 10px;">
+            <div style="font-size:2.6rem; margin-bottom:6px;">🧭🎉</div>
+            <h3 style="font-size:1.6rem; font-weight:900; margin-bottom:6px;">${lang === "en" ? "All 5 Career Crossroads Completed!" : "అన్ని 5 కెరీర్ సందర్భాలు పూర్తయ్యాయి!"}</h3>
+            <p style="font-size:1.05rem; color:#e9d5ff; margin-bottom:14px;">${lang === "en" ? `First-Try 4Cs Adaptability Mastery: <b>${pct}% (${good}/${simScenarios.length})</b>` : `మొదటి ప్రయత్నంలో సరైన నిర్ణయాలు: <b>${pct}% (${good}/${simScenarios.length})</b>`}</p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="pill-btn" onclick="resetSimulator()">↻ Replay Crossroads</button>
+              <button type="button" class="nav-cta nav-next" onclick="goStage(5)">Continue to Free Portals &amp; Post-Check →</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const sc = simScenarios[simIndex];
+      let optsHtml = "";
+      sc.options.forEach((opt, idx) => {
+        optsHtml += `<button type="button" class="choice-btn" id="simOpt-${idx}" onclick="pickSimOption(${idx})"><span class="c-line">${lang === "en" ? opt.en : opt.te}</span></button>`;
+      });
+      box.innerHTML = `
+        <span class="scene-tag">${lang === "en" ? sc.tag_en : sc.tag_te}</span>
+        <div class="dilemma-card">
+          <div class="dilemma-ctx">${lang === "en" ? sc.ctx_en : sc.ctx_te}</div>
+          <div class="dilemma-text">${lang === "en" ? sc.text_en : sc.text_te}</div>
+        </div>
+        <p style="font-size:0.9rem; font-weight:700; color:#fde68a; margin-bottom:10px;">${lang === "en" ? "Choose the wisest Career Decision:" : "ఇక్కడ అత్యంత తెలివైన కెరీర్ నిర్ణయాన్ని ఎంచుకోండి:"}</p>
+        <div class="choice-grid">${optsHtml}</div>
+        <div class="rehearsal-box" id="rehearsalBox"></div>
+      `;
+    }
+    function pickSimOption(idx) {
+      const sc = simScenarios[simIndex];
+      const opt = sc.options[idx];
+      const rBox = document.getElementById("rehearsalBox");
+      if (!opt.isSafe) {
+        simTriedWrongOnCurrent = true;
+        document.getElementById(`simOpt-${idx}`).classList.add("picked-trap");
+        rBox.className = "rehearsal-box show trap";
+        rBox.innerHTML = `
+          <strong style="color:#fde68a;">⚠️ ${lang === "en" ? "Career Myth / Trap!" : "జాగ్రత్త — ఇది తప్పుడు నిర్ణయం!"}</strong>
+          <p style="font-size:0.94rem; margin-top:4px;">${lang === "en" ? opt.fb_en : opt.fb_te}</p>
+          <p style="font-size:0.86rem; color:#fef3c7; margin-top:6px;"><em>${lang === "en" ? "Now tap the stronger 4Cs option above!" : "పైన ఉన్న సరైన నిర్ణయాన్ని ఎంచుకోండి!"}</em></p>
+        `;
+        return;
+      }
+      document.getElementById(`simOpt-${idx}`).classList.add("picked-good");
+      rBox.className = "rehearsal-box show good";
+      rBox.innerHTML = `
+        <strong style="color:#6ee7b7;">✓ ${lang === "en" ? "Strong 4Cs Career Move!" : "అద్భుతమైన 4Cs కెరీర్ నిర్ణయం!"}</strong>
+        <p style="font-size:0.92rem; margin-top:4px;">${lang === "en" ? opt.fb_en : opt.fb_te}</p>
+        <div class="ifthen-box">🧭 ${lang === "en" ? opt.action_en : opt.action_te}</div>
+        <button type="button" class="nav-cta nav-next" onclick="confirmScenario()">✅ ${lang === "en" ? "Got It! Next Crossroad →" : "అర్థమైంది! తదుపరి సందర్భం →"}</button>
+      `;
+    }
+    function confirmScenario() {
+      simResults.push({ id: simScenarios[simIndex].id, firstTrySafe: !simTriedWrongOnCurrent });
+      simIndex++;
+      simTriedWrongOnCurrent = false;
+      renderSimulator();
+    }
+
+    function tapFb(k) {
+      feedback[k]++;
+      document.getElementById("fbSafe").textContent = feedback.safe;
+      document.getElementById("fbSkill").textContent = feedback.skill;
+      document.getElementById("fbMore").textContent = feedback.more;
+    }
+
+    // -------------------------------------------------------------------------
+    // DEMO LOADER & STAGE 6 EXECUTIVE REPORT
+    // -------------------------------------------------------------------------
+    function loadDemoBatch() {
+      careerMyths.forEach(m => m.busted = true);
+      preScores = [4,3,5,4,6,3,4,5,4,3,5,4,6,3,4,5,4,3,5,4,5,3,4,5,4,3,5,4,5,4];
+      postScores = [8,8,9,8,9,7,8,9,8,8,9,8,9,8,9,8,9,8,8,9,9,8,8,9,8,8,9,8,9,9];
+      const demoR = [6, 9, 3, 5, 4, 3];
+      riasecList.forEach((c, i) => c.count = demoR[i]);
+      lastTappedRiasec = riasecList[1];
+      workValues[0].picked = true; workValues[1].picked = true; workValues[4].picked = true;
+      simResults = simScenarios.map((sc, i) => ({ id: sc.id, firstTrySafe: i !== 2 }));
+      simIndex = simScenarios.length;
+      feedback = { safe: 29, skill: 28, more: 29 };
+      document.getElementById("fbSafe").textContent = 29;
+      document.getElementById("fbSkill").textContent = 28;
+      document.getElementById("fbMore").textContent = 29;
+
+      renderMyths(); renderThermo("pre"); renderThermo("post"); renderCategories(); renderValues(); renderSimulator();
+      declareAndOpenReport();
+    }
+
+    function declareAndOpenReport() {
+      if (preScores.length < 2) {
+        alert("Please record at least 2 baseline Career Clarity scores in Stage 2 (Step B), or click '⚡ Load Demo Batch' in Stage 1 to preview.");
+        goStage(2);
+        return;
+      }
+      const E = MindBridgeEngine;
+      const schoolType = document.getElementById("schoolType").value;
+      const school = document.getElementById("schoolName").value || "EMRS, Gangaraju Madugula";
+      const grade = document.getElementById("classGrade").value;
+      const facilitator = document.getElementById("facilitatorName").value || "School Counsellor";
+      const dateStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+      const preD = E.descriptives(preScores), postD = E.descriptives(postScores);
+      const paired = E.pairedTTest(preScores, postScores, true);
+      const catSorted = riasecList.map(c => ({ label: c.en, count: c.count, color: c.color, short: c.short })).sort((a, b) => b.count - a.count);
+      const chiRes = E.chiSquareGoodnessOfFit(catSorted.map(c => c.count));
+      const hollandCode = catSorted.slice(0, 3).filter(x => x.count > 0).map(x => x.short).join("-") || "—";
+
+      const totS = simResults.length, corrS = simResults.filter(r => r.firstTrySafe).length;
+      const masteryPct = totS ? (corrS / totS) * 100 : null;
+      const avgFb = preD.n ? Math.min(100, Math.round(((feedback.safe + feedback.skill + feedback.more) / (3 * preD.n)) * 100)) : 0;
+
+      const lowPost = postScores.filter(v => v <= 3).length;
+      const rfBox = document.getElementById("redFlagBox");
+      if (lowPost > 0) {
+        rfBox.style.display = "block";
+        rfBox.innerHTML = `<strong>📋 1-on-1 Career Guidance Follow-Up Notice:</strong> ${lowPost} student(s) rated post-session career clarity at <b>≤ 3/10</b>. Schedule a brief individual career counselling check-in and help them try <b>NCERT Tamanna (tamanna.ncert.gov.in)</b> and <b>NCS (ncs.gov.in)</b>.`;
+      } else { rfBox.style.display = "none"; }
+
+      const metaText = `${school} (${schoolType}) | ${grade} — ${cohort} Cohort | Date: ${dateStr} | Facilitator: ${facilitator}`;
+      document.getElementById("reportMetaBanner").textContent = metaText;
+      document.getElementById("printMetaLine").textContent = metaText;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Batch Sample</div><div class="kpi-val">N = ${preD.n}</div><div class="kpi-sub">${grade} • ${cohort}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Class Holland Code</div><div class="kpi-val">${hollandCode}</div><div class="kpi-sub">Top: ${catSorted[0].label.split(" ")[0]}</div></div>
+        <div class="kpi-card ${paired && paired.meanDiff > 0 ? 'good' : ''}"><div class="kpi-label">Career Clarity Gain</div><div class="kpi-val">${postD.n ? `${preD.mean.toFixed(1)} → ${postD.mean.toFixed(1)}` : "Pending"}</div><div class="kpi-sub">${paired ? `${paired.improvedPct.toFixed(0)}% students improved` : "Complete Stage 5"}</div></div>
+        <div class="kpi-card ${paired && paired.p < 0.05 ? 'good' : ''}"><div class="kpi-label">Paired t-Test & Effect</div><div class="kpi-val">${paired ? "p " + E.formatP(paired.p) : "—"}</div><div class="kpi-sub">${paired ? `d = ${paired.cohenD.toFixed(2)} (${paired.effectLabel})` : "—"}</div></div>
+        <div class="kpi-card"><div class="kpi-label">4Cs Lab Mastery</div><div class="kpi-val">${masteryPct !== null ? Math.round(masteryPct) + "%" : "—"}</div><div class="kpi-sub">Acceptability: ${avgFb ? avgFb + "%" : "—"}</div></div>
+      `;
+
+      E.drawPrePostErrorBarChart(document.getElementById("chartErrorBars"), preD, postD, { preLabel: "Pre-Clarity", postLabel: "Post-Clarity", preColor: "#d97706", postColor: "#9333ea" });
+      E.drawDistributionHistogram(document.getElementById("chartHistogram"), preScores, postScores, { preColor: "#d97706", postColor: "#9333ea" });
+      E.drawChiSquareBarChart(document.getElementById("chartCategoryChi"), catSorted, chiRes);
+      E.drawDonutChart(document.getElementById("chartMasteryDonut"), masteryPct || 0, "1st-Try 4Cs", "Retried", corrS, totS - corrS);
+
+      const fmtRow = (l, d) => d.n ? `<tr><td><strong>${l}</strong></td><td>${d.n}</td><td>${d.mean.toFixed(2)}</td><td>${d.median.toFixed(2)}</td><td>${d.mode.label}</td><td>${d.sd.toFixed(2)}</td><td>${d.variance.toFixed(2)}</td><td>${d.min}–${d.max} (${d.range})</td><td>${d.iqr.toFixed(2)}</td></tr>` : "";
+      document.getElementById("descTableBody").innerHTML = fmtRow("Pre-Session Career Clarity (0–10)", preD) + fmtRow("Post-Session Career Clarity (0–10)", postD);
+
+      let inf = "";
+      if (paired) inf += `<tr><td><strong>Paired-Samples t-Test (Career Clarity)</strong></td><td>t = ${paired.t.toFixed(2)}</td><td>${paired.df}</td><td>${E.formatP(paired.p)}</td><td>d = ${paired.cohenD.toFixed(2)} | 95% CI [${paired.ciLow.toFixed(2)}, ${paired.ciHigh.toFixed(2)}]</td><td>${paired.p < 0.05 ? "Statistically Significant Gain (" + paired.effectLabel + ")" : "Not statistically significant"}</td></tr>`;
+      if (chiRes) inf += `<tr><td><strong>Chi-Square Goodness-of-Fit (RIASEC Interests)</strong></td><td>χ² = ${chiRes.chi2.toFixed(2)}</td><td>${chiRes.df}</td><td>${E.formatP(chiRes.p)}</td><td>Expected = ${chiRes.expected.toFixed(1)} (Total = ${chiRes.total})</td><td>Class Holland Code: ${hollandCode}</td></tr>`;
+      document.getElementById("infTableBody").innerHTML = inf || `<tr><td colspan="6">Complete Stages 3 and 5 to compute inferential statistics.</td></tr>`;
+
+      let nar = `<h4 style="margin-bottom:6px;">Automated Session Summary (NCERT Tamanna / DCGC Career Guidance Record)</h4><p>`;
+      nar += `An evidence-based group career guidance workshop (<b>Module 08: Strengths &amp; Career Exploration</b>) integrating <b>Arulmani's Jiva Career Belief correction</b>, <b>Holland's RIASEC Hexagon</b>, <b>Whiston et al.'s (2017) Values Clarification</b>, <b>Savickas's 4Cs Career Adaptability</b>, and official Indian portals (<b>NCERT Tamanna</b> &amp; <b>NCS</b>) was facilitated for <b>${grade} (${cohort} Cohort, N = ${preD.n})</b> at <b>${school}</b>. `;
+      if (paired) {
+        nar += `Career exploration clarity rose from <i>M</i> = ${preD.mean.toFixed(2)} (<i>SD</i> = ${preD.sd.toFixed(2)}) to <i>M</i> = ${postD.mean.toFixed(2)} (<i>SD</i> = ${postD.sd.toFixed(2)}), yielding a mean gain of <b>+${paired.meanDiff.toFixed(2)} points</b> (95% CI [${paired.ciLow.toFixed(2)}, ${paired.ciHigh.toFixed(2)}]), <i>t</i>(${paired.df}) = ${paired.t.toFixed(2)}, <i>p</i> ${E.formatP(paired.p)}, Cohen's <i>d</i> = ${paired.cohenD.toFixed(2)} (${paired.effectLabel}), with <b>${paired.improvedPct.toFixed(0)}%</b> of students reporting greater clarity. `;
+      }
+      if (chiRes) nar += `The batch's collective Holland Interest Code was <b>${hollandCode}</b> (led by <b>${catSorted[0].label}</b>, ${catSorted[0].count} votes), χ²(${chiRes.df}) = ${chiRes.chi2.toFixed(2)}, <i>p</i> ${E.formatP(chiRes.p)}. `;
+      if (masteryPct !== null) nar += `In the 5-scenario 4Cs Career Crossroads Lab, students achieved <b>${Math.round(masteryPct)}% first-try mastery (${corrS}/${totS})</b>.`;
+      nar += `</p>`;
+      document.getElementById("narrativeBox").innerHTML = nar;
+
+      const saveRes = E.saveSession({
+        id: currentSessionId || undefined,
+        moduleId: "08_strengths_career_exploration",
+        moduleName: "08 — Strengths & Career Exploration",
+        higherIsBetter: true,
+        schoolType, school, classGrade: grade, genderCohort: cohort, facilitator,
+        dateISO: new Date().toISOString().slice(0, 10),
+        preScores: [...preScores], postScores: [...postScores],
+        categories: catSorted, masteryPct, feedback: { ...feedback }
+      });
+      if (saveRes.ok) currentSessionId = saveRes.id;
+
+      currentStage = 6;
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      document.getElementById("stage-6").classList.add("active");
+      for (let i = 1; i <= 6; i++) {
+        const tab = document.getElementById("tab-" + i);
+        tab.classList.toggle("active", i === 6);
+        tab.classList.toggle("done", i < 6);
+      }
+      document.getElementById("prevBtn").style.visibility = "visible";
+      document.getElementById("nextBtn").style.visibility = "hidden";
+      const tnb = document.getElementById("topNextBtn"); if (tnb) tnb.style.display = "none";
+      document.getElementById("stageStatusLabel").textContent = "Stage 6 of 6 • Report Ready";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function exportCurrentCSV() {
+      const school = (document.getElementById("schoolName").value || "EMRS").replace(/,/g, " ");
+      const schoolType = document.getElementById("schoolType").value.replace(/,/g, " ");
+      const grade = document.getElementById("classGrade").value;
+      const dateISO = new Date().toISOString().slice(0, 10);
+      const n = Math.max(preScores.length, postScores.length, 1);
+      const totS = simResults.length, corrS = simResults.filter(r => r.firstTrySafe).length;
+      const masteryPct = totS ? Math.round((corrS / totS) * 100) : "";
+
+      let csv = "session_date,school_type,school,module,class_grade,gender_cohort,student_index,pre_score,post_score,change_score,mastery_pct\n";
+      for (let i = 0; i < n; i++) {
+        const pre = preScores[i] !== undefined ? preScores[i] : "";
+        const post = postScores[i] !== undefined ? postScores[i] : "";
+        const diff = (pre !== "" && post !== "") ? (post - pre) : "";
+        csv += `${dateISO},"${schoolType}","${school}",08_Strengths_Career_Exploration,"${grade}",${cohort},${i+1},${pre},${post},${diff},${masteryPct}\n`;
+      }
+      MindBridgeEngine.triggerDownload(new Blob([csv], { type: "text/csv;charset=utf-8;" }), `MindBridge_CareerExploration_${grade.replace(/\s+/g,"")}_${cohort}_${dateISO}.csv`);
+    }
+
+    // Init
+    renderMyths();
+    renderThermo("pre");
+    renderThermo("post");
+    renderCategories();
+    renderValues();
+    renderSimulator();
+  </script>
+</body>
+</html>

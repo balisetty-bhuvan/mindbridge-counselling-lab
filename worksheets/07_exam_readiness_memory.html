@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>07 — Exam Readiness &amp; Memory Skills | MindBridge Counselling Lab</title>
+  <style>
+    :root {
+      --bg-deep: #0b1124;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-strong: rgba(255, 255, 255, 0.13);
+      --text-light: #f8fafc;
+      --text-dim: rgba(226, 232, 240, 0.86);
+      --accent-1: #d97706;
+      --accent-2: #0284c7;
+      --accent-glow: rgba(245, 158, 11, 0.34);
+      --grad: linear-gradient(135deg, #d97706, #0284c7);
+      --gold-grad: linear-gradient(135deg, #f59e0b, #ea580c);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { min-height: 100%; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
+      background:
+        radial-gradient(ellipse at 14% 16%, rgba(245, 158, 11, 0.28) 0%, transparent 48%),
+        radial-gradient(ellipse at 86% 20%, rgba(2, 132, 199, 0.32) 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 96%, rgba(99, 102, 241, 0.22) 0%, transparent 50%),
+        linear-gradient(155deg, #070d1e 0%, #101f42 52%, #1a1b36 100%);
+      background-attachment: fixed;
+      color: var(--text-light);
+      line-height: 1.54;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: relative; z-index: 90;
+      background: rgba(7, 13, 30, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 9px 20px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .top-title h1 { font-size: 1.14rem; font-weight: 800; letter-spacing: -0.2px; }
+    .top-title p { font-size: 0.78rem; color: var(--text-dim); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff; text-decoration: none;
+      padding: 8px 15px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .pill-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+    .pill-btn.lang-active { background: #fbbf24; color: #0f172a; border-color: #fbbf24; }
+
+    /* Guide Drawer */
+    .guide-drawer { display: none; max-width: 1120px; margin: 14px auto 0; padding: 0 20px; }
+    .guide-drawer.open { display: block; }
+    .guide-inner {
+      background: rgba(13, 25, 54, 0.96); border: 1.5px solid rgba(251, 191, 36, 0.42);
+      border-radius: 20px; padding: 20px;
+    }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 12px; }
+    .guide-card { background: rgba(255,255,255,0.06); border-radius: 14px; padding: 14px; font-size: 0.88rem; color: #e2e8f0; }
+    .guide-card h4 { color: #fde68a; margin-bottom: 5px; font-size: 0.94rem; }
+
+    /* Stepper */
+    .stepper-wrap { max-width: 1120px; width: 100%; margin: 12px auto 0; padding: 0 20px; }
+    .stepper-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stepper {
+      flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px; padding: 6px; overflow-x: auto;
+    }
+    .step-tab {
+      flex: 1; min-width: 112px;
+      background: transparent; border: none; color: rgba(226,232,240,0.74);
+      padding: 9px 11px; border-radius: 999px;
+      font-size: 0.83rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .step-tab:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .step-tab.active { background: var(--gold-grad); color: #fff; box-shadow: 0 6px 18px var(--accent-glow); }
+    .step-tab.done { color: #fde68a; }
+    .step-dot {
+      width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.18);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800;
+    }
+
+    /* Stage Shell */
+    .stage-shell { flex: 1; max-width: 1120px; width: 100%; margin: 14px auto 16px; padding: 0 20px; }
+    .stage { display: none; animation: stageFade 0.34s cubic-bezier(.22,1,.36,1); }
+    .stage.active { display: block; }
+    @keyframes stageFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .glass-panel {
+      background: rgba(15, 25, 54, 0.74);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: var(--radius-xl);
+      padding: 24px 26px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.36);
+    }
+    .stage-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(251, 191, 36, 0.38);
+      padding: 4px 13px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
+      color: #fde68a; margin-bottom: 8px;
+    }
+    .stage-title {
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem); font-weight: 900; line-height: 1.18; letter-spacing: -0.4px;
+      margin-bottom: 6px;
+      background: linear-gradient(95deg, #ffffff 0%, #fef3c7 55%, #7dd3fc 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stage-prompt { font-size: clamp(0.95rem, 1.5vw, 1.1rem); color: var(--text-dim); margin-bottom: 18px; max-width: 890px; }
+
+    /* Setup Grid */
+    .setup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .field-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 12px 14px; }
+    .field-box label { display: block; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #fde68a; margin-bottom: 7px; }
+    .field-box input, .field-box select {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.2); background: rgba(7, 13, 30, 0.78); color: #fff;
+      font-size: 1rem; font-weight: 600;
+    }
+    .field-box select option { background: #0f172a; color: #fff; }
+    .big-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .big-pill {
+      flex: 1; min-width: 78px; padding: 9px 10px; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.07); color: #e2e8f0;
+      font-size: 0.96rem; font-weight: 800; cursor: pointer;
+    }
+    .big-pill.active { background: var(--gold-grad); color: #fff; border-color: transparent; }
+
+    .evidence-strip { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .ev-badge { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 11px 13px; font-size: 0.84rem; color: #cbd5e1; }
+    .ev-badge strong { display: block; color: #fde68a; font-size: 0.86rem; margin-bottom: 2px; }
+
+    /* =====================================================================
+       STAGE 2: 1-WEEK MEMORY DUEL (ROEDIGER & KARPICKE 2006 + CEPEDA 2006)
+       ===================================================================== */
+    .duel-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; align-items: stretch; margin-bottom: 20px; }
+    @media (max-width: 860px) { .duel-grid { grid-template-columns: 1fr; } }
+
+    .duel-box {
+      background: rgba(7, 13, 30, 0.64); border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: 20px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .fighter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .fighter-card {
+      background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.18);
+      border-radius: 15px; padding: 13px; cursor: pointer; text-align: left; color: #fff;
+      transition: all 0.2s ease;
+    }
+    .fighter-card:hover { background: rgba(255,255,255,0.14); transform: translateY(-2px); }
+    .fighter-card.picked-a { background: rgba(239, 68, 68, 0.22); border-color: #f87171; }
+    .fighter-card.picked-b { background: rgba(16, 185, 129, 0.24); border-color: #34d399; }
+    .fighter-card strong { display: block; font-size: 0.96rem; margin-bottom: 4px; }
+    .fighter-card span { font-size: 0.8rem; color: var(--text-dim); }
+
+    .duel-reveal {
+      display: none; margin-top: 12px; padding: 13px 15px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(2, 132, 199, 0.2));
+      border: 1.5px solid #34d399; font-size: 0.88rem; animation: stageFade 0.35s ease;
+    }
+    .duel-reveal.show { display: block; }
+
+    .ncert-norm-bar {
+      margin-top: 12px; padding: 11px 14px; border-radius: 13px;
+      background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(251, 191, 36, 0.4);
+      font-size: 0.84rem; color: #fef3c7;
+    }
+
+    /* Scale Card (0-10) */
+    .scale-card { background: rgba(7, 13, 30, 0.56); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 16px; }
+    .thermo-legend { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 0.94rem; font-weight: 700; color: #e2e8f0; }
+    .thermo-stage { display: grid; grid-template-columns: repeat(11, 1fr); gap: 7px; align-items: end; min-height: 170px; }
+    @media (max-width: 820px) { .thermo-stage { grid-template-columns: repeat(6, 1fr); min-height: auto; } }
+    .thermo-col {
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      cursor: pointer; user-select: none; position: relative;
+      padding: 7px 3px 8px; border-radius: 14px;
+      background: rgba(255,255,255,0.04); border: 2px solid rgba(255,255,255,0.1);
+      transition: transform 0.12s, background 0.15s;
+    }
+    .thermo-col:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+    .bar-track { width: 22px; height: 68px; border-radius: 999px; background: rgba(255,255,255,0.08); display: flex; align-items: flex-end; overflow: hidden; margin-bottom: 6px; }
+    .bar-fill { width: 100%; height: 0%; border-radius: 999px; transition: height 0.3s ease; }
+    .col-count { font-size: 0.88rem; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-bottom: 5px; }
+    .col-num { font-size: 1.25rem; font-weight: 900; line-height: 1; }
+    .pop-plus { position: absolute; top: 4px; font-weight: 900; font-size: 1rem; color: #fde047; pointer-events: none; animation: floatUp 0.65s ease-out forwards; }
+    @keyframes floatUp { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-28px); } }
+
+    .live-strip {
+      margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; padding: 10px 15px;
+    }
+    .live-metrics { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.98rem; }
+    .live-metrics strong { color: #fde68a; font-size: 1.15rem; }
+
+    /* =====================================================================
+       STAGE 3: EXAM OBSTACLE RADAR + DUNLOSKY (2013) STUDY-HABIT UPGRADE LAB
+       ===================================================================== */
+    .split-stage { display: grid; grid-template-columns: 0.92fr 1.18fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .split-stage { grid-template-columns: 1fr; } }
+
+    .sub-card {
+      background: rgba(7, 13, 30, 0.58); border: 1.5px solid rgba(255,255,255,0.14);
+      border-radius: 20px; padding: 18px;
+    }
+    .sub-card h3 { font-size: 1.08rem; font-weight: 800; color: #fde68a; margin-bottom: 5px; }
+    .sub-card p.sub-desc { font-size: 0.86rem; color: var(--text-dim); margin-bottom: 13px; }
+
+    .race-list { display: flex; flex-direction: column; gap: 10px; }
+    .race-card {
+      position: relative; overflow: hidden;
+      background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 14px; padding: 11px 14px; cursor: pointer; user-select: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      transition: transform 0.14s, border-color 0.2s;
+    }
+    .race-card:hover { transform: translateX(3px); border-color: rgba(255,255,255,0.38); }
+    .race-bg { position: absolute; inset: 0 auto 0 0; width: 0%; opacity: 0.28; transition: width 0.35s ease; pointer-events: none; }
+    .race-info { position: relative; z-index: 1; }
+    .race-info strong { display: block; font-size: 0.96rem; font-weight: 800; color: #fff; }
+    .race-info span { font-size: 0.8rem; color: var(--text-dim); }
+    .race-badge {
+      position: relative; z-index: 1; min-width: 40px; height: 40px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem; font-weight: 900; color: #fff;
+    }
+
+    /* Dunlosky Interactive Utility Cards */
+    .dunlosky-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .d-card {
+      background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.18);
+      border-radius: 15px; padding: 13px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .d-card:hover { background: rgba(255,255,255,0.13); transform: translateY(-2px); }
+    .d-card.rev-low  { background: rgba(239, 68, 68, 0.18); border-color: #f87171; }
+    .d-card.rev-mod  { background: rgba(245, 158, 11, 0.18); border-color: #fbbf24; }
+    .d-card.rev-high { background: rgba(16, 185, 129, 0.22); border-color: #34d399; }
+    .d-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
+    .d-pill { font-size: 0.7rem; font-weight: 900; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.14); color: #e2e8f0; }
+    .rev-low .d-pill { background: #ef4444; color: #fff; }
+    .rev-mod .d-pill { background: #f59e0b; color: #0f172a; }
+    .rev-high .d-pill { background: #10b981; color: #052e16; }
+    .d-card strong { display: block; font-size: 0.92rem; color: #fff; }
+    .d-detail { display: none; margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 0.81rem; color: #e2e8f0; }
+    .d-card.revealed .d-detail { display: block; animation: stageFade 0.22s ease; }
+
+    /* =====================================================================
+       STAGE 4: AROUSAL REFRAME SWITCH + EXAM-HALL DECISION SPRINT
+       ===================================================================== */
+    .reframe-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 11px; margin-bottom: 18px;
+    }
+    .reframe-card {
+      background: rgba(239, 68, 68, 0.16); border: 1.5px solid rgba(248, 113, 113, 0.45);
+      border-radius: 15px; padding: 13px 15px; cursor: pointer; transition: all 0.25s ease;
+    }
+    .reframe-card:hover { transform: translateY(-2px); }
+    .reframe-card.flipped {
+      background: rgba(16, 185, 129, 0.22); border-color: #34d399;
+    }
+    .reframe-tag { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color: #fca5a5; display: block; margin-bottom: 4px; }
+    .reframe-card.flipped .reframe-tag { color: #6ee7b7; }
+    .reframe-card strong { display: block; font-size: 0.96rem; margin-bottom: 3px; }
+    .reframe-card p { font-size: 0.82rem; color: var(--text-dim); }
+
+    .sim-progress { width: 100%; height: 9px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; margin-bottom: 16px; }
+    .sim-progress-fill { height: 100%; width: 0%; background: var(--gold-grad); transition: width 0.35s ease; }
+    .sim-box {
+      background: rgba(7, 13, 30, 0.68); border: 1.5px solid rgba(255,255,255,0.18);
+      border-radius: 22px; padding: 22px;
+    }
+    .scene-tag {
+      display: inline-block; background: #0f172a; color: #fde68a; border: 1px solid rgba(251,191,36,0.4);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; margin-bottom: 12px;
+    }
+    .dilemma-card {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.22), rgba(2, 132, 199, 0.22));
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      border-radius: 18px; padding: 18px 20px; margin-bottom: 18px;
+    }
+    .dilemma-ctx { font-size: 0.82rem; font-weight: 800; color: #7dd3fc; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+    .dilemma-text { font-size: clamp(1.12rem, 2.1vw, 1.4rem); font-weight: 800; color: #fff; line-height: 1.36; }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 11px; }
+    .choice-btn {
+      background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 15px; padding: 14px 15px; color: #fff; text-align: left; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .choice-btn:hover { background: rgba(255,255,255,0.16); transform: translateY(-2px); border-color: #fbbf24; }
+    .choice-btn .c-line { display: block; font-size: 0.95rem; font-weight: 700; line-height: 1.36; }
+    .choice-btn.picked-good { background: rgba(16, 185, 129, 0.3); border-color: #34d399; }
+    .choice-btn.picked-trap { background: rgba(239, 68, 68, 0.28); border-color: #f87171; }
+
+    .rehearsal-box { display: none; margin-top: 16px; border-radius: 16px; padding: 16px 18px; animation: stageFade 0.25s ease; }
+    .rehearsal-box.show { display: block; }
+    .rehearsal-box.good { background: rgba(16, 185, 129, 0.22); border: 1.5px solid #34d399; }
+    .rehearsal-box.trap { background: rgba(245, 158, 11, 0.22); border: 1.5px solid #fbbf24; }
+    .ifthen-box {
+      background: rgba(7, 13, 30, 0.68); border-left: 4px solid #fbbf24;
+      padding: 11px 14px; border-radius: 10px; margin: 10px 0 12px; font-size: 0.98rem; font-weight: 700; color: #fef3c7;
+    }
+
+    /* =====================================================================
+       STAGE 5: BOARD EXAM TOOLKIT, HELPLINES & POST CHECK
+       ===================================================================== */
+    .law-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .law-card { background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 15px; }
+    .law-card h4 { color: #fde68a; font-size: 0.95rem; margin-bottom: 4px; }
+    .law-card p { font-size: 0.84rem; color: var(--text-dim); }
+    .helpline-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.2), rgba(2, 132, 199, 0.2));
+      border: 1px solid rgba(251, 191, 36, 0.42); border-radius: 16px; padding: 13px 16px;
+      align-items: center; justify-content: space-between;
+    }
+    .hl-pill { background: rgba(7, 13, 30, 0.78); border: 1px solid rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 999px; font-size: 0.83rem; font-weight: 800; color: #fde68a; }
+
+    .fb-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 16px; }
+    .fb-tile {
+      background: rgba(255,255,255,0.09); border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 16px; padding: 15px; color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;
+    }
+    .fb-tile:hover { background: rgba(255,255,255,0.16); }
+    .fb-num { background: var(--gold-grad); padding: 5px 13px; border-radius: 999px; font-size: 1.1rem; font-weight: 900; }
+
+    /* Footer Navigation (Normal Flow) */
+    .stage-footer { max-width: 1120px; width: 100%; margin: 6px auto 54px; padding: 0 20px; }
+    .footer-inner {
+      background: rgba(15, 25, 54, 0.84); backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255,255,255,0.16); border-radius: 20px; padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .nav-cta {
+      padding: 11px 22px; border-radius: 999px; border: none; font-size: 0.96rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .nav-prev { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+    .nav-next { background: var(--gold-grad); color: #fff; box-shadow: 0 8px 20px var(--accent-glow); }
+
+    /* Stage 6: Light Executive Statistical Report */
+    .report-paper { background: #ffffff; color: #0f172a; border-radius: var(--radius-xl); padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+    .alert-redflag { display: none; background: #fef2f2; border: 2px solid #dc2626; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; color: #991b1b; font-size: 0.93rem; }
+    .vault-banner { background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 10px 15px; border-radius: 12px; font-size: 0.9rem; font-weight: 700; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 14px 0; }
+    .kpi-card { background: #f1f5f9; border-radius: 13px; padding: 14px; border-left: 4px solid #d97706; }
+    .kpi-card.good { background: #f0fdf4; border-left-color: #16a34a; }
+    .kpi-label { font-size: 0.73rem; font-weight: 800; color: #64748b; text-transform: uppercase; }
+    .kpi-val { font-size: 1.4rem; font-weight: 900; color: #0f172a; margin: 3px 0; }
+    .kpi-sub { font-size: 0.8rem; color: #334155; }
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 16px; margin: 16px 0; }
+    .chart-card { border: 1px solid #e2e8f0; border-radius: 15px; padding: 14px; background: #fff; }
+    .chart-card h4 { font-size: 0.94rem; color: #0f172a; margin-bottom: 8px; }
+    .stats-table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 0.87rem; overflow-x: auto; display: block; }
+    .stats-table th, .stats-table td { border: 1px solid #cbd5e1; padding: 8px 11px; text-align: left; white-space: nowrap; }
+    .stats-table th { background: #0f172a; color: #fff; }
+    .stats-table tr:nth-child(even) { background: #f8fafc; }
+    .narrative-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-top: 12px; font-size: 0.93rem; }
+    .report-btn { padding: 9px 15px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: 1.5px solid #0f172a; background: #fff; color: #0f172a; }
+    .report-btn.solid { background: #0f172a; color: #fff; }
+    .print-only-header { display: none; }
+
+    @media print {
+      body { background: #fff !important; color: #000; padding: 0; }
+      .topbar, .stepper-wrap, .stage-footer, .guide-drawer, .no-print { display: none !important; }
+      .stage-shell { margin: 0; padding: 0; max-width: 100%; }
+      .stage { display: none !important; }
+      #stage-6 { display: block !important; }
+      .report-paper { box-shadow: none; padding: 0; border-radius: 0; }
+      .print-only-header { display: block; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar no-print">
+    <div class="top-left">
+      <a href="../index.html" id="backHomeLink" class="pill-btn">← Home</a>
+      <div class="top-title">
+        <h1 data-en="Module 07: Exam Readiness & Memory Skills" data-te="మాడ్యూల్ 07: పరీక్షల సన్నద్ధత & జ్ఞాపకశక్తి నైపుణ్యాలు">Module 07: Exam Readiness &amp; Memory Skills</h1>
+        <p data-en="Cognitive Retrieval Science • Active Recall, Spaced Revision & Exam-Hall Panic Resets" data-te="జ్ఞాపకశక్తి శాస్త్రం • యాక్టివ్ రీకాల్, స్పేస్డ్ రివిజన్ & పరీక్షా హాలు ధైర్యం">Cognitive Retrieval Science • Active Recall, Spaced Revision &amp; Exam-Hall Panic Resets</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="pill-btn" onclick="toggleGuide()">📘 <span data-en="Evidence Base" data-te="శాస్త్రీయ ఆధారం">Evidence Base</span></button>
+      <button type="button" class="pill-btn" id="langBtn" onclick="toggleLanguage()">తెలుగు / EN</button>
+      <button type="button" class="pill-btn" id="fsBtn" onclick="togglePageFullscreen()">⛶ <span data-en="Full Screen" data-te="ఫుల్ స్క్రీన్">Full Screen</span></button>
+      <a href="../dashboard.html" id="dashLink" class="pill-btn">📊 <span data-en="Records" data-te="రికార్డులు">Records</span></a>
+    </div>
+  </header>
+
+  <section class="guide-drawer no-print" id="guideDrawer">
+    <div class="guide-inner">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:1rem; color:#fde68a;">Verified Cognitive Science &amp; Indian Exam Wellbeing Research</strong>
+        <button type="button" class="pill-btn" onclick="toggleGuide()">Close ✕</button>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h4>Indian Student Context (NCERT 2022)</h4>
+          <p>In NCERT's <i>Mental Health &amp; Well-being of School Students Survey (2022; N = 3,79,842, Classes 6–12)</i>, <b>81%</b> of Indian students cited studies, exams, and results as major causes of anxiety, <b>29%</b> reported difficulty concentrating, and <b>28%</b> hesitated to ask questions.</p>
+        </div>
+        <div class="guide-card">
+          <h4>Memory Science (Dunlosky &amp; Roediger)</h4>
+          <p><b>Dunlosky et al. (2013):</b> Only <b>Practice Testing</b> &amp; <b>Distributed (Spaced) Practice</b> earned High Utility; passive rereading &amp; highlighting earned Low Utility. <b>Roediger &amp; Karpicke (2006):</b> After 1 week, repeated self-testing retained <b>61% vs. 40%</b> for rereading (Exp. 2). <b>Cepeda et al. (2006)</b> confirmed spacing across 317 experiments.</p>
+        </div>
+        <div class="guide-card">
+          <h4>Exam Anxiety RCTs (Working Memory)</h4>
+          <p><b>Ramirez &amp; Beilock (<i>Science</i>, 2011):</b> 10-min pre-exam expressive worry writing offloads working memory and prevents choking under pressure. <b>Jamieson et al. (2010, 2016):</b> Reappraising fast heart rate as adaptive oxygen fuel boosts math exam scores &amp; lowers evaluation anxiety (<i>d</i> = 0.53).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stepper-wrap no-print">
+    <div class="stepper-row">
+      <div class="stepper">
+        <button type="button" class="step-tab active" id="tab-1" onclick="goStage(1)"><span class="step-dot">1</span> <span data-en="Setup" data-te="ప్రారంభం">Setup</span></button>
+        <button type="button" class="step-tab" id="tab-2" onclick="goStage(2)"><span class="step-dot">2</span> <span data-en="Memory Duel" data-te="జ్ఞాపకశక్తి పోటీ">Memory Duel</span></button>
+        <button type="button" class="step-tab" id="tab-3" onclick="goStage(3)"><span class="step-dot">3</span> <span data-en="Habit Lab" data-te="చదువు ల్యాబ్">Habit Lab</span></button>
+        <button type="button" class="step-tab" id="tab-4" onclick="goStage(4)"><span class="step-dot">4</span> <span data-en="Exam Sprint" data-te="పరీక్షా హాలు">Exam Sprint</span></button>
+        <button type="button" class="step-tab" id="tab-5" onclick="goStage(5)"><span class="step-dot">5</span> <span data-en="Toolkit & Out" data-te="నైపుణ్యాలు">Toolkit &amp; Out</span></button>
+        <button type="button" class="step-tab" id="tab-6" onclick="declareAndOpenReport()"><span class="step-dot">6</span> <span data-en="Report" data-te="నివేదిక">Report</span></button>
+      </div>
+      <button type="button" class="nav-cta nav-next" id="topNextBtn" style="padding:10px 18px; font-size:0.88rem; white-space:nowrap;" onclick="stepStage(1)">Start Memory Duel →</button>
+    </div>
+  </div>
+
+  <main class="stage-shell">
+
+    <!-- STAGE 1: SETUP -->
+    <section class="stage active" id="stage-1">
+      <div class="glass-panel">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div>
+            <span class="stage-kicker" data-en="Stage 1 of 6 • Cognitive Science & Exam Confidence Launch" data-te="దశ 1 / 6 • పరీక్షా సన్నద్ధత ప్రారంభం">Stage 1 of 6 • Cognitive Science &amp; Exam Confidence Launch</span>
+            <h2 class="stage-title" data-en="Module 07: Exam Readiness & Memory Skills" data-te="మాడ్యూల్ 07: పరీక్షల సన్నద్ధత & జ్ఞాపకశక్తి నైపుణ్యాలు">Module 07: Exam Readiness &amp; Memory Skills</h2>
+            <p class="stage-prompt" data-en="Most students work hard using low-utility habits (passive rereading & highlighting) and then blank out under pressure. Let's upgrade how the brain stores, retrieves, and stays steady on Board Exam day."
+               data-te="చాలా మంది విద్యార్థులు కష్టపడి చదివినా పరీక్షా హాలులో మర్చిపోతారు. మన మెదడు ఎక్కువ కాలం గుర్తుంచుకునే శాస్త్రీయ పద్ధతులను & భయం తగ్గించుకునే ఉపాయాలను ఇక్కడ సాధన చేద్దాం.">
+              Most students work hard using low-utility habits (passive rereading &amp; highlighting) and then blank out under pressure. Let's upgrade how the brain stores, retrieves, and stays steady on Board Exam day.
+            </p>
+          </div>
+          <button type="button" class="pill-btn" onclick="loadDemoBatch()">⚡ Load Demo Batch (N=30)</button>
+        </div>
+
+        <div class="setup-grid">
+          <div class="field-box">
+            <label data-en="School Category" data-te="పాఠశాల రకం">School Category</label>
+            <select id="schoolType">
+              <option value="EMRS / Central Residential">EMRS / Central Residential</option>
+              <option value="AP Residential (APREIS / Gurukulam)">AP Residential (APREIS / Gurukulam)</option>
+              <option value="Central Day School (KVS / CBSE)">Central Day School (KVS / CBSE)</option>
+              <option value="State Govt. / ZPHS">State Govt. / ZPHS</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label data-en="School Name" data-te="పాఠశాల పేరు">School Name</label>
+            <input type="text" id="schoolName" value="EMRS, Gangaraju Madugula" />
+          </div>
+          <div class="field-box">
+            <label data-en="Class / Grade" data-te="తరగతి">Class / Grade</label>
+            <select id="classGrade">
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8">Class 8</option>
+              <option value="Class 9">Class 9</option>
+              <option value="Class 10" selected>Class 10</option>
+              <option value="Class 11">Class 11</option>
+              <option value="Class 12">Class 12</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label data-en="Student Cohort" data-te="విద్యార్థుల గ్రూప్">Student Cohort</label>
+            <div class="big-pills">
+              <button type="button" class="big-pill active" id="btnBoys" onclick="setCohort('Boys')" data-en="Boys" data-te="బాలురు">Boys</button>
+              <button type="button" class="big-pill" id="btnGirls" onclick="setCohort('Girls')" data-en="Girls" data-te="బాలికలు">Girls</button>
+              <button type="button" class="big-pill" id="btnMixed" onclick="setCohort('Mixed')" data-en="Mixed" data-te="మిశ్రమం">Mixed</button>
+            </div>
+          </div>
+          <div class="field-box">
+            <label data-en="Counsellor / Facilitator" data-te="కౌన్సెలర్">Counsellor / Facilitator</label>
+            <input type="text" id="facilitatorName" value="B. Bhuvan, School Counsellor" />
+          </div>
+        </div>
+
+        <div class="evidence-strip">
+          <div class="ev-badge"><strong>1. NCERT 2022 Survey</strong><span>81% of 3.79 lakh Indian students feel exam/result anxiety — you are not alone</span></div>
+          <div class="ev-badge"><strong>2. The Testing Effect</strong><span>Roediger &amp; Karpicke (2006): Self-testing beats rereading 61% vs 40% at 1 week</span></div>
+          <div class="ev-badge"><strong>3. Study Utility Audit</strong><span>Dunlosky et al. (2013): Practice Testing &amp; Spaced Revision top all 10 methods</span></div>
+          <div class="ev-badge"><strong>4. Panic Reappraisal</strong><span>Ramirez &amp; Beilock (<i>Science</i>, 2011) + Jamieson (2010/2016) Arousal Reframe</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: 1-WEEK MEMORY DUEL + BASELINE EXAM READINESS -->
+    <section class="stage" id="stage-2">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 2 of 6 • Live Memory Science Experiment (Roediger & Karpicke, 2006)" data-te="దశ 2 / 6 • జ్ఞాపకశక్తి శాస్త్ర ప్రయోగం">Stage 2 of 6 • Live Memory Science Experiment (Roediger &amp; Karpicke, 2006)</span>
+        <h2 class="stage-title" data-en="The 1-Week Retention Duel: Who Remembers More on Exam Day?" data-te="ఒక వారం తర్వాత పరీక్షా హాలులో ఎవరికి ఎక్కువ గుర్తుంటుంది?">The 1-Week Retention Duel: Who Remembers More on Exam Day?</h2>
+        <p class="stage-prompt" data-en="Before revealing the real cognitive psychology curve, ask the class to predict who scores higher 1 week later—then run the 1-Week Time Jump!"
+           data-te="ఇద్దరు విద్యార్థులు ఒకే పాఠం చదివారు. ఒక వారం తర్వాత జరిగే పరీక్షలో ఎవరు ఎక్కువ మార్కులు తెచ్చుకుంటారో ముందుగా అంచనా వేయండి, ఆపై ఫలితం చూడండి!">
+          Before revealing the real cognitive psychology curve, ask the class to predict who scores higher 1 week later—then run the 1-Week Time Jump!
+        </p>
+
+        <div class="duel-grid">
+          <div class="duel-box">
+            <div>
+              <strong style="font-size:1rem; color:#fde68a;" data-en="Step A: Ask the Class — Who Wins After 1 Week?" data-te="అడుగు A: తరగతి అంచనా వేయండి — ఎవరు గెలుస్తారు?">Step A: Ask the Class — Who Wins After 1 Week?</strong>
+              <div class="fighter-row">
+                <button type="button" class="fighter-card" id="pickA" onclick="pickFighter('A')">
+                  <strong style="color:#fca5a5;" data-en="📖 Student A (Rereader)" data-te="📖 విద్యార్థి A (మళ్లీ మళ్లీ చదవడం)">📖 Student A (Rereader)</strong>
+                  <span data-en="Reads the textbook chapter 14 times straight with a highlighter. Feels super confident!" data-te="పుస్తకాన్ని 14 సార్లు హైలైట్ చేస్తూ వరుసగా చదువుతాడు. అంతా వచ్చేసిందని అనిపిస్తుంది!">Reads the textbook chapter 14 times straight with a highlighter. Feels super confident!</span>
+                </button>
+                <button type="button" class="fighter-card" id="pickB" onclick="pickFighter('B')">
+                  <strong style="color:#6ee7b7;" data-en="🧠 Student B (Self-Tester)" data-te="🧠 విద్యార్థి B (బుక్ మూసి పరీక్షించుకోవడం)">🧠 Student B (Self-Tester)</strong>
+                  <span data-en="Reads only 3–4 times, then closes the book and recalls key points on rough paper across days." data-te="3–4 సార్లు చదివి, పుస్తకం మూసి రఫ్ పేపర్‌పై గుర్తుకు తెచ్చుకుంటూ ప్రాక్టీస్ చేస్తాడు.">Reads only 3–4 times, then closes the book and recalls key points on rough paper across days.</span>
+                </button>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+                <button type="button" class="nav-cta nav-next" onclick="runMemoryDuel()" data-en="⏩ Simulate 1 Week Passing (Reveal Science)" data-te="⏩ ఒక వారం తర్వాత ఫలితం చూడండి">⏩ Simulate 1 Week Passing (Reveal Science)</button>
+                <button type="button" class="pill-btn" onclick="resetMemoryDuel()">↻ Reset</button>
+              </div>
+
+              <div class="duel-reveal" id="duelRevealBox">
+                <strong style="color:#ecfdf5; font-size:1rem;" id="duelVerdictHead"></strong>
+                <p style="margin-top:4px; color:#d1fae5;"
+                   data-en="In Roediger & Karpicke's landmark experiment (2006), rereaders felt MORE confident right away, but after 1 week they recalled only 40% (reading 14.2 times). Self-testers recalled 61% (reading only 3.4 times)—cutting forgetting in HALF!"
+                   data-te="రోడిగర్ & కార్పికే (2006) ప్రయోగం ప్రకారం, 14 సార్లు చదివిన వారికి వారం తర్వాత కేవలం 40% మాత్రమే గుర్తుంది. కానీ పుస్తకం మూసి స్వీయ పరీక్ష (Active Recall) చేసిన వారికి 61% గుర్తుంది!">
+                  In Roediger &amp; Karpicke's landmark experiment (2006), rereaders felt MORE confident right away, but after 1 week they recalled only <b>40%</b> (despite reading 14.2 times). Self-testers recalled <b>61%</b> (reading only 3.4 times)—cutting forgetting in HALF!
+                </p>
+              </div>
+            </div>
+
+            <div class="ncert-norm-bar"
+                 data-en="🇮🇳 NCERT National Survey (2022; 3,79,842 Indian students, Classes 6–12): 81% report exam & result anxiety. Feeling nervous does NOT mean you are weak—it means you care!"
+                 data-te="🇮🇳 NCERT జాతీయ సర్వే (2022; 3.79 లక్షల విద్యార్థులు): 81% మంది విద్యార్థులకు పరీక్షల ఆందోళన ఉంటుంది. టెన్షన్ రావడం బలహీనత కాదు—చదువుపై మీ బాధ్యతకు గుర్తు!">
+              🇮🇳 <b>NCERT National Survey (2022; 3,79,842 Indian students, Classes 6–12):</b> <b>81%</b> report exam &amp; result anxiety. Feeling nervous does NOT mean you are weak—it means you care!
+            </div>
+          </div>
+
+          <div class="duel-box" style="justify-content:center;">
+            <strong style="font-size:0.95rem; text-align:center; margin-bottom:8px; color:#bae6fd;" id="curveTitle"
+                    data-en="Memory Retention Curve: Immediate vs. 1 Week Later"
+                    data-te="జ్ఞాపకశక్తి గ్రాఫ్: తక్షణం vs. 1 వారం తర్వాత">
+              Memory Retention Curve: Immediate vs. 1 Week Later
+            </strong>
+            <div id="duelSvgWrap"></div>
+            <p style="font-size:0.82rem; color:var(--text-dim); text-align:center; margin-top:8px;" id="curveCaption"
+               data-en="Pick Student A or Student B on the left, then click Simulate 1 Week Passing!"
+               data-te="ఎడమవైపు అంచనా ఎంచుకుని, ఒక వారం తర్వాత ఫలితాన్ని చూడండి!">
+              Pick Student A or Student B on the left, then click Simulate 1 Week Passing!
+            </p>
+          </div>
+        </div>
+
+        <!-- Step B: Baseline Exam Readiness Rating (Feeds Paired t-Test) -->
+        <div class="scale-card">
+          <div class="thermo-legend">
+            <span data-en="Step B: Baseline Exam Readiness — Right now, how confident do you feel about remembering chapters and staying calm in the exam hall? (0–10)" data-te="అడుగు B: ప్రస్తుతం చదివిన పాఠాలు గుర్తుంచుకుని పరీక్షా హాలులో ప్రశాంతంగా రాయగలననే నమ్మకం ఎంత? (0–10)">Step B: Baseline Exam Readiness — Right now, how confident do you feel about remembering chapters and staying calm in the exam hall? (0–10)</span>
+          </div>
+          <div class="thermo-legend" style="font-size:0.85rem; color:#94a3b8;">
+            <span data-en="😟 0 — Very Anxious / Blank Out" data-te="😟 0 — చాలా భయం / మర్చిపోతాను">😟 0 — Very Anxious / Blank Out</span>
+            <span data-en="10 — Calm & Exam Ready 🌟" data-te="10 — పూర్తి ధైర్యం & సన్నద్ధత 🌟">10 — Calm &amp; Exam Ready 🌟</span>
+          </div>
+          <div class="thermo-stage" id="preThermo"></div>
+          <div class="live-strip">
+            <div class="live-metrics">
+              <span><span data-en="Students Recorded:" data-te="నమోదైనవి:">Students Recorded:</span> <strong id="preCount">0</strong></span>
+              <span><span data-en="Pre Mean:" data-te="ప్రారంభ సగటు:">Pre Mean:</span> <strong id="preMean">—</strong></span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="pill-btn" onclick="undoScore('pre')">↩ Undo</button>
+              <button type="button" class="pill-btn" onclick="clearScore('pre')">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: EXAM OBSTACLE RADAR + DUNLOSKY (2013) STUDY-HABIT UPGRADE LAB -->
+    <section class="stage" id="stage-3">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 3 of 6 • Exam Barrier Poll + Dunlosky (2013) Study Utility Audit" data-te="దశ 3 / 6 • పరీక్షా అడ్డంకులు & చదువు పద్ధతుల శాస్త్రీయ విశ్లేషణ">Stage 3 of 6 • Exam Barrier Poll + Dunlosky (2013) Study Utility Audit</span>
+        <h2 class="stage-title" data-en="Map Our Biggest Exam Hurdles & Upgrade Study Habits" data-te="పరీక్షా అడ్డంకులను గుర్తించి, చదువు పద్ధతులను అప్‌గ్రేడ్ చేద్దాం">Map Our Biggest Exam Hurdles &amp; Upgrade Study Habits</h2>
+        <p class="stage-prompt" data-en="Vote on what hurts your exam performance most (left), then tap each common study habit (right) to reveal its official scientific rating from Dunlosky et al. (2013) and its 1-minute upgrade!"
+           data-te="ఎడమవైపు మీకు ఎదురయ్యే ప్రధాన పరీక్షా సమస్యపై ఓటు వేసి, కుడివైపు ఉన్న 6 చదువు పద్ధతులను నొక్కి వాటి శాస్త్రీయ ఫలితాన్ని చూడండి!">
+          Vote on what hurts your exam performance most (left), then tap each common study habit (right) to reveal its official scientific rating from Dunlosky et al. (2013) and its 1-minute upgrade!
+        </p>
+
+        <div class="split-stage">
+          <!-- Left: Exam Obstacles Radar (Chi-Square) -->
+          <div class="sub-card">
+            <h3 data-en="1. Our Class Exam Obstacle Radar (Tap Votes)" data-te="1. తరగతి పరీక్షా అడ్డంకులు (ఓట్లు వేయండి)">1. Our Class Exam Obstacle Radar (Tap Votes)</h3>
+            <p class="sub-desc" data-en="Which problem troubles you most before or during exams?" data-te="పరీక్షలకు ముందు లేదా పరీక్షా హాలులో మిమ్మల్ని ఎక్కువగా ఇబ్బంది పెట్టేది ఏమిటి?">Which problem troubles you most before or during exams?</p>
+            <div class="race-list" id="categoryList"></div>
+            <div class="live-strip">
+              <div class="live-metrics"><span><span data-en="Total Votes:" data-te="మొత్తం ఓట్లు:">Total Votes:</span> <strong id="catTotalLabel">0</strong></span></div>
+              <button type="button" class="pill-btn" onclick="resetCategories()">Reset Radar</button>
+            </div>
+          </div>
+
+          <!-- Right: Dunlosky 2013 Study Habit Upgrade Cards -->
+          <div class="sub-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+              <h3 style="margin:0;" data-en="2. Dunlosky (2013) Study Utility Lab (Tap to Audit!)" data-te="2. డన్‌లోస్కీ (2013) చదువు పద్ధతుల పరీక్ష (నొక్కి చూడండి!)">2. Dunlosky (2013) Study Utility Lab (Tap to Audit!)</h3>
+              <button type="button" class="pill-btn" style="padding:5px 11px; font-size:0.78rem;" onclick="revealAllDunlosky()">Reveal All</button>
+            </div>
+            <p class="sub-desc" data-en="Tap each habit to reveal whether cognitive science rates it LOW (Illusion), MODERATE, or HIGH Utility." data-te="ప్రతి చదువు అలవాటును నొక్కి అది తక్కువ, మధ్యస్థ లేదా అత్యధిక ప్రయోజనం ఇస్తుందో తెలుసుకోండి.">Tap each habit to reveal whether cognitive science rates it LOW (Illusion), MODERATE, or HIGH Utility.</p>
+            <div class="dunlosky-grid" id="dunloskyGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: AROUSAL REFRAME SWITCH + EXAM-HALL DECISION SPRINT -->
+    <section class="stage" id="stage-4">
+      <div class="glass-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <span class="stage-kicker" data-en="Stage 4 of 6 • Arousal Reappraisal (Jamieson) & Exam-Hall Sprint" data-te="దశ 4 / 6 • భయాన్ని శక్తిగా మార్చడం & పరీక్షా హాలు నిర్ణయాలు">Stage 4 of 6 • Arousal Reappraisal (Jamieson) &amp; Exam-Hall Sprint</span>
+            <h2 class="stage-title" data-en="Flip Exam-Hall Panic Into Fuel + 5 Real Exam Dilemmas" data-te="పరీక్షా హాలు భయాన్ని ఏకాగ్రతగా మార్చండి + 5 నిజమైన సందర్భాలు">Flip Exam-Hall Panic Into Fuel + 5 Real Exam Dilemmas</h2>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="pill-btn" style="cursor:default;"><span data-en="Mastery:" data-te="ఖచ్చితత్వం:">Mastery:</span> <strong id="simAccLive" style="color:#fde68a;">—</strong></span>
+            <button type="button" class="pill-btn" onclick="resetSimulator()">↻ Restart</button>
+          </div>
+        </div>
+
+        <!-- Mini-Lab A: Jamieson et al. (2010, 2016) Arousal Reappraisal Flippers -->
+        <p style="font-size:0.9rem; font-weight:700; color:#bae6fd; margin-bottom:8px;"
+           data-en="Warm-Up (Jamieson et al., 2010/2016 RCT): Tap all 3 exam-hall body signals to reframe Threat → Performance Fuel!"
+           data-te="ముందుగా ఈ 3 శరీర సంకేతాలను నొక్కి, భయాన్ని మెదడు శక్తిగా ఎలా మార్చుకోవాలో చూడండి!">
+          Warm-Up (Jamieson et al., 2010/2016 RCT): Tap all 3 exam-hall body signals to reframe Threat → Performance Fuel!
+        </p>
+        <div class="reframe-strip" id="reframeStrip"></div>
+
+        <!-- Mini-Lab B: 5 Exam-Hall Decision Scenarios -->
+        <div class="sim-progress"><div class="sim-progress-fill" id="simProgressFill"></div></div>
+        <div class="sim-box" id="simStageBox"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: BOARD EXAM TOOLKIT, OFFICIAL HELPLINES & POST-CHECK -->
+    <section class="stage" id="stage-5">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 5 of 6 • Exam Toolkit, Indian Helplines & Post-Check" data-te="దశ 5 / 6 • పరీక్షా నైపుణ్యాలు, హెల్ప్‌లైన్లు & ముగింపు స్థాయి">Stage 5 of 6 • Exam Toolkit, Indian Helplines &amp; Post-Check</span>
+        <h2 class="stage-title" data-en="Your 3 Evidence-Backed Exam Tools & Final Readiness Check" data-te="మీ 3 శాస్త్రీయ పరీక్షా ఆయుధాలు & సెషన్ తర్వాత ఆత్మవిశ్వాసం">Your 3 Evidence-Backed Exam Tools &amp; Final Readiness Check</h2>
+        <p class="stage-prompt" data-en="Lock in these 3 proven strategies and national exam support helplines, then record each student's updated Exam Readiness score (0–10)."
+           data-te="ఈ 3 శాస్త్రీయ పద్ధతులు & జాతీయ పరీక్షా హెల్ప్‌లైన్లను గుర్తుంచుకొని, సెషన్ తర్వాత మీ పరీక్షా ఆత్మవిశ్వాసాన్ని నమోదు చేయండి.">
+          Lock in these 3 proven strategies and national exam support helplines, then record each student's updated Exam Readiness score (0–10).
+        </p>
+
+        <div class="law-grid">
+          <div class="law-card">
+            <h4 data-en="📝 1. Blank-Sheet Recall (Testing Effect)" data-te="📝 1. బ్లాంక్-షీట్ రీకాల్ (స్వీయ పరీక్ష)">📝 1. Blank-Sheet Recall (Testing Effect)</h4>
+            <p data-en="After reading 2 pages, close the book and write/say 3 key points + 1 diagram from memory. Check only what you missed!" data-te="2 పేజీలు చదివాక పుస్తకం మూసి, గుర్తున్న 3 ముఖ్య పాయింట్లు రఫ్ పేపర్‌పై రాయండి. మర్చిపోయినవే మళ్లీ చూడండి!">After reading 2 pages, close the book and write/say 3 key points + 1 diagram from memory. Check only what you missed!</p>
+          </div>
+          <div class="law-card">
+            <h4 data-en="📅 2. 1–3–7 Spaced Revision (Cepeda 2006)" data-te="📅 2. 1–3–7 స్పేస్డ్ రివిజన్ ప్లాన్">📅 2. 1–3–7 Spaced Revision (Cepeda 2006)</h4>
+            <p data-en="Revise a new chapter on Day 1 (10m), Day 3 (5m quiz), and Day 7 (5m quiz). Mix 2 subjects per evening instead of 1 all-nighter." data-te="కొత్త పాఠాన్ని 1వ రోజు, 3వ రోజు, 7వ రోజు తక్కువ సమయం రివిజన్ చేస్తే పరీక్ష వరకు స్పష్టంగా గుర్తుంటుంది.">Revise a new chapter on Day 1 (10m), Day 3 (5m quiz), and Day 7 (5m quiz). Mix 2 subjects per evening instead of 1 all-nighter.</p>
+          </div>
+          <div class="law-card">
+            <h4 data-en="✍️ 3. 10-Min Pre-Exam Worry Dump (Science, 2011)" data-te="✍️ 3. పరీక్ష ముందు 10 నిమిషాల 'వరీ డంప్'">✍️ 3. 10-Min Pre-Exam Worry Dump (Science, 2011)</h4>
+            <p data-en="Before entering the hall (or the night before), write every exam fear onto rough paper and fold it away—freeing working memory for answers." data-te="పరీక్ష ముందు మనసులోని భయాలన్నింటినీ రఫ్ పేపర్‌పై రాసి పక్కన పెట్టండి—మెదడు తేలికపడి జవాబులు వేగంగా గుర్తుకొస్తాయి.">Before entering the hall (or the night before), write every exam fear onto rough paper and fold it away—freeing working memory for answers.</p>
+          </div>
+        </div>
+
+        <div class="helpline-bar">
+          <strong style="font-size:0.93rem; color:#fef3c7;" data-en="Official Indian Student Exam Support Helplines (Free):" data-te="భారత ప్రభుత్వ ఉచిత విద్యార్థి పరీక్షా హెల్ప్‌లైన్లు:">Official Indian Student Exam Support Helplines (Free):</strong>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span class="hl-pill">📘 8448440632 — NCERT Manodarpan</span>
+            <span class="hl-pill">🎓 1800-11-8004 — CBSE Pre-Exam Counselling</span>
+            <span class="hl-pill">🧠 14416 — Tele-MANAS (24×7)</span>
+            <span class="hl-pill">🧒 1098 — Childline</span>
+          </div>
+        </div>
+
+        <div class="scale-card">
+          <div class="thermo-legend">
+            <span data-en="Post-Session Check-Out: How ready and confident do you feel now to study smart and stay steady in the exam hall? (0–10)" data-te="సెషన్ తర్వాత పరిశీలన: ఇప్పుడు స్మార్ట్‌గా చదివి, పరీక్షా హాలులో ధైర్యంగా రాయగలననే నమ్మకం ఎంత? (0–10)">Post-Session Check-Out: How ready and confident do you feel now to study smart and stay steady in the exam hall? (0–10)</span>
+          </div>
+          <div class="thermo-stage" id="postThermo"></div>
+          <div class="live-strip">
+            <div class="live-metrics">
+              <span><span data-en="Post Responses:" data-te="నమోదైనవి:">Post Responses:</span> <strong id="postCount">0</strong></span>
+              <span><span data-en="Post Mean:" data-te="తర్వాత సగటు:">Post Mean:</span> <strong id="postMean">—</strong></span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="pill-btn" onclick="undoScore('post')">↩ Undo</button>
+              <button type="button" class="pill-btn" onclick="clearScore('post')">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <h3 style="font-size:1.1rem; font-weight:800; color:#fde68a;" data-en="Quick Classroom Feedback (Show of Hands — Tap Count)" data-te="విద్యార్థుల అభిప్రాయం (చేతులు ఎత్తి సంఖ్యను నొక్కండి)">Quick Classroom Feedback (Show of Hands — Tap Count)</h3>
+          <div class="fb-row">
+            <button type="button" class="fb-tile" onclick="tapFb('safe')"><strong data-en="📝 Will Try Blank-Sheet Active Recall" data-te="📝 బ్లాంక్-షీట్ రీకాల్ తప్పకుండా పాటిస్తాను">📝 Will Try Blank-Sheet Active Recall</strong><span class="fb-num" id="fbSafe">0</span></button>
+            <button type="button" class="fb-tile" onclick="tapFb('skill')"><strong data-en="⚡ Learned Arousal Reframe & Worry Dump" data-te="⚡ భయాన్ని శక్తిగా మార్చుకోవడం నేర్చుకున్నాను">⚡ Learned Arousal Reframe &amp; Worry Dump</strong><span class="fb-num" id="fbSkill">0</span></button>
+            <button type="button" class="fb-tile" onclick="tapFb('more')"><strong data-en="🌟 Feel Calmer About Upcoming Exams" data-te="🌟 రాబోయే పరీక్షలపై ధైర్యం పెరిగింది">🌟 Feel Calmer About Upcoming Exams</strong><span class="fb-num" id="fbMore">0</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 6: EXECUTIVE STATISTICAL REPORT -->
+    <section class="stage" id="stage-6">
+      <div class="report-paper">
+        <div class="print-only-header">
+          <h2 style="font-size:1.3rem;">MINDBRIDGE COUNSELLING LAB — EXAM READINESS &amp; MEMORY OUTCOME REPORT</h2>
+          <p id="printMetaLine" style="font-size:0.88rem; color:#334155;"></p>
+        </div>
+
+        <div class="alert-redflag" id="redFlagBox"></div>
+
+        <div class="vault-banner no-print">
+          <span>✅ Session saved automatically to this device's Session Records (Zero PII).</span>
+          <a href="../dashboard.html" id="vaultDashBtn" style="color:#166534; font-weight:800;">Open Session Records Dashboard →</a>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:10px;">
+          <div>
+            <h2 style="font-size:1.42rem; font-weight:900; color:#0f172a;">Module 07: Exam Readiness &amp; Memory Skills — Session Report</h2>
+            <p id="reportMetaBanner" style="font-size:0.9rem; color:#475569;"></p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="report-btn solid" onclick="window.print()">🖨️ Print / Save PDF</button>
+            <button type="button" class="report-btn" onclick="exportCurrentCSV()">⬇️ Download CSV</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="charts-grid">
+          <div class="chart-card"><h4>1. Pre vs. Post Exam Readiness (Mean ± 1 SD)</h4><div id="chartErrorBars"></div></div>
+          <div class="chart-card"><h4>2. Readiness Score Distribution (0–10)</h4><div id="chartHistogram"></div></div>
+          <div class="chart-card"><h4>3. Class Exam Obstacles Poll (Chi-Square χ²)</h4><div id="chartCategoryChi"></div></div>
+          <div class="chart-card"><h4>4. Exam-Hall Decision Sprint Mastery</h4><div id="chartMasteryDonut"></div></div>
+        </div>
+
+        <h3 style="font-size:1.03rem; margin-top:14px;">Table 1: Comprehensive Descriptives</h3>
+        <table class="stats-table">
+          <thead><tr><th>Variable</th><th>N</th><th>Mean (M)</th><th>Median</th><th>Mode</th><th>SD</th><th>Variance</th><th>Min–Max (Range)</th><th>IQR</th></tr></thead>
+          <tbody id="descTableBody"></tbody>
+        </table>
+
+        <h3 style="font-size:1.03rem; margin-top:14px;">Table 2: Inferential Statistics &amp; Cognitive Metrics</h3>
+        <table class="stats-table">
+          <thead><tr><th>Statistical Test / Indicator</th><th>Statistic</th><th>df</th><th>p-value</th><th>Effect Size / 95% CI</th><th>Interpretation</th></tr></thead>
+          <tbody id="infTableBody"></tbody>
+        </table>
+
+        <div class="narrative-box" id="narrativeBox"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="stage-footer no-print">
+    <div class="footer-inner">
+      <button type="button" class="nav-cta nav-prev" id="prevBtn" onclick="stepStage(-1)">← Previous</button>
+      <span id="stageStatusLabel" style="font-weight:700; color:#cbd5e1; font-size:0.93rem;">Stage 1 of 6</span>
+      <button type="button" class="nav-cta nav-next" id="nextBtn" onclick="stepStage(1)">Start Memory Duel →</button>
+    </div>
+  </footer>
+
+  <script src="../mindbridge-engine.js"></script>
+  <script>
+    if (!window.MindBridgeEngine) document.write('<script src="mindbridge-engine.js"><\/script>');
+  </script>
+  <script>
+    if (!window.location.pathname.includes("/worksheets/")) {
+      document.getElementById("backHomeLink").href = "index.html";
+      document.getElementById("dashLink").href = "dashboard.html";
+      document.getElementById("vaultDashBtn").href = "dashboard.html";
+    }
+
+    let lang = "en";
+    let currentStage = 1;
+    let cohort = "Boys";
+    let preScores = [];
+    let postScores = [];
+    let feedback = { safe: 0, skill: 0, more: 0 };
+    let currentSessionId = null;
+
+    // Stage 2: Roediger & Karpicke (2006) Memory Duel State
+    let classDuelGuess = null; // "A" or "B"
+    let duelRevealed = false;
+
+    // Stage 3A: Exam Obstacles Radar (Chi-Square)
+    const examObstacles = [
+      { key: "blank",   icon: "😶", en: "Blanking Out in the Exam Hall", te: "పరీక్షా హాలులో ఒక్కసారిగా మర్చిపోవడం", desc_en: "Knew it at night, mind goes blank seeing the paper", desc_te: "రాత్రి గుర్తున్నది పరీక్షా హాలులో గుర్తుకు రాకపోవడం", count: 0, color: "#dc2626" },
+      { key: "forget",  icon: "📉", en: "Forgetting Chapters After Days", te: "కొన్ని రోజులకే చదివిన పాఠాలు మర్చిపోవడం", desc_en: "Forgetting old chapters while studying new ones", desc_te: "కొత్తవి చదువుతుంటే పాతవి మర్చిపోవడం", count: 0, color: "#d97706" },
+      { key: "marks",   icon: "🎯", en: "Fear of Marks & Expectations", te: "మార్కులు & ఇతరుల అంచనాల భయం", desc_en: "Worrying about disappointing parents or teachers", desc_te: "తల్లిదండ్రులు లేదా టీచర్లు ఏమంటారో అన్న భయం", count: 0, color: "#7c3aed" },
+      { key: "time",    icon: "⏱️", en: "Running Out of Time Writing", te: "సమయం సరిపోక జవాబులు వదిలేయడం", desc_en: "Spending too long on one hard question", desc_te: "ఒక కష్టమైన ప్రశ్న దగ్గరే సమయం వృథా అవ్వడం", count: 0, color: "#0284c7" },
+      { key: "procrast",icon: "📚", en: "Delaying Tough Subjects (Maths/Sci)", te: "కష్టమైన సబ్జెక్టులను వాయిదా వేయడం", desc_en: "Putting off difficult chapters until the last week", desc_te: "చివరి వారం వరకు కష్టమైన పాఠాలను వాయిదా వేయడం", count: 0, color: "#059669" }
+    ];
+
+    // Stage 3B: Dunlosky et al. (2013) Study Utility Cards
+    const dunloskyCards = [
+      { id: "d_reread", tier: "low", revealed: false, pill: "LOW UTILITY", en: "Passive Rereading (5× in a row)", te: "వరుసగా 5 సార్లు చదువుతూ పోవడం", detail_en: "Creates an 'Illusion of Competence'—feels familiar, yet drops to ~40% recall in 1 week. Upgrade: Close the book after 1 read and recall 3 points aloud!", detail_te: "బాగా వచ్చినట్లు భ్రమ కలిగిస్తుంది కానీ త్వరగా మర్చిపోతాం. మార్పు: ఒకసారి చదివి పుస్తకం మూసి 3 పాయింట్లు గుర్తుకు తెచ్చుకోండి!" },
+      { id: "d_high",   tier: "low", revealed: false, pill: "LOW UTILITY", en: "Highlighting Whole Paragraphs", te: "పేజీల కొద్దీ అండర్‌లైన్ / హైలైట్ చేయడం", detail_en: "Dunlosky (2013) rated highlighting Low Utility—it can even hurt inference questions. Upgrade: Write 1 margin question per paragraph instead!", detail_te: "పేరా మొత్తం అండర్‌లైన్ చేస్తే గుర్తుండదు. మార్పు: పక్కన ఒక చిన్న ప్రశ్న రాసి తర్వాత జవాబు చెప్పండి!" },
+      { id: "d_test",   tier: "high", revealed: false, pill: "HIGH UTILITY ★", en: "Practice Testing (Active Recall)", te: "స్వీయ పరీక్ష (యాక్టివ్ రీకాల్)", detail_en: "Top-rated! Pulling answers out of memory strengthens neural pathways (61% vs 40% at 1 week). Try Blank-Sheet Recall or past board papers!", detail_te: "అత్యుత్తమ పద్ధతి! పుస్తకం మూసి గుర్తుకు తెచ్చుకోవడం వల్ల మెదడులో జ్ఞాపకశక్తి రెట్టింపు బలపడుతుంది!" },
+      { id: "d_space",  tier: "high", revealed: false, pill: "HIGH UTILITY ★", en: "Distributed (Spaced) Practice", te: "స్పేస్డ్ రివిజన్ (1–3–7 రోజులు)", detail_en: "Top-rated across 317 experiments (Cepeda 2006)! 3×20 mins across Day 1, 3 & 7 beats a single 2-hour cram session every time.", detail_te: "317 ప్రయోగాల్లో నిరూపితమైనది! ఒకే రోజు 2 గంటలు బట్టీ పట్టడం కంటే 1, 3, 7 రోజుల్లో కొద్దిసేపు రివిజన్ చేయడం ఎంతో మెరుగు." },
+      { id: "d_inter",  tier: "mod", revealed: false, pill: "MODERATE UTILITY", en: "Interleaving (Mixing Problem Types)", te: "సమస్యలను కలిపి ప్రాక్టీస్ చేయడం", detail_en: "Rated Moderate—especially powerful for Maths & Physics! Mixing Chapter 2 & 5 problems trains your brain to choose the right formula.", detail_te: "మ్యాథ్స్ & సైన్స్‌కు అద్భుతం! వేర్వేరు చాప్టర్ల లెక్కలను కలిపి సాధన చేస్తే సరైన ఫార్ములా గుర్తుపట్టే శక్తి పెరుగుతుంది." },
+      { id: "d_self",   tier: "mod", revealed: false, pill: "MODERATE UTILITY", en: "Self-Explanation ('Why Is This True?')", te: "స్వీయ వివరణ ('ఇది ఎందుకు ఇలా జరిగింది?')", detail_en: "Explaining a concept aloud in simple Telugu/English (as if teaching a Class 6 junior) exposes hidden gaps immediately.", detail_te: "చదివిన పాఠాన్ని మీ మాటల్లో (చిన్న పిల్లలకు చెప్పినట్లు) వివరించుకుంటే అర్థం కాని భాగాలు వెంటనే తెలిసిపోతాయి." }
+    ];
+
+    // Stage 4A: Jamieson et al. (2010/2016) Arousal Reappraisal Cards
+    const reframeItems = [
+      { id: "rf1", flipped: false, threat_en: "💓 'My heart is racing — I'm panicking!'", threat_te: "💓 'గుండె వేగంగా కొట్టుకుంటోంది — నేను భయపడిపోతున్నా!'", fuel_en: "⚡ 'My heart is pumping fresh oxygen to my brain to sharpen focus!'", fuel_te: "⚡ 'నా మెదడు చురుగ్గా ఆలోచించడానికి గుండె అదనపు ఆక్సిజన్ పంపుతోంది!'" },
+      { id: "rf2", flipped: false, threat_en: "🦋 'Knots in my stomach — I'll forget everything!'", threat_te: "🦋 'కడుపులో తిప్పుతోంది — అంతా మర్చిపోతానేమో!'", fuel_en: "⚡ 'My body is shifting into alert performance mode — just like an athlete at the start line!'", fuel_te: "⚡ 'పరుగు పందెం ముందు ఆటగాడిలా నా శరీరం పూర్తి అప్రమత్తతలోకి వస్తోంది!'" },
+      { id: "rf3", flipped: false, threat_en: "✋ 'My palms feel sweaty — I can't do this!'", threat_te: "✋ 'అరచేతులు చెమట పడుతున్నాయి — నా వల్ల కాదు!'", fuel_en: "⚡ 'My energy is high because this exam matters to me. 3 slow breaths, then Question 1!'", fuel_te: "⚡ 'ఈ పరీక్ష నాకు ముఖ్యం కాబట్టే ఉత్సాహం ఎక్కువగా ఉంది. 3 సార్లు ప్రశాంతంగా శ్వాస తీసుకుని ప్రారంభిస్తాను!'" }
+    ];
+
+    // Stage 4B: 5 Real Indian Exam-Hall Scenarios
+    const simScenarios = [
+      {
+        id: "e1",
+        tag_en: "Scenario 1 of 5 • Question 1 Blank-Out",
+        tag_te: "సందర్భం 1 / 5 • మొదటి ప్రశ్న చూసి బ్లాంక్ అవ్వడం",
+        ctx_en: "Working Memory Unblocking (Putwain & von der Embse):",
+        ctx_te: "పరీక్షా హాలులో బ్లాంక్ అవుట్ నివారణ:",
+        text_en: "You open your Board question paper and Question 1 looks completely unfamiliar. Your mind goes blank and your hands freeze.",
+        text_te: "బోర్డు ప్రశ్నపత్రం తెరవగానే 1వ ప్రశ్న అసలు అర్థం కాలేదు. ఒక్కసారిగా మనసు ఖాళీ అయిపోయి, చేతులు ఆగిపోయాయి.",
+        options: [
+          { isSafe: true, en: "Take 2 slow breaths, circle Q1 for later, and immediately answer 2 easy questions you know well to warm up recall.", te: "2 సార్లు నెమ్మదిగా శ్వాస తీసుకుని, Q1 ను పక్కన పెట్టి, ముందుగా బాగా తెలిసిన 2 సులభ ప్రశ్నలు రాసి ఆత్మవిశ్వాసం తెచ్చుకోవడం.", ifthen_en: "IF I blank out on a tough question, THEN I skip it for 10 mins, score easy marks first, and return calm.", ifthen_te: "కష్టమైన ప్రశ్న వద్ద బ్లాంక్ అయితే, దాన్ని 10 నిమిషాలు పక్కన పెట్టి సులభ ప్రశ్నలతో మొదలుపెడతాను.", fb_en: "Brilliant! Starting with familiar questions activates associative memory networks and calms the amygdala—often Q1 comes right back 10 mins later!", fb_te: "అద్భుతం! తెలిసిన ప్రశ్నలతో మొదలుపెట్టడం వల్ల మెదడు ప్రశాంతపడి, మర్చిపోయినవి కూడా త్వరగా గుర్తుకొస్తాయి!" },
+          { isSafe: false, en: "Keep staring at Question 1 for 15 minutes trying to force your brain to remember it.", te: "ఎలాగైనా గుర్తుకు తెచ్చుకోవాలని 15 నిమిషాలు Q1 వైపే చూస్తూ కూర్చోవడం.", ifthen_en: "", ifthen_te: "", fb_en: "Staring fuels panic hormones that block retrieval AND steals time from questions you already know.", fb_te: "ఒకే ప్రశ్న వద్ద ఆగిపోతే భయం పెరిగి, తెలిసిన ప్రశ్నలకు కూడా సమయం సరిపోదు." },
+          { isSafe: false, en: "Think 'I failed the whole paper' and rush through the rest without reading properly.", te: "'నేను ఫెయిల్ అయిపోయాను' అని కంగారుపడి మిగతా ప్రశ్నలు సరిగ్గా చదవకుండా రాయడం.", ifthen_en: "", ifthen_te: "", fb_en: "Catastrophizing turns a 3-mark tough question into a 30-mark careless error spiral.", fb_te: "ఒక 3 మార్కుల ప్రశ్న కోసం కంగారుపడితే, తెలిసిన 30 మార్కులు కూడా నష్టపోతాం." }
+        ]
+      },
+      {
+        id: "e2",
+        tag_en: "Scenario 2 of 5 • 11:30 PM Night Before the Exam",
+        tag_te: "సందర్భం 2 / 5 • పరీక్ష ముందు రాత్రి 11:30",
+        ctx_en: "Sleep & Memory Consolidation Science:",
+        ctx_te: "నిద్ర & జ్ఞాపకశక్తి స్థిరీకరణ:",
+        text_en: "It's 11:30 PM before your Science exam. You finished 85% of the syllabus, and a hostel friend says: 'Let's drink tea and stay awake till 3 AM to cram the last 2 chapters!'",
+        text_te: "సైన్స్ పరీక్ష ముందు రాత్రి 11:30 అయింది. 85% సిలబస్ పూర్తయింది. హాస్టల్ స్నేహితుడు 'తెల్లవారుజామున 3 దాకా మేల్కొని మిగతా 2 పాఠాలు బట్టీ పడదాం!' అంటున్నాడు.",
+        options: [
+          { isSafe: true, en: "Do a 10-min Worry Dump on rough paper, review 1 quick summary sheet, and sleep 7.5–8 hrs so your brain locks in the 85% you learned!", te: "10 నిమిషాల వరీ డంప్ చేసి, 7.5–8 గంటలు హాయిగా నిద్రపోవడం—అప్పుడే చదివిన 85% మెదడులో స్థిరపడుతుంది!", ifthen_en: "IF it is past 10:30 PM before an exam, THEN I protect my sleep so my brain consolidates everything I already learned.", ifthen_te: "పరీక్ష ముందు రాత్రి 10:30 తర్వాత నిద్రకు ప్రాధాన్యత ఇచ్చి, చదివినదంతా మెదడులో స్థిరపడేలా చూసుకుంటాను.", fb_en: "Spot on! Slow-wave sleep replays and saves memories into long-term storage. All-nighters destroy recall of the 85% you already mastered!", fb_te: "సరైన నిర్ణయం! గాఢ నిద్రలోనే చదివినవి మెదడులో శాశ్వతంగా సేవ్ అవుతాయి. నిద్ర మానేస్తే తెలిసిన 85% కూడా మర్చిపోతాం!" },
+          { isSafe: false, en: "Pull the all-nighter till 3 AM so you don't leave a single page untouched.", te: "ఒక్క పేజీ కూడా వదలకుండా రాత్రి 3 గంటల వరకు మేల్కొని చదవడం.", ifthen_en: "", ifthen_te: "", fb_en: "Sleep deprivation impairs prefrontal working memory—causing silly calculation errors and blank-outs in the hall.", fb_te: "నిద్ర లేకపోతే పరీక్షా హాలులో చిన్న చిన్న తప్పులు & బ్లాంక్ అవుట్ అయ్యే ప్రమాదం చాలా ఎక్కువ." },
+          { isSafe: false, en: "Lie awake scrolling exam tips videos on YouTube till 2 AM.", te: "రాత్రి 2 గంటల వరకు యూట్యూబ్‌లో 'ఇంపార్టెంట్ క్వశ్చన్స్' వీడియోలు చూస్తూ ఉండటం.", ifthen_en: "", ifthen_te: "", fb_en: "Late-night screens suppress melatonin and spike anxiety without building recall.", fb_te: "రాత్రిపూట స్క్రీన్ చూస్తే నిద్ర చెడిపోయి ఆందోళన ఇంకా పెరుగుతుంది." }
+        ]
+      },
+      {
+        id: "e3",
+        tag_en: "Scenario 3 of 5 • 10 Minutes Outside the Exam Hall",
+        tag_te: "సందర్భం 3 / 5 • పరీక్షా హాలు బయట 10 నిమిషాల ముందు",
+        ctx_en: "Stress Contagion & Expressive Offloading (Ramirez & Beilock, 2011):",
+        ctx_te: "ఆందోళన వ్యాప్తి నుండి రక్షణ:",
+        text_en: "Ten minutes before the bell, a noisy group outside the hall is shouting: 'Did you memorize that 5-mark derivation on page 214?! It's definitely coming!' Your heart starts pounding.",
+        text_te: "బెల్ కొట్టడానికి 10 నిమిషాల ముందు కొందరు బయట 'పేజీ 214 లోని ఆ 5 మార్కుల ప్రశ్న ఖచ్చితంగా వస్తుందట, చదివావా?!' అని అరుస్తున్నారు.",
+        options: [
+          { isSafe: true, en: "Step away from the panic huddle, reframe your fast heartbeat as 'alert fuel', and take 3 quiet breaths.", te: "ఆ కంగారు గుంపుకు దూరంగా నిలబడి, గుండె వేగాన్ని 'చురుకైన శక్తి'గా భావిస్తూ 3 సార్లు ప్రశాంతంగా శ్వాస తీసుకోవడం.", ifthen_en: "IF classmates panic outside the exam hall, THEN I step 10 feet away, breathe calmly, and trust my preparation.", ifthen_te: "పరీక్షా హాలు బయట ఇతరులు కంగారు పెడుతుంటే, 10 అడుగులు దూరంగా నిలబడి నా ప్రశాంతతను కాపాడుకుంటాను.", fb_en: "Smart move! Panic is socially contagious, and last-minute frantic cramming interferes with organized memory.", fb_te: "చాలా తెలివైన నిర్ణయం! చివరి నిమిషపు కంగారు మనసులోని జ్ఞాపకాలను గందరగోళం చేస్తుంది." },
+          { isSafe: false, en: "Frantically flip through page 214 trying to memorize a brand-new topic in 3 minutes.", te: "కంగారుగా పుస్తకం తిప్పి 3 నిమిషాల్లో కొత్త టాపిక్ బట్టీ పట్టడానికి ప్రయత్నించడం.", ifthen_en: "", ifthen_te: "", fb_en: "Trying to stuff brand-new material 3 minutes before the bell triggers working-memory overload.", fb_te: "చివరి 3 నిమిషాల్లో కొత్తవి బట్టీ పట్టడం వల్ల ఉన్న ఏకాగ్రత కూడా దెబ్బతింటుంది." },
+          { isSafe: false, en: "Join the group and start comparing how many chapters everyone else finished.", te: "ఆ గుంపులో చేరి ఎవరు ఎన్ని పాఠాలు చదివారో పోల్చుకోవడం.", ifthen_en: "", ifthen_te: "", fb_en: "Pre-exam comparison spikes threat appraisal right before you need peak focus.", fb_te: "పరీక్ష ముందు పోలికలు ఆత్మవిశ్వాసాన్ని దెబ్బతీస్తాయి." }
+        ]
+      },
+      {
+        id: "e4",
+        tag_en: "Scenario 4 of 5 • Stuck Halfway on a 5-Mark Maths/Science Problem",
+        tag_te: "సందర్భం 4 / 5 • 5 మార్కుల లెక్క/సైన్స్ ప్రశ్న మధ్యలో ఆగిపోవడం",
+        ctx_en: "Step-Marking & Retrieval Cueing Strategy:",
+        ctx_te: "స్టెప్-మార్కింగ్ & జ్ఞాపకశక్తి సంకేతాలు:",
+        text_en: "You remember the formula and given values for a 5-mark Maths/Physics problem, but you forgot the final calculation step.",
+        text_te: "5 మార్కుల మ్యాథ్స్/ఫిజిక్స్ ప్రశ్నకు ఫార్ములా & ఇచ్చిన విలువలు తెలుసు, కానీ చివరి స్టెప్ మర్చిపోయారు.",
+        options: [
+          { isSafe: true, en: "Write the Given Data, Formula, Diagram/Units, and every step you know clearly—securing step marks and often triggering recall of the last step!", te: "ఇచ్చిన వివరాలు, ఫార్ములా, బొమ్మ & తెలిసిన స్టెప్స్ అన్నీ స్పష్టంగా రాయడం—స్టెప్ మార్కులు రావడంతో పాటు చివరి స్టెప్ కూడా గుర్తుకొచ్చే అవకాశం ఉంది!", ifthen_en: "IF I forget the final step, THEN I always write Given Data + Formula + Diagram clearly for step marks.", ifthen_te: "చివరి స్టెప్ మర్చిపోయినా, తెలిసిన ఫార్ములా & స్టెప్స్ స్పష్టంగా రాసి స్టెప్ మార్కులు పొందుతాను.", fb_en: "CBSE and Indian State Boards award generous step-marking! Plus writing the formula acts as a retrieval cue for the next step.", fb_te: "CBSE & స్టేట్ బోర్డుల్లో స్టెప్ మార్కులు ఉంటాయి! ఫార్ములా రాయడం వల్లే తర్వాతి స్టెప్ గుర్తుకొచ్చే అవకాశం పెరుగుతుంది." },
+          { isSafe: false, en: "Leave the entire 5-mark question completely blank because you aren't 100% sure of the final answer.", te: "చివరి జవాబు తెలియదు కదా అని 5 మార్కుల ప్రశ్న మొత్తం ఖాళీగా వదిలేయడం.", ifthen_en: "", ifthen_te: "", fb_en: "Perfectionism costs easy step marks—partial knowledge written cleanly earns 2 to 3.5 out of 5 marks!", fb_te: "ఖాళీగా వదిలేస్తే సున్నా వస్తుంది—తెలిసిన స్టెప్స్ రాస్తే 2–3.5 మార్కులు సులభంగా పొందవచ్చు!" },
+          { isSafe: false, en: "Scratch out everything angrily and waste 10 minutes redoing it from scratch.", te: "కోపంతో రాసినదంతా కొట్టేసి 10 నిమిషాలు వృథా చేయడం.", ifthen_en: "", ifthen_te: "", fb_en: "Keep neat work intact; move on and revisit with fresh eyes during the last 10 minutes of revision.", fb_te: "రాసినది కొట్టేయకుండా ముందుకు సాగి, చివరి 10 నిమిషాల్లో మళ్లీ పరిశీలించండి." }
+        ]
+      },
+      {
+        id: "e5",
+        tag_en: "Scenario 5 of 5 • 14 Days Left & 10 Chapters to Revise",
+        tag_te: "సందర్భం 5 / 5 • పరీక్షలకు 14 రోజులే ఉన్నాయి — 10 పాఠాల రివిజన్",
+        ctx_en: "Distributed Practice & Interleaving (Cepeda 2006; Dunlosky 2013):",
+        ctx_te: "స్పేస్డ్ రివిజన్ & ఇంటర్‌లీవింగ్:",
+        text_en: "Board exams start in 2 weeks and you have 10 chapters across Maths, Science, and Social to revise. How do you plan your evening study hours?",
+        text_te: "2 వారాల్లో పరీక్షలు ఉన్నాయి. మ్యాథ్స్, సైన్స్, సోషల్‌లో 10 పాఠాలు రివిజన్ చేయాలి. సాయంత్రం చదువును ఎలా ప్లాన్ చేస్తారు?",
+        options: [
+          { isSafe: true, en: "Use 35-min Active Recall blocks (Blank-Sheet + Past Questions) mixing 2 subjects per evening, revisiting tough chapters on Days 1, 3, and 7.", te: "ప్రతి సాయంత్రం 2 సబ్జెక్టులను కలిపి 35 నిమిషాల బ్లాంక్-షీట్ రీకాల్ & పాత ప్రశ్నపత్రాల సాధన చేసి, 1–3–7 రోజుల్లో రివిజన్ చేయడం.", ifthen_en: "IF exams are 2 weeks away, THEN I run 1–3–7 Spaced Active Recall blocks across mixed subjects.", ifthen_te: "పరీక్షలకు 2 వారాల ముందు 1–3–7 స్పేస్డ్ యాక్టివ్ రీకాల్ పద్ధతిలో రివిజన్ చేస్తాను.", fb_en: "Gold-standard cognitive science! Combining Spaced Practice + Active Recall + Interleaving delivers maximum exam retention with less burnout.", fb_te: "ఇదే అత్యుత్తమ శాస్త్రీయ పద్ధతి! తక్కువ ఒత్తిడితో అత్యధిక మార్కులు సాధించడానికి ఇది తోడ్పడుతుంది." },
+          { isSafe: false, en: "Spend 4 full days rereading only Social Studies from Page 1 before touching Maths.", te: "మ్యాథ్స్ ముట్టుకోకుండా 4 రోజుల పాటు కేవలం సోషల్ పుస్తకాన్నే మళ్లీ మళ్లీ చదవడం.", ifthen_en: "", ifthen_te: "", fb_en: "Massed passive reading causes rapid forgetting of early subjects and increases Maths procrastination.", fb_te: "ఒకే సబ్జెక్టును రోజుల తరబడి చదువుతూ పోతే మిగతా సబ్జెక్టులపై భయం పెరుగుతుంది." },
+          { isSafe: false, en: "Copy out neat colour-coded notes of the entire textbook word-for-word.", te: "టెక్స్ట్‌బుక్ మొత్తాన్ని రంగుల పెన్నులతో యథాతథంగా నోట్‌బుక్‌లో కాపీ చేయడం.", ifthen_en: "", ifthen_te: "", fb_en: "Copying word-for-word feels busy but bypasses active memory retrieval—test yourself instead!", fb_te: "చూసి రాయడం వల్ల సమయం వృథా అవుతుంది తప్ప జ్ఞాపకశక్తి పెరగదు—చూడకుండా రాసి పరీక్షించుకోండి!" }
+        ]
+      }
+    ];
+
+    let simIndex = 0;
+    let simResults = [];
+    let simTriedWrongOnCurrent = false;
+
+    // -------------------------------------------------------------------------
+    // FULLSCREEN, LANGUAGE & NAVIGATION
+    // -------------------------------------------------------------------------
+    function togglePageFullscreen() {
+      const doc = document, el = doc.documentElement;
+      const fsEl = doc.fullscreenElement || doc.webkitFullscreenElement || doc.msFullscreenElement;
+      const isF11 = !fsEl && (window.innerHeight >= screen.height - 2 && window.innerWidth >= screen.width - 2);
+      if (isF11) { alert("You are in browser F11 Full Screen. Press F11 or Esc to exit."); return; }
+      if (!fsEl) {
+        const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+        if (req) Promise.resolve(req.call(el)).catch(() => alert("Press F11 on your keyboard to enter Full Screen."));
+        else alert("Press F11 on your keyboard to enter Full Screen.");
+      } else {
+        const exit = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+        if (exit) Promise.resolve(exit.call(doc)).catch(() => {});
+      }
+    }
+    function syncFullscreenButton() {
+      const btn = document.getElementById("fsBtn"); if (!btn) return;
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+      btn.classList.toggle("lang-active", isFs);
+      const span = btn.querySelector("span");
+      if (span) {
+        span.setAttribute("data-en", isFs ? "Exit Full Screen" : "Full Screen");
+        span.setAttribute("data-te", isFs ? "ఫుల్ స్క్రీన్ మూసివేయి" : "ఫుల్ స్క్రీన్");
+        span.textContent = lang === "en" ? (isFs ? "Exit Full Screen" : "Full Screen") : (isFs ? "ఫుల్ స్క్రీన్ మూసివేయి" : "ఫుల్ స్క్రీన్");
+      }
+    }
+    document.addEventListener("fullscreenchange", syncFullscreenButton);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenButton);
+
+    function toggleGuide() { document.getElementById("guideDrawer").classList.toggle("open"); }
+
+    function toggleLanguage() {
+      lang = lang === "en" ? "te" : "en";
+      document.getElementById("langBtn").classList.toggle("lang-active", lang === "te");
+      document.querySelectorAll("[data-en]").forEach(el => el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-te"));
+      renderMemoryDuelSVG();
+      if (duelRevealed) updateDuelHeadline();
+      renderCategories();
+      renderDunlosky();
+      renderReframes();
+      renderSimulator();
+    }
+
+    function setCohort(c) {
+      cohort = c;
+      ["Boys", "Girls", "Mixed"].forEach(k => document.getElementById("btn" + k).classList.toggle("active", k === c));
+    }
+
+    function goStage(n) {
+      if (n < 1 || n > 6) return;
+      if (n === 6) { declareAndOpenReport(); return; }
+      currentStage = n;
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      document.getElementById("stage-" + n).classList.add("active");
+      for (let i = 1; i <= 6; i++) {
+        const tab = document.getElementById("tab-" + i);
+        tab.classList.toggle("active", i === n);
+        tab.classList.toggle("done", i < n);
+      }
+      document.getElementById("prevBtn").style.visibility = n === 1 ? "hidden" : "visible";
+      const nextBtn = document.getElementById("nextBtn");
+      const topNext = document.getElementById("topNextBtn");
+      const label = (n === 1)
+        ? (lang === "en" ? "Start Memory Duel →" : "ప్రారంభించండి →")
+        : (n === 5)
+          ? (lang === "en" ? "📊 Finish & Declare Results →" : "📊 ఫలితాలను ప్రకటించండి →")
+          : (lang === "en" ? "Next Stage →" : "తదుపరి దశ →");
+      nextBtn.style.visibility = "visible";
+      nextBtn.textContent = label;
+      if (topNext) { topNext.style.display = "inline-flex"; topNext.textContent = label; }
+      document.getElementById("stageStatusLabel").textContent = `Stage ${n} of 6`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stepStage(d) {
+      if (currentStage === 5 && d === 1) { declareAndOpenReport(); return; }
+      if (currentStage === 6 && d === -1) { goStage(5); return; }
+      goStage(currentStage + d);
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 2: ROEDIGER & KARPICKE (2006) 1-WEEK MEMORY DUEL SVG
+    // -------------------------------------------------------------------------
+    function pickFighter(which) {
+      classDuelGuess = which;
+      document.getElementById("pickA").classList.toggle("picked-a", which === "A");
+      document.getElementById("pickB").classList.toggle("picked-b", which === "B");
+    }
+
+    function updateDuelHeadline() {
+      const h = document.getElementById("duelVerdictHead");
+      if (classDuelGuess === "B") {
+        h.textContent = lang === "en" ? "🎯 Spot On! Student B (Active Self-Tester) Wins Big After 1 Week!" : "🎯 అద్భుతమైన అంచనా! 1 వారం తర్వాత విద్యార్థి B (యాక్టివ్ రీకాల్) ఘన విజయం సాధిస్తాడు!";
+      } else {
+        h.textContent = lang === "en" ? "😲 Plot Twist! Student B Beats the 14× Rereader by 61% vs. 40% After 1 Week!" : "😲 ఆశ్చర్యకరమైన నిజం! 14 సార్లు చదివిన A (40%) కంటే స్వీయ పరీక్ష చేసిన B (61%) ఎంతో ముందంజలో ఉంటాడు!";
+      }
+    }
+
+    function runMemoryDuel() {
+      duelRevealed = true;
+      updateDuelHeadline();
+      document.getElementById("duelRevealBox").classList.add("show");
+      document.getElementById("curveCaption").textContent = lang === "en"
+        ? "Data: Roediger & Karpicke (2006, Psychological Science, Exp. 2) — Testing prevents forgetting!"
+        : "ఆధారం: రోడిగర్ & కార్పికే (2006) — స్వీయ పరీక్ష మతిమరుపును సగానికి తగ్గిస్తుంది!";
+      renderMemoryDuelSVG();
+    }
+
+    function resetMemoryDuel() {
+      classDuelGuess = null;
+      duelRevealed = false;
+      document.getElementById("pickA").classList.remove("picked-a");
+      document.getElementById("pickB").classList.remove("picked-b");
+      document.getElementById("duelRevealBox").classList.remove("show");
+      renderMemoryDuelSVG();
+    }
+
+    function renderMemoryDuelSVG() {
+      const wrap = document.getElementById("duelSvgWrap");
+      // Y-axis: 100% -> y=25, 0% -> y=195 (height=170)
+      const toY = pct => 195 - (pct / 100) * 170;
+      // Immediate (5 min): Rereader SSSS = 83%, Tester STTT = 71%
+      // 1 Week Later:      Rereader SSSS = 40%, Tester STTT = 61%
+      const yA0 = toY(83), yB0 = toY(71);
+      const yA1 = toY(40), yB1 = toY(61);
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 360 230" width="100%" height="225" aria-label="1-Week Memory Retention Duel">
+          <!-- Grid -->
+          <line x1="48" y1="195" x2="330" y2="195" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="48" y1="25" x2="48" y2="195" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="48" y1="${toY(50)}" x2="330" y2="${toY(50)}" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4"/>
+          <text x="12" y="30" font-size="10" fill="#94a3b8">100%</text>
+          <text x="18" y="${toY(50)+4}" font-size="10" fill="#94a3b8">50%</text>
+          <text x="24" y="198" font-size="10" fill="#94a3b8">0%</text>
+
+          <!-- X Labels -->
+          <text x="95" y="214" text-anchor="middle" font-size="11" font-weight="700" fill="#cbd5e1">5 Mins After Study</text>
+          <text x="280" y="214" text-anchor="middle" font-size="11" font-weight="800" fill="#fde68a">1 Week Later (Exam Day)</text>
+
+          <!-- Start Points (Always Visible) -->
+          <circle cx="95" cy="${yA0}" r="7" fill="#f87171"/>
+          <text x="95" y="${yA0 - 11}" text-anchor="middle" font-size="11" font-weight="900" fill="#fca5a5">A: 83%</text>
+
+          <circle cx="95" cy="${yB0}" r="7" fill="#34d399"/>
+          <text x="95" y="${yB0 + 18}" text-anchor="middle" font-size="11" font-weight="900" fill="#6ee7b7">B: 71%</text>
+
+          ${duelRevealed ? `
+            <!-- Student A Plunge Line (14x Rereading) -->
+            <path d="M95,${yA0} Q190,${yA0 + 55} 280,${yA1}" fill="none" stroke="#f87171" stroke-width="4" stroke-dasharray="6 4"/>
+            <circle cx="280" cy="${yA1}" r="8" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+            <text x="280" y="${yA1 + 21}" text-anchor="middle" font-size="12" font-weight="900" fill="#fca5a5">A: 40% (Forgot 52%!)</text>
+
+            <!-- Student B Steady Line (Active Self-Testing) -->
+            <path d="M95,${yB0} Q190,${yB0 + 10} 280,${yB1}" fill="none" stroke="#34d399" stroke-width="4.5"/>
+            <circle cx="280" cy="${yB1}" r="8" fill="#10b981" stroke="#fff" stroke-width="2"/>
+            <text x="280" y="${yB1 - 13}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#6ee7b7">🏆 B: 61% Retained!</text>
+          ` : `
+            <rect x="200" y="75" width="136" height="62" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-dasharray="4 4"/>
+            <text x="268" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#fde68a">1-Week Result Hidden</text>
+            <text x="268" y="120" text-anchor="middle" font-size="10" fill="#cbd5e1">Click Simulate →</text>
+          `}
+        </svg>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // THERMOMETER (0-10)
+    // -------------------------------------------------------------------------
+    function scoreColor(i) { return i <= 3 ? "#f87171" : (i <= 6 ? "#fbbf24" : "#34d399"); }
+    function renderThermo(phase) {
+      const container = document.getElementById(phase === "pre" ? "preThermo" : "postThermo");
+      const arr = phase === "pre" ? preScores : postScores;
+      const counts = Array(11).fill(0);
+      arr.forEach(v => counts[v]++);
+      const maxC = Math.max(1, ...counts);
+      container.innerHTML = "";
+      for (let i = 0; i <= 10; i++) {
+        const col = document.createElement("div");
+        col.className = "thermo-col";
+        const pct = counts[i] ? Math.max(14, Math.round((counts[i] / maxC) * 100)) : 0;
+        const color = scoreColor(i);
+        col.innerHTML = `
+          <div class="col-count" style="background:${counts[i] ? color : 'rgba(255,255,255,0.14)'}; color:${counts[i] ? '#0f172a' : '#fff'};">${counts[i]}</div>
+          <div class="bar-track"><div class="bar-fill" style="height:${pct}%; background:${color};"></div></div>
+          <div class="col-num" style="color:${color}">${i}</div>
+        `;
+        col.onclick = () => {
+          arr.push(i);
+          renderThermo(phase);
+          const cEl = container.children[i];
+          if (cEl) {
+            const p = document.createElement("span"); p.className = "pop-plus"; p.textContent = "+1";
+            cEl.appendChild(p); setTimeout(() => p.remove(), 650);
+          }
+        };
+        container.appendChild(col);
+      }
+      const d = MindBridgeEngine.descriptives(arr);
+      document.getElementById(phase === "pre" ? "preCount" : "postCount").textContent = d.n;
+      document.getElementById(phase === "pre" ? "preMean" : "postMean").textContent = d.n ? d.mean.toFixed(2) + " / 10" : "—";
+    }
+    function undoScore(p) { const a = p === "pre" ? preScores : postScores; if (a.length) a.pop(); renderThermo(p); }
+    function clearScore(p) { if (p === "pre") preScores = []; else postScores = []; renderThermo(p); }
+
+    // -------------------------------------------------------------------------
+    // STAGE 3: EXAM OBSTACLES RADAR + DUNLOSKY LAB
+    // -------------------------------------------------------------------------
+    function renderCategories() {
+      const list = document.getElementById("categoryList");
+      const total = examObstacles.reduce((s, c) => s + c.count, 0);
+      const maxC = Math.max(1, ...examObstacles.map(c => c.count));
+      list.innerHTML = "";
+      examObstacles.forEach(c => {
+        const pct = total ? Math.round((c.count / total) * 100) : 0;
+        const w = c.count ? Math.round((c.count / maxC) * 100) : 0;
+        const el = document.createElement("div");
+        el.className = "race-card";
+        el.onclick = () => { c.count++; renderCategories(); };
+        el.innerHTML = `
+          <div class="race-bg" style="width:${w}%; background:${c.color};"></div>
+          <div class="race-info">
+            <strong>${c.icon} ${lang === "en" ? c.en : c.te}</strong>
+            <span>${lang === "en" ? c.desc_en : c.desc_te} ${total ? `• ${pct}%` : ""}</span>
+          </div>
+          <div class="race-badge" style="background:${c.color}">${c.count}</div>
+        `;
+        list.appendChild(el);
+      });
+      document.getElementById("catTotalLabel").textContent = total;
+    }
+    function resetCategories() { examObstacles.forEach(c => c.count = 0); renderCategories(); }
+
+    function renderDunlosky() {
+      const grid = document.getElementById("dunloskyGrid");
+      grid.innerHTML = "";
+      dunloskyCards.forEach(c => {
+        const div = document.createElement("div");
+        const tierCls = c.revealed ? ("revealed rev-" + c.tier) : "";
+        div.className = "d-card " + tierCls;
+        div.onclick = () => { c.revealed = !c.revealed; renderDunlosky(); };
+        div.innerHTML = `
+          <div class="d-head">
+            <span class="d-pill">${c.revealed ? c.pill : (lang === "en" ? "Tap to Audit" : "నొక్కి చూడండి")}</span>
+          </div>
+          <strong>${lang === "en" ? c.en : c.te}</strong>
+          <div class="d-detail">${lang === "en" ? c.detail_en : c.detail_te}</div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+    function revealAllDunlosky() { dunloskyCards.forEach(c => c.revealed = true); renderDunlosky(); }
+
+    // -------------------------------------------------------------------------
+    // STAGE 4: AROUSAL REFRAME CARDS + EXAM-HALL SPRINT SIMULATOR
+    // -------------------------------------------------------------------------
+    function renderReframes() {
+      const strip = document.getElementById("reframeStrip");
+      strip.innerHTML = "";
+      reframeItems.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "reframe-card " + (item.flipped ? "flipped" : "");
+        card.onclick = () => { item.flipped = !item.flipped; renderReframes(); };
+        card.innerHTML = `
+          <span class="reframe-tag">${item.flipped ? (lang === "en" ? "✓ REAPPRAISED AS FUEL" : "✓ ఏకాగ్రత శక్తిగా మార్చబడింది") : (lang === "en" ? "Tap to Reframe Threat ↻" : "భయాన్ని శక్తిగా మార్చడానికి నొక్కండి ↻")}</span>
+          <strong>${item.flipped ? (lang === "en" ? item.fuel_en : item.fuel_te) : (lang === "en" ? item.threat_en : item.threat_te)}</strong>
+        `;
+        strip.appendChild(card);
+      });
+    }
+
+    function resetSimulator() {
+      simIndex = 0; simResults = []; simTriedWrongOnCurrent = false;
+      renderSimulator();
+    }
+
+    function updateSimMetrics() {
+      const done = simResults.length, total = simScenarios.length;
+      const good = simResults.filter(r => r.firstTrySafe).length;
+      document.getElementById("simProgressFill").style.width = `${Math.round((done / total) * 100)}%`;
+      document.getElementById("simAccLive").textContent = done ? `${Math.round((good / done) * 100)}% (${good}/${done})` : "—";
+    }
+
+    function renderSimulator() {
+      updateSimMetrics();
+      const box = document.getElementById("simStageBox");
+      if (simIndex >= simScenarios.length) {
+        const good = simResults.filter(r => r.firstTrySafe).length;
+        const pct = Math.round((good / simScenarios.length) * 100);
+        box.innerHTML = `
+          <div style="text-align:center; padding:18px 10px;">
+            <div style="font-size:2.6rem; margin-bottom:6px;">🎓🎉</div>
+            <h3 style="font-size:1.6rem; font-weight:900; margin-bottom:6px;">${lang === "en" ? "All 5 Exam-Hall Scenarios Mastered!" : "అన్ని 5 పరీక్షా హాలు సందర్భాలు పూర్తయ్యాయి!"}</h3>
+            <p style="font-size:1.05rem; color:#fef3c7; margin-bottom:14px;">${lang === "en" ? `First-Try Exam Strategy Mastery: <b>${pct}% (${good}/${simScenarios.length})</b>` : `మొదటి ప్రయత్నంలో సరైన నిర్ణయాలు: <b>${pct}% (${good}/${simScenarios.length})</b>`}</p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="pill-btn" onclick="resetSimulator()">↻ Replay Sprint</button>
+              <button type="button" class="nav-cta nav-next" onclick="goStage(5)">Continue to Exam Toolkit &amp; Post-Check →</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const sc = simScenarios[simIndex];
+      let optsHtml = "";
+      sc.options.forEach((opt, idx) => {
+        optsHtml += `
+          <button type="button" class="choice-btn" id="simOpt-${idx}" onclick="pickSimOption(${idx})">
+            <span class="c-line">${lang === "en" ? opt.en : opt.te}</span>
+          </button>`;
+      });
+
+      box.innerHTML = `
+        <span class="scene-tag">${lang === "en" ? sc.tag_en : sc.tag_te}</span>
+        <div class="dilemma-card">
+          <div class="dilemma-ctx">${lang === "en" ? sc.ctx_en : sc.ctx_te}</div>
+          <div class="dilemma-text">${lang === "en" ? sc.text_en : sc.text_te}</div>
+        </div>
+        <p style="font-size:0.9rem; font-weight:700; color:#fde68a; margin-bottom:10px;">${lang === "en" ? "Choose the smartest Exam-Day strategy:" : "ఇక్కడ అత్యంత తెలివైన పరీక్షా వ్యూహాన్ని ఎంచుకోండి:"}</p>
+        <div class="choice-grid">${optsHtml}</div>
+        <div class="rehearsal-box" id="rehearsalBox"></div>
+      `;
+    }
+
+    function pickSimOption(idx) {
+      const sc = simScenarios[simIndex];
+      const opt = sc.options[idx];
+      const rBox = document.getElementById("rehearsalBox");
+
+      if (!opt.isSafe) {
+        simTriedWrongOnCurrent = true;
+        document.getElementById(`simOpt-${idx}`).classList.add("picked-trap");
+        rBox.className = "rehearsal-box show trap";
+        rBox.innerHTML = `
+          <strong style="color:#fde68a;">⚠️ ${lang === "en" ? "Exam Panic Trap!" : "జాగ్రత్త — ఇది ఆందోళన ఉచ్చు!"}</strong>
+          <p style="font-size:0.94rem; margin-top:4px;">${lang === "en" ? opt.fb_en : opt.fb_te}</p>
+          <p style="font-size:0.86rem; color:#fef3c7; margin-top:6px;"><em>${lang === "en" ? "Now choose the stronger strategy above to lock in your exam plan!" : "పైన ఉన్న సరైన వ్యూహాన్ని ఎంచుకోండి!"}</em></p>
+        `;
+        return;
+      }
+
+      document.getElementById(`simOpt-${idx}`).classList.add("picked-good");
+      rBox.className = "rehearsal-box show good";
+      rBox.innerHTML = `
+        <strong style="color:#6ee7b7;">✓ ${lang === "en" ? "Champion Exam Strategy!" : "అద్భుతమైన పరీక్షా వ్యూహం!"}</strong>
+        <p style="font-size:0.92rem; margin-top:4px;">${lang === "en" ? opt.fb_en : opt.fb_te}</p>
+        <div class="ifthen-box">🎯 ${lang === "en" ? "Exam-Day Rule (Say Aloud): " : "పరీక్షా నియమం (కలిసి చదవండి): "} ${lang === "en" ? opt.ifthen_en : opt.ifthen_te}</div>
+        <button type="button" class="nav-cta nav-next" onclick="confirmScenario()">✅ ${lang === "en" ? "Locked In! Next Scenario →" : "అర్థమైంది! తదుపరి సందర్భం →"}</button>
+      `;
+    }
+
+    function confirmScenario() {
+      simResults.push({ id: simScenarios[simIndex].id, firstTrySafe: !simTriedWrongOnCurrent });
+      simIndex++;
+      simTriedWrongOnCurrent = false;
+      renderSimulator();
+    }
+
+    function tapFb(k) {
+      feedback[k]++;
+      document.getElementById("fbSafe").textContent = feedback.safe;
+      document.getElementById("fbSkill").textContent = feedback.skill;
+      document.getElementById("fbMore").textContent = feedback.more;
+    }
+
+    // -------------------------------------------------------------------------
+    // DEMO LOADER & STAGE 6 EXECUTIVE STATISTICAL REPORT
+    // -------------------------------------------------------------------------
+    function loadDemoBatch() {
+      pickFighter("A");
+      runMemoryDuel();
+      preScores = [4,3,5,4,5,3,4,6,3,4,5,4,3,5,4,5,3,4,5,4,6,3,4,5,4,3,5,4,5,4];
+      postScores = [8,8,9,8,9,7,8,9,8,8,9,8,8,9,8,9,8,8,9,8,9,7,8,9,8,8,9,8,9,9];
+      const demoO = [11, 8, 5, 4, 2];
+      examObstacles.forEach((c, i) => c.count = demoO[i]);
+      revealAllDunlosky();
+      reframeItems.forEach(r => r.flipped = true);
+      simResults = simScenarios.map((sc, i) => ({ id: sc.id, firstTrySafe: i !== 1 }));
+      simIndex = simScenarios.length;
+      feedback = { safe: 29, skill: 28, more: 29 };
+      document.getElementById("fbSafe").textContent = 29;
+      document.getElementById("fbSkill").textContent = 28;
+      document.getElementById("fbMore").textContent = 29;
+
+      renderThermo("pre"); renderThermo("post"); renderCategories(); renderReframes(); renderSimulator();
+      declareAndOpenReport();
+    }
+
+    function declareAndOpenReport() {
+      if (preScores.length < 2) {
+        alert("Please record at least 2 baseline Exam Readiness scores in Stage 2 (Step B), or click '⚡ Load Demo Batch' in Stage 1 to preview.");
+        goStage(2);
+        return;
+      }
+      const E = MindBridgeEngine;
+      const schoolType = document.getElementById("schoolType").value;
+      const school = document.getElementById("schoolName").value || "EMRS, Gangaraju Madugula";
+      const grade = document.getElementById("classGrade").value;
+      const facilitator = document.getElementById("facilitatorName").value || "School Counsellor";
+      const dateStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+      const preD = E.descriptives(preScores), postD = E.descriptives(postScores);
+      const paired = E.pairedTTest(preScores, postScores, true);
+      const catSorted = examObstacles.map(c => ({ label: c.en, count: c.count, color: c.color })).sort((a, b) => b.count - a.count);
+      const chiRes = E.chiSquareGoodnessOfFit(catSorted.map(c => c.count));
+
+      const totS = simResults.length, corrS = simResults.filter(r => r.firstTrySafe).length;
+      const masteryPct = totS ? (corrS / totS) * 100 : null;
+      const auditedHabits = dunloskyCards.filter(c => c.revealed).length;
+      const avgFb = preD.n ? Math.min(100, Math.round(((feedback.safe + feedback.skill + feedback.more) / (3 * preD.n)) * 100)) : 0;
+
+      const lowPost = postScores.filter(v => v <= 3).length;
+      const rfBox = document.getElementById("redFlagBox");
+      if (lowPost > 0) {
+        rfBox.style.display = "block";
+        rfBox.innerHTML = `<strong>⚠️ Exam Distress Check-In Notice:</strong> ${lowPost} student(s) still rated exam readiness at <b>≤ 3/10</b> post-session. Offer a quiet, reassuring 1-on-1 check-in and share free support lines: <b>NCERT Manodarpan 8448440632</b> | <b>CBSE 1800-11-8004</b> | <b>Tele-MANAS 14416</b>.`;
+      } else { rfBox.style.display = "none"; }
+
+      const metaText = `${school} (${schoolType}) | ${grade} — ${cohort} Cohort | Date: ${dateStr} | Facilitator: ${facilitator}`;
+      document.getElementById("reportMetaBanner").textContent = metaText;
+      document.getElementById("printMetaLine").textContent = metaText;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Batch Sample</div><div class="kpi-val">N = ${preD.n}</div><div class="kpi-sub">${grade} • ${cohort}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Pre Readiness</div><div class="kpi-val">${preD.mean.toFixed(2)} ± ${preD.sd.toFixed(2)}</div><div class="kpi-sub">Median: ${preD.median.toFixed(1)} | Mode: ${preD.mode.label}</div></div>
+        <div class="kpi-card ${paired && paired.meanDiff > 0 ? 'good' : ''}"><div class="kpi-label">Post Readiness</div><div class="kpi-val">${postD.n ? postD.mean.toFixed(2) + " ± " + postD.sd.toFixed(2) : "Pending"}</div><div class="kpi-sub">${paired ? `${paired.improvedPct.toFixed(0)}% students improved` : "Complete Stage 5"}</div></div>
+        <div class="kpi-card ${paired && paired.p < 0.05 ? 'good' : ''}"><div class="kpi-label">Paired t-Test & Effect</div><div class="kpi-val">${paired ? "p " + E.formatP(paired.p) : "—"}</div><div class="kpi-sub">${paired ? `d = ${paired.cohenD.toFixed(2)} (${paired.effectLabel})` : "—"}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Exam Sprint Mastery</div><div class="kpi-val">${masteryPct !== null ? Math.round(masteryPct) + "%" : "—"}</div><div class="kpi-sub">${auditedHabits}/6 habits audited | Acceptability: ${avgFb ? avgFb + "%" : "—"}</div></div>
+      `;
+
+      E.drawPrePostErrorBarChart(document.getElementById("chartErrorBars"), preD, postD, { preLabel: "Pre-Readiness", postLabel: "Post-Readiness", preColor: "#d97706", postColor: "#0284c7" });
+      E.drawDistributionHistogram(document.getElementById("chartHistogram"), preScores, postScores, { preColor: "#d97706", postColor: "#0284c7" });
+      E.drawChiSquareBarChart(document.getElementById("chartCategoryChi"), catSorted, chiRes);
+      E.drawDonutChart(document.getElementById("chartMasteryDonut"), masteryPct || 0, "1st-Try Smart", "Retried", corrS, totS - corrS);
+
+      const fmtRow = (l, d) => d.n ? `<tr><td><strong>${l}</strong></td><td>${d.n}</td><td>${d.mean.toFixed(2)}</td><td>${d.median.toFixed(2)}</td><td>${d.mode.label}</td><td>${d.sd.toFixed(2)}</td><td>${d.variance.toFixed(2)}</td><td>${d.min}–${d.max} (${d.range})</td><td>${d.iqr.toFixed(2)}</td></tr>` : "";
+      document.getElementById("descTableBody").innerHTML = fmtRow("Pre-Session Exam Readiness (0–10)", preD) + fmtRow("Post-Session Exam Readiness (0–10)", postD);
+
+      let inf = "";
+      if (paired) inf += `<tr><td><strong>Paired-Samples t-Test (Exam Readiness)</strong></td><td>t = ${paired.t.toFixed(2)}</td><td>${paired.df}</td><td>${E.formatP(paired.p)}</td><td>d = ${paired.cohenD.toFixed(2)} | 95% CI [${paired.ciLow.toFixed(2)}, ${paired.ciHigh.toFixed(2)}]</td><td>${paired.p < 0.05 ? "Statistically Significant Gain (" + paired.effectLabel + ")" : "Not statistically significant"}</td></tr>`;
+      if (chiRes) inf += `<tr><td><strong>Chi-Square Goodness-of-Fit (Exam Obstacles)</strong></td><td>χ² = ${chiRes.chi2.toFixed(2)}</td><td>${chiRes.df}</td><td>${E.formatP(chiRes.p)}</td><td>Expected = ${chiRes.expected.toFixed(1)} (Total = ${chiRes.total})</td><td>${chiRes.significant ? "Primary barrier: " + catSorted[0].label : "Evenly distributed"}</td></tr>`;
+      inf += `<tr><td><strong>Cognitive Memory &amp; Anxiety Tools Practised</strong></td><td>61% vs 40%</td><td>—</td><td>Roediger (2006)</td><td>${auditedHabits}/6 Dunlosky Habits Audited</td><td>Active Recall, 1–3–7 Spacing, Worry Dump &amp; Arousal Reframe</td></tr>`;
+      document.getElementById("infTableBody").innerHTML = inf;
+
+      let nar = `<h4 style="margin-bottom:6px;">Automated Session Summary (NCERT Manodarpan / CBSE Exam Preparedness Record)</h4><p>`;
+      nar += `An evidence-based group intervention (<b>Module 07: Exam Readiness &amp; Memory Skills</b>) anchored in <b>NCERT's 2022 National Student Wellbeing Survey</b>, <b>Roediger &amp; Karpicke's (2006) Testing Effect</b>, <b>Dunlosky et al.'s (2013) Learning Utility Review</b>, <b>Ramirez &amp; Beilock's (2011) Expressive Worry Offload</b>, and <b>Jamieson et al.'s (2010/2016) Arousal Reappraisal</b> was conducted for <b>${grade} (${cohort} Cohort, N = ${preD.n})</b> at <b>${school}</b>. `;
+      if (paired) {
+        nar += `Exam readiness and retrieval confidence rose from <i>M</i> = ${preD.mean.toFixed(2)} (<i>SD</i> = ${preD.sd.toFixed(2)}) to <i>M</i> = ${postD.mean.toFixed(2)} (<i>SD</i> = ${postD.sd.toFixed(2)}), yielding a mean gain of <b>+${paired.meanDiff.toFixed(2)} points</b> (95% CI [${paired.ciLow.toFixed(2)}, ${paired.ciHigh.toFixed(2)}]), <i>t</i>(${paired.df}) = ${paired.t.toFixed(2)}, <i>p</i> ${E.formatP(paired.p)}, Cohen's <i>d</i> = ${paired.cohenD.toFixed(2)} (${paired.effectLabel}), with <b>${paired.improvedPct.toFixed(0)}%</b> of students reporting higher confidence. `;
+      }
+      if (chiRes) nar += `The top exam barrier reported was <b>${catSorted[0].label} (${catSorted[0].count} votes)</b>, χ²(${chiRes.df}) = ${chiRes.chi2.toFixed(2)}, <i>p</i> ${E.formatP(chiRes.p)}. `;
+      if (masteryPct !== null) nar += `In the 5-scenario Exam-Hall Decision Sprint, the class achieved <b>${Math.round(masteryPct)}% first-try mastery (${corrS}/${totS})</b>.`;
+      nar += `</p>`;
+      document.getElementById("narrativeBox").innerHTML = nar;
+
+      const saveRes = E.saveSession({
+        id: currentSessionId || undefined,
+        moduleId: "07_exam_readiness_memory",
+        moduleName: "07 — Exam Readiness & Memory Skills",
+        higherIsBetter: true,
+        schoolType, school, classGrade: grade, genderCohort: cohort, facilitator,
+        dateISO: new Date().toISOString().slice(0, 10),
+        preScores: [...preScores], postScores: [...postScores],
+        categories: catSorted, masteryPct, feedback: { ...feedback }
+      });
+      if (saveRes.ok) currentSessionId = saveRes.id;
+
+      currentStage = 6;
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      document.getElementById("stage-6").classList.add("active");
+      for (let i = 1; i <= 6; i++) {
+        const tab = document.getElementById("tab-" + i);
+        tab.classList.toggle("active", i === 6);
+        tab.classList.toggle("done", i < 6);
+      }
+      document.getElementById("prevBtn").style.visibility = "visible";
+      document.getElementById("nextBtn").style.visibility = "hidden";
+      const tnb = document.getElementById("topNextBtn"); if (tnb) tnb.style.display = "none";
+      document.getElementById("stageStatusLabel").textContent = "Stage 6 of 6 • Report Ready";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function exportCurrentCSV() {
+      const school = (document.getElementById("schoolName").value || "EMRS").replace(/,/g, " ");
+      const schoolType = document.getElementById("schoolType").value.replace(/,/g, " ");
+      const grade = document.getElementById("classGrade").value;
+      const dateISO = new Date().toISOString().slice(0, 10);
+      const n = Math.max(preScores.length, postScores.length, 1);
+      const totS = simResults.length, corrS = simResults.filter(r => r.firstTrySafe).length;
+      const masteryPct = totS ? Math.round((corrS / totS) * 100) : "";
+
+      let csv = "session_date,school_type,school,module,class_grade,gender_cohort,student_index,pre_score,post_score,change_score,mastery_pct\n";
+      for (let i = 0; i < n; i++) {
+        const pre = preScores[i] !== undefined ? preScores[i] : "";
+        const post = postScores[i] !== undefined ? postScores[i] : "";
+        const diff = (pre !== "" && post !== "") ? (post - pre) : "";
+        csv += `${dateISO},"${schoolType}","${school}",07_Exam_Readiness_Memory,"${grade}",${cohort},${i+1},${pre},${post},${diff},${masteryPct}\n`;
+      }
+      MindBridgeEngine.triggerDownload(new Blob([csv], { type: "text/csv;charset=utf-8;" }), `MindBridge_ExamReadiness_${grade.replace(/\s+/g,"")}_${cohort}_${dateISO}.csv`);
+    }
+
+    // Init
+    renderMemoryDuelSVG();
+    renderThermo("pre");
+    renderThermo("post");
+    renderCategories();
+    renderDunlosky();
+    renderReframes();
+    renderSimulator();
+  </script>
+</body>
+</html>
