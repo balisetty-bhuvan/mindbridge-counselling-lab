@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>05 — Peer Pressure &amp; Substance Refusal | MindBridge Counselling Lab</title>
+  <style>
+    :root {
+      --bg-deep: #06141b;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-strong: rgba(255, 255, 255, 0.13);
+      --text-light: #f8fafc;
+      --text-dim: rgba(226, 232, 240, 0.86);
+      --accent-1: #059669;
+      --accent-2: #0ea5e9;
+      --accent-glow: rgba(16, 185, 129, 0.34);
+      --grad: linear-gradient(135deg, #059669, #0ea5e9);
+      --warn-grad: linear-gradient(135deg, #d97706, #ef4444);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { min-height: 100%; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
+      background:
+        radial-gradient(ellipse at 14% 16%, rgba(16, 185, 129, 0.32) 0%, transparent 48%),
+        radial-gradient(ellipse at 86% 22%, rgba(14, 165, 233, 0.28) 0%, transparent 46%),
+        radial-gradient(ellipse at 50% 96%, rgba(245, 158, 11, 0.18) 0%, transparent 48%),
+        linear-gradient(155deg, #041017 0%, #0a2230 52%, #072622 100%);
+      background-attachment: fixed;
+      color: var(--text-light);
+      line-height: 1.54;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: relative; z-index: 90;
+      background: rgba(4, 16, 23, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 9px 20px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .top-title h1 { font-size: 1.14rem; font-weight: 800; letter-spacing: -0.2px; }
+    .top-title p { font-size: 0.78rem; color: var(--text-dim); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff; text-decoration: none;
+      padding: 8px 15px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .pill-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+    .pill-btn.lang-active { background: #fbbf24; color: #0f172a; border-color: #fbbf24; }
+
+    /* Guide Drawer */
+    .guide-drawer { display: none; max-width: 1120px; margin: 14px auto 0; padding: 0 20px; }
+    .guide-drawer.open { display: block; }
+    .guide-inner {
+      background: rgba(7, 25, 36, 0.96); border: 1.5px solid rgba(52, 211, 153, 0.4);
+      border-radius: 20px; padding: 20px;
+    }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 12px; }
+    .guide-card { background: rgba(255,255,255,0.06); border-radius: 14px; padding: 14px; font-size: 0.88rem; color: #e2e8f0; }
+    .guide-card h4 { color: #6ee7b7; margin-bottom: 5px; font-size: 0.94rem; }
+
+    /* Stepper */
+    .stepper-wrap { max-width: 1120px; width: 100%; margin: 12px auto 0; padding: 0 20px; }
+    .stepper-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stepper {
+      flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px; padding: 6px; overflow-x: auto;
+    }
+    .step-tab {
+      flex: 1; min-width: 112px;
+      background: transparent; border: none; color: rgba(226,232,240,0.74);
+      padding: 9px 11px; border-radius: 999px;
+      font-size: 0.83rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .step-tab:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .step-tab.active { background: var(--grad); color: #fff; box-shadow: 0 6px 18px var(--accent-glow); }
+    .step-tab.done { color: #6ee7b7; }
+    .step-dot {
+      width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.18);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800;
+    }
+
+    /* Stage Shell */
+    .stage-shell { flex: 1; max-width: 1120px; width: 100%; margin: 14px auto 16px; padding: 0 20px; }
+    .stage { display: none; animation: stageFade 0.34s cubic-bezier(.22,1,.36,1); }
+    .stage.active { display: block; }
+    @keyframes stageFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .glass-panel {
+      background: rgba(9, 28, 38, 0.72);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: var(--radius-xl);
+      padding: 24px 26px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.34);
+    }
+    .stage-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 4px 13px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
+      color: #6ee7b7; margin-bottom: 8px;
+    }
+    .stage-title {
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem); font-weight: 900; line-height: 1.18; letter-spacing: -0.4px;
+      margin-bottom: 6px;
+      background: linear-gradient(95deg, #ffffff 0%, #cffafe 65%, #fde68a 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stage-prompt { font-size: clamp(0.95rem, 1.5vw, 1.1rem); color: var(--text-dim); margin-bottom: 18px; max-width: 880px; }
+
+    /* Setup Grid */
+    .setup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .field-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 12px 14px; }
+    .field-box label { display: block; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #6ee7b7; margin-bottom: 7px; }
+    .field-box input, .field-box select {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.2); background: rgba(4, 16, 23, 0.78); color: #fff;
+      font-size: 1rem; font-weight: 600;
+    }
+    .field-box select option { background: #0f172a; color: #fff; }
+    .big-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .big-pill {
+      flex: 1; min-width: 78px; padding: 9px 10px; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.07); color: #e2e8f0;
+      font-size: 0.96rem; font-weight: 800; cursor: pointer;
+    }
+    .big-pill.active { background: var(--grad); color: #fff; border-color: transparent; }
+
+    /* Evidence Badge Strip on Stage 1 */
+    .evidence-strip {
+      margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
+    }
+    .ev-badge {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 11px 13px; font-size: 0.84rem; color: #cbd5e1;
+    }
+    .ev-badge strong { display: block; color: #fde68a; font-size: 0.86rem; margin-bottom: 2px; }
+
+    /* =====================================================================
+       STAGE 2: NORMATIVE REALITY CHECK (SOCIAL NORMS CORRECTION — GYTS-4)
+       ===================================================================== */
+    .norm-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; align-items: stretch; margin-bottom: 20px; }
+    @media (max-width: 860px) { .norm-grid { grid-template-columns: 1fr; } }
+
+    .norm-box {
+      background: rgba(4, 16, 23, 0.62); border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: 20px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .guess-readout {
+      display: flex; align-items: baseline; justify-content: space-between; margin: 10px 0 8px;
+    }
+    .guess-big { font-size: 2.6rem; font-weight: 900; color: #fbbf24; line-height: 1; }
+    .range-slider {
+      width: 100%; height: 14px; border-radius: 999px; accent-color: #10b981; cursor: pointer; margin: 10px 0 14px;
+    }
+    .dot-matrix {
+      display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px;
+      padding: 14px; background: rgba(255,255,255,0.04); border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .student-dot {
+      aspect-ratio: 1; border-radius: 50%; background: #34d399;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; transition: all 0.35s ease;
+    }
+    .student-dot.guessed { background: #fbbf24; transform: scale(1.06); }
+    .student-dot.actual-user { background: #f87171; box-shadow: 0 0 10px rgba(248, 113, 113, 0.7); }
+    .student-dot.actual-free { background: #10b981; opacity: 0.92; }
+
+    .norm-reveal-card {
+      display: none; margin-top: 14px; padding: 14px 16px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(14, 165, 233, 0.2));
+      border: 1.5px solid #34d399; animation: stageFade 0.35s ease;
+    }
+    .norm-reveal-card.show { display: block; }
+    .norm-facts-mini {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;
+    }
+    .mini-stat {
+      background: rgba(4, 16, 23, 0.55); border-radius: 11px; padding: 10px; font-size: 0.82rem;
+    }
+    .mini-stat strong { display: block; color: #fde68a; font-size: 1.05rem; }
+
+    /* Compact Refusal Confidence Scale (0–10) */
+    .scale-card {
+      background: rgba(4, 16, 23, 0.55); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 20px; padding: 16px;
+    }
+    .thermo-legend { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 0.94rem; font-weight: 700; color: #e2e8f0; }
+    .thermo-stage { display: grid; grid-template-columns: repeat(11, 1fr); gap: 7px; align-items: end; min-height: 170px; }
+    @media (max-width: 820px) { .thermo-stage { grid-template-columns: repeat(6, 1fr); min-height: auto; } }
+    .thermo-col {
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      cursor: pointer; user-select: none; position: relative;
+      padding: 7px 3px 8px; border-radius: 14px;
+      background: rgba(255,255,255,0.04); border: 2px solid rgba(255,255,255,0.1);
+      transition: transform 0.12s, background 0.15s;
+    }
+    .thermo-col:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+    .bar-track { width: 22px; height: 68px; border-radius: 999px; background: rgba(255,255,255,0.08); display: flex; align-items: flex-end; overflow: hidden; margin-bottom: 6px; }
+    .bar-fill { width: 100%; height: 0%; border-radius: 999px; transition: height 0.3s ease; }
+    .col-count { font-size: 0.88rem; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-bottom: 5px; }
+    .col-num { font-size: 1.25rem; font-weight: 900; line-height: 1; }
+    .pop-plus { position: absolute; top: 4px; font-weight: 900; font-size: 1rem; color: #fde047; pointer-events: none; animation: floatUp 0.65s ease-out forwards; }
+    @keyframes floatUp { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-28px); } }
+
+    .live-strip {
+      margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; padding: 10px 15px;
+    }
+    .live-metrics { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.98rem; }
+    .live-metrics strong { color: #fde68a; font-size: 1.15rem; }
+
+    /* =====================================================================
+       STAGE 3: PRESSURE RADAR + MOTIVATIONAL INTERVIEWING DECISIONAL BALANCE
+       ===================================================================== */
+    .split-stage { display: grid; grid-template-columns: 1fr 1.05fr; gap: 20px; align-items: start; }
+    @media (max-width: 880px) { .split-stage { grid-template-columns: 1fr; } }
+
+    .sub-card {
+      background: rgba(4, 16, 23, 0.58); border: 1.5px solid rgba(255,255,255,0.14);
+      border-radius: 20px; padding: 18px;
+    }
+    .sub-card h3 { font-size: 1.12rem; font-weight: 800; color: #fde68a; margin-bottom: 6px; }
+    .sub-card p.sub-desc { font-size: 0.88rem; color: var(--text-dim); margin-bottom: 14px; }
+
+    .race-list { display: flex; flex-direction: column; gap: 10px; }
+    .race-card {
+      position: relative; overflow: hidden;
+      background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 14px; padding: 11px 14px; cursor: pointer; user-select: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      transition: transform 0.14s, border-color 0.2s;
+    }
+    .race-card:hover { transform: translateX(3px); border-color: rgba(255,255,255,0.38); }
+    .race-bg { position: absolute; inset: 0 auto 0 0; width: 0%; opacity: 0.28; transition: width 0.35s ease; pointer-events: none; }
+    .race-info { position: relative; z-index: 1; }
+    .race-info strong { display: block; font-size: 1rem; font-weight: 800; color: #fff; }
+    .race-info span { font-size: 0.82rem; color: var(--text-dim); }
+    .race-badge {
+      position: relative; z-index: 1; min-width: 40px; height: 40px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 900; color: #fff;
+    }
+
+    /* Animated Decisional Balance Beam */
+    .beam-wrap { text-align: center; padding: 8px 0 12px; }
+    .mi-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    @media (max-width: 520px) { .mi-cols { grid-template-columns: 1fr; } }
+    .mi-chip {
+      width: 100%; text-align: left; padding: 9px 11px; margin-bottom: 7px; border-radius: 11px;
+      border: 1.5px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06);
+      color: #e2e8f0; font-size: 0.83rem; font-weight: 700; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px; transition: all 0.18s;
+    }
+    .mi-chip:hover { background: rgba(255,255,255,0.14); }
+    .mi-chip.active-lure { background: rgba(245, 158, 11, 0.28); border-color: #fbbf24; color: #fef3c7; }
+    .mi-chip.active-protect { background: rgba(16, 185, 129, 0.28); border-color: #34d399; color: #d1fae5; }
+
+    /* =====================================================================
+       STAGE 4: LIVE INTERACTIVE R.E.A.L. REFUSAL SIMULATOR (keepin' it REAL)
+       ===================================================================== */
+    .real-legend {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px;
+    }
+    @media (max-width: 720px) { .real-legend { grid-template-columns: repeat(2, 1fr); } }
+    .real-badge {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px; padding: 10px 12px; text-align: center;
+    }
+    .real-letter {
+      display: inline-flex; width: 32px; height: 32px; border-radius: 10px;
+      align-items: center; justify-content: center; font-weight: 900; font-size: 1.05rem; margin-bottom: 4px;
+    }
+    .real-badge strong { display: block; font-size: 0.92rem; }
+    .real-badge span { font-size: 0.77rem; color: var(--text-dim); }
+
+    .sim-progress { width: 100%; height: 9px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; margin-bottom: 18px; }
+    .sim-progress-fill { height: 100%; width: 0%; background: var(--grad); transition: width 0.35s ease; }
+
+    .sim-stage-box {
+      background: rgba(4, 16, 23, 0.68); border: 1.5px solid rgba(255,255,255,0.18);
+      border-radius: 22px; padding: 24px;
+    }
+    .scene-tag {
+      display: inline-block; background: #0f172a; color: #6ee7b7; border: 1px solid rgba(52,211,153,0.4);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; margin-bottom: 12px;
+    }
+    .pressure-bubble {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(217, 119, 6, 0.18));
+      border: 1.5px solid rgba(248, 113, 113, 0.55);
+      border-radius: 18px 18px 18px 4px; padding: 18px 20px; margin-bottom: 18px;
+    }
+    .pressure-who { font-size: 0.82rem; font-weight: 800; color: #fca5a5; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+    .pressure-quote { font-size: clamp(1.15rem, 2.2vw, 1.48rem); font-weight: 800; color: #fff; line-height: 1.35; }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 11px; }
+    .choice-btn {
+      background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 15px; padding: 14px 15px; color: #fff; text-align: left; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .choice-btn:hover { background: rgba(255,255,255,0.16); transform: translateY(-2px); border-color: #38bdf8; }
+    .choice-btn .c-tag { display: inline-block; font-size: 0.74rem; font-weight: 900; padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; }
+    .choice-btn .c-line { display: block; font-size: 0.96rem; font-weight: 700; line-height: 1.35; }
+    .choice-btn.picked-good { background: rgba(16, 185, 129, 0.3); border-color: #34d399; }
+    .choice-btn.picked-trap { background: rgba(239, 68, 68, 0.28); border-color: #f87171; }
+
+    .rehearsal-box {
+      display: none; margin-top: 16px; border-radius: 16px; padding: 16px 18px;
+      animation: stageFade 0.25s ease;
+    }
+    .rehearsal-box.show { display: block; }
+    .rehearsal-box.good { background: rgba(16, 185, 129, 0.22); border: 1.5px solid #34d399; }
+    .rehearsal-box.trap { background: rgba(245, 158, 11, 0.22); border: 1.5px solid #fbbf24; }
+    .speak-script {
+      background: rgba(4, 16, 23, 0.65); border-left: 4px solid #34d399;
+      padding: 11px 14px; border-radius: 10px; margin: 10px 0 12px; font-size: 1.04rem; font-weight: 700; color: #ecfdf5;
+    }
+
+    /* =====================================================================
+       STAGE 5: INDIAN LAW SHIELD + HELPLINES + POST CHECK
+       ===================================================================== */
+    .law-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .law-card {
+      background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: 16px; padding: 15px;
+    }
+    .law-card h4 { color: #6ee7b7; font-size: 0.96rem; margin-bottom: 4px; }
+    .law-card p { font-size: 0.84rem; color: var(--text-dim); }
+    .helpline-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(14, 165, 233, 0.16));
+      border: 1px solid rgba(52, 211, 153, 0.4); border-radius: 16px; padding: 13px 16px;
+      align-items: center; justify-content: space-between;
+    }
+    .hl-pill { background: rgba(4, 16, 23, 0.72); border: 1px solid rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; color: #fde68a; }
+
+    .fb-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 16px; }
+    .fb-tile {
+      background: rgba(255,255,255,0.09); border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 16px; padding: 15px; color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;
+    }
+    .fb-tile:hover { background: rgba(255,255,255,0.16); }
+    .fb-num { background: var(--grad); padding: 5px 13px; border-radius: 999px; font-size: 1.1rem; font-weight: 900; }
+
+    /* Footer Navigation (Normal Flow — Zero Overlap) */
+    .stage-footer { max-width: 1120px; width: 100%; margin: 6px auto 54px; padding: 0 20px; }
+    .footer-inner {
+      background: rgba(9, 28, 38, 0.82); backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255,255,255,0.16); border-radius: 20px; padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .nav-cta {
+      padding: 11px 22px; border-radius: 999px; border: none; font-size: 0.96rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .nav-prev { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+    .nav-next { background: var(--grad); color: #fff; box-shadow: 0 8px 20px var(--accent-glow); }
+
+    /* Stage 6: Light Executive Statistical Report */
+    .report-paper { background: #ffffff; color: #0f172a; border-radius: var(--radius-xl); padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+    .alert-redflag { display: none; background: #fef2f2; border: 2px solid #dc2626; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; color: #991b1b; font-size: 0.93rem; }
+    .vault-banner { background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 10px 15px; border-radius: 12px; font-size: 0.9rem; font-weight: 700; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 14px 0; }
+    .kpi-card { background: #f1f5f9; border-radius: 13px; padding: 14px; border-left: 4px solid #059669; }
+    .kpi-card.good { background: #f0fdf4; border-left-color: #16a34a; }
+    .kpi-label { font-size: 0.73rem; font-weight: 800; color: #64748b; text-transform: uppercase; }
+    .kpi-val { font-size: 1.4rem; font-weight: 900; color: #0f172a; margin: 3px 0; }
+    .kpi-sub { font-size: 0.8rem; color: #334155; }
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 16px; margin: 16px 0; }
+    .chart-card { border: 1px solid #e2e8f0; border-radius: 15px; padding: 14px; background: #fff; }
+    .chart-card h4 { font-size: 0.94rem; color: #0f172a; margin-bottom: 8px; }
+    .stats-table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 0.87rem; overflow-x: auto; display: block; }
+    .stats-table th, .stats-table td { border: 1px solid #cbd5e1; padding: 8px 11px; text-align: left; white-space: nowrap; }
+    .stats-table th { background: #0f172a; color: #fff; }
+    .stats-table tr:nth-child(even) { background: #f8fafc; }
+    .narrative-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-top: 12px; font-size: 0.93rem; }
+    .report-btn { padding: 9px 15px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: 1.5px solid #0f172a; background: #fff; color: #0f172a; }
+    .report-btn.solid { background: #0f172a; color: #fff; }
+    .print-only-header { display: none; }
+
+    @media print {
+      body { background: #fff !important; color: #000; padding: 0; }
+      .topbar, .stepper-wrap, .stage-footer, .guide-drawer, .no-print { display: none !important; }
+      .stage-shell { margin: 0; padding: 0; max-width: 100%; }
+      .stage { display: none !important; }
+      #stage-6 { display: block !important; }
+      .report-paper { box-shadow: none; padding: 0; border-radius: 0; }
+      .print-only-header { display: block; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar no-print">
+    <div class="top-left">
+      <a href="../index.html" id="backHomeLink" class="pill-btn">← Home</a>
+      <div class="top-title">
+        <h1 data-en="Module 05: Peer Pressure & Substance Refusal" data-te="మాడ్యూల్ 05: స్నేహితుల ఒత్తిడి & వ్యసనాల నివారణ">Module 05: Peer Pressure &amp; Substance Refusal</h1>
+        <p data-en="Evidence-Based Prevention • Normative Correction, Decisional Balance & R.E.A.L. Simulator" data-te="శాస్త్రీయ అవగాహన • నిజమైన గణాంకాలు, నిర్ణయ సమతుల్యత & R.E.A.L. సాధన">Evidence-Based Prevention • Normative Correction, Decisional Balance &amp; R.E.A.L. Simulator</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="pill-btn" onclick="toggleGuide()">📘 <span data-en="Evidence Base" data-te="శాస్త్రీయ ఆధారం">Evidence Base</span></button>
+      <button type="button" class="pill-btn" id="langBtn" onclick="toggleLanguage()">తెలుగు / EN</button>
+      <button type="button" class="pill-btn" id="fsBtn" onclick="togglePageFullscreen()">⛶ <span data-en="Full Screen" data-te="ఫుల్ స్క్రీన్">Full Screen</span></button>
+      <a href="../dashboard.html" id="dashLink" class="pill-btn">📊 <span data-en="Records" data-te="రికార్డులు">Records</span></a>
+    </div>
+  </header>
+
+  <section class="guide-drawer no-print" id="guideDrawer">
+    <div class="guide-inner">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:1rem; color:#6ee7b7;">Verified Clinical Evidence, Indian Data &amp; Non-Judgmental Facilitation</strong>
+        <button type="button" class="pill-btn" onclick="toggleGuide()">Close ✕</button>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h4>Why Zero Scare Tactics?</h4>
+          <p>A Cochrane Review of 51 RCTs (<b>Faggiano et al., 2014</b>; N=127,146) and <b>UNODC/WHO Prevention Standards</b> show fear-based lectures fail to cut youth substance use. Combining <b>Normative Education</b> (Hansen &amp; Graham, 1991) + <b>Social Competence &amp; Refusal Rehearsal</b> works.</p>
+        </div>
+        <div class="guide-card">
+          <h4>India-Validated Anchors</h4>
+          <p>Modeled on <b>Project MYTRI</b> (32 Delhi/Chennai schools RCT, <i>AJPH</i> 2009), <b>GYTS-4 India 2019</b> (MoHFW: 91.5% of ages 13–15 are tobacco-free), <b>AIIMS NDDTC 2019</b> (4.6 lakh children needing inhalant help), and <b>keepin' it REAL</b> (Refuse, Explain, Avoid, Leave).</p>
+        </div>
+        <div class="guide-card">
+          <h4>Policy &amp; Safe Support</h4>
+          <p>Aligned with <b>Nasha Mukt Bharat Abhiyaan (MoSJE)</b>, <b>COTPA 2003 Sec. 6 (ToFEI 100-yard rule)</b>, <b>PECA 2019</b>, and <b>JJ Act Sec. 77</b>. Never publicly shame or interrogate a student; keep disclosures private and use <b>14446</b> / <b>1800-11-2356</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stepper-wrap no-print">
+    <div class="stepper-row">
+      <div class="stepper">
+        <button type="button" class="step-tab active" id="tab-1" onclick="goStage(1)"><span class="step-dot">1</span> <span data-en="Setup" data-te="ప్రారంభం">Setup</span></button>
+        <button type="button" class="step-tab" id="tab-2" onclick="goStage(2)"><span class="step-dot">2</span> <span data-en="Reality Check" data-te="నిజం తెలుసుకుందాం">Reality Check</span></button>
+        <button type="button" class="step-tab" id="tab-3" onclick="goStage(3)"><span class="step-dot">3</span> <span data-en="Pressure & Scale" data-te="ఒత్తిడి & త్రాసు">Pressure &amp; Scale</span></button>
+        <button type="button" class="step-tab" id="tab-4" onclick="goStage(4)"><span class="step-dot">4</span> <span data-en="R.E.A.L. Sim" data-te="R.E.A.L. సాధన">R.E.A.L. Sim</span></button>
+        <button type="button" class="step-tab" id="tab-5" onclick="goStage(5)"><span class="step-dot">5</span> <span data-en="Shield & Out" data-te="రక్షణ & ముగింపు">Shield &amp; Out</span></button>
+        <button type="button" class="step-tab" id="tab-6" onclick="declareAndOpenReport()"><span class="step-dot">6</span> <span data-en="Report" data-te="నివేదిక">Report</span></button>
+      </div>
+      <button type="button" class="nav-cta nav-next" id="topNextBtn" style="padding:10px 18px; font-size:0.88rem; white-space:nowrap;" onclick="stepStage(1)">Start Reality Check →</button>
+    </div>
+  </div>
+
+  <main class="stage-shell">
+
+    <!-- STAGE 1: SETUP -->
+    <section class="stage active" id="stage-1">
+      <div class="glass-panel">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div>
+            <span class="stage-kicker" data-en="Stage 1 of 6 • Evidence-Based Prevention Launch" data-te="దశ 1 / 6 • సెషన్ ప్రారంభం">Stage 1 of 6 • Evidence-Based Prevention Launch</span>
+            <h2 class="stage-title" data-en="Module 05: Peer Pressure & Substance Refusal" data-te="మాడ్యూల్ 05: స్నేహితుల ఒత్తిడి & వ్యసనాల నివారణ">Module 05: Peer Pressure &amp; Substance Refusal</h2>
+            <p class="stage-prompt" data-en="Built on Indian youth data (GYTS-4 & AIIMS NDDTC) and proven behavioural rehearsal (Project MYTRI & keepin' it REAL)—zero lecturing, 100% active skill building."
+               data-te="భారతీయ విద్యార్థుల నిజమైన గణాంకాలు మరియు శాస్త్రీయంగా నిరూపితమైన R.E.A.L. పద్ధతుల ఆధారంగా రూపొందించిన ఇంటరాక్టివ్ సెషన్.">
+              Built on Indian youth data (GYTS-4 &amp; AIIMS NDDTC) and proven behavioural rehearsal (Project MYTRI &amp; keepin' it REAL)—zero lecturing, 100% active skill building.
+            </p>
+          </div>
+          <button type="button" class="pill-btn" onclick="loadDemoBatch()">⚡ Load Demo Batch (N=30)</button>
+        </div>
+
+        <div class="setup-grid">
+          <div class="field-box">
+            <label data-en="School Category" data-te="పాఠశాల రకం">School Category</label>
+            <select id="schoolType">
+              <option value="EMRS / Central Residential">EMRS / Central Residential</option>
+              <option value="AP Residential (APREIS / Gurukulam)">AP Residential (APREIS / Gurukulam)</option>
+              <option value="Central Day School (KVS / CBSE)">Central Day School (KVS / CBSE)</option>
+              <option value="State Govt. / ZPHS">State Govt. / ZPHS</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label data-en="School Name" data-te="పాఠశాల పేరు">School Name</label>
+            <input type="text" id="schoolName" value="EMRS, Gangaraju Madugula" />
+          </div>
+          <div class="field-box">
+            <label data-en="Class / Grade" data-te="తరగతి">Class / Grade</label>
+            <select id="classGrade">
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8">Class 8</option>
+              <option value="Class 9" selected>Class 9</option>
+              <option value="Class 10">Class 10</option>
+              <option value="Class 11">Class 11</option>
+              <option value="Class 12">Class 12</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label data-en="Student Cohort" data-te="విద్యార్థుల గ్రూప్">Student Cohort</label>
+            <div class="big-pills">
+              <button type="button" class="big-pill active" id="btnBoys" onclick="setCohort('Boys')" data-en="Boys" data-te="బాలురు">Boys</button>
+              <button type="button" class="big-pill" id="btnGirls" onclick="setCohort('Girls')" data-en="Girls" data-te="బాలికలు">Girls</button>
+              <button type="button" class="big-pill" id="btnMixed" onclick="setCohort('Mixed')" data-en="Mixed" data-te="మిశ్రమం">Mixed</button>
+            </div>
+          </div>
+          <div class="field-box">
+            <label data-en="Counsellor / Facilitator" data-te="కౌన్సెలర్">Counsellor / Facilitator</label>
+            <input type="text" id="facilitatorName" value="B. Bhuvan, School Counsellor" />
+          </div>
+        </div>
+
+        <div class="evidence-strip">
+          <div class="ev-badge"><strong>1. Social Norms Correction</strong><span>GYTS-4 India (MoHFW, 2019) &amp; Hansen–Graham Normative Education</span></div>
+          <div class="ev-badge"><strong>2. Motivational Balance</strong><span>Non-preachy Decisional Balance (Miller &amp; Rollnick MI)</span></div>
+          <div class="ev-badge"><strong>3. R.E.A.L. Rehearsal</strong><span>Refuse • Explain • Avoid • Leave (RCT-validated resistance training)</span></div>
+          <div class="ev-badge"><strong>4. Legal &amp; Helpline Shield</strong><span>COTPA 2003, PECA 2019, JJ Act Sec. 77 &amp; NMBA 14446</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: NORMATIVE REALITY CHECK + BASELINE REFUSAL CONFIDENCE -->
+    <section class="stage" id="stage-2">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 2 of 6 • Social Norms Correction (GYTS-4 India)" data-te="దశ 2 / 6 • 'అందరూ చేస్తారు' అనే అపోహను తొలగిద్దాం">Stage 2 of 6 • Social Norms Correction (GYTS-4 India)</span>
+        <h2 class="stage-title" data-en="The 'Everyone Does It' Illusion vs. Real Indian Youth Data" data-te="'అందరూ వాడతారు' అనే అపోహ vs. భారతదేశ నిజమైన గణాంకాలు">The "Everyone Does It" Illusion vs. Real Indian Youth Data</h2>
+        <p class="stage-prompt" data-en="Research proves teens overestimate how many peers use tobacco or drugs—and that false belief creates hidden pressure. First let the class guess, then reveal the real national survey!"
+           data-te="చాలా మంది విద్యార్థులు తమ వయసు వారిలో ఎక్కువ మంది పొగాకు లేదా మత్తుపదార్థాలు వాడతారని తప్పుగా అనుకుంటారు. ముందుగా మీ తరగతి అంచనా వేయండి, ఆపై నిజం చూడండి!">
+          Research proves teens overestimate how many peers use tobacco or drugs—and that false belief creates hidden pressure. First let the class guess, then reveal the real national survey!
+        </p>
+
+        <div class="norm-grid">
+          <div class="norm-box">
+            <div>
+              <strong style="font-size:1.05rem; color:#fde68a;" data-en="Step A: Ask the Class to Guess" data-te="అడుగు A: తరగతి అంచనా వేయండి">Step A: Ask the Class to Guess</strong>
+              <p style="font-size:0.9rem; color:var(--text-dim); margin-top:4px;"
+                 data-en="Out of 100 Indian school students (ages 13–15), how many do you think currently use tobacco (gutka, khaini, bidi, or cigarettes)?"
+                 data-te="100 మంది భారతీయ పాఠశాల విద్యార్థులలో (13–15 ఏళ్లు) ఎంత మంది ప్రస్తుతం పొగాకు (గుట్కా, ఖైనీ, బీడీ, సిగరెట్) వాడుతున్నారని మీరు అనుకుంటున్నారు?">
+                Out of 100 Indian school students (ages 13–15), how many do you think currently use tobacco (gutka, khaini, bidi, or cigarettes)?
+              </p>
+
+              <div class="guess-readout">
+                <span style="font-size:0.9rem; color:#cbd5e1;" data-en="Class Estimate:" data-te="తరగతి అంచనా:">Class Estimate:</span>
+                <span class="guess-big" id="guessValDisplay">45%</span>
+              </div>
+              <input type="range" min="1" max="95" value="45" id="normSlider" class="range-slider" oninput="updateNormGuess(this.value)" />
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="nav-cta nav-next" id="revealNormBtn" onclick="revealRealNorm()" data-en="🔍 Reveal Real GYTS-4 India Data" data-te="🔍 నిజమైన భారతదేశ గణాంకాలు చూడండి">🔍 Reveal Real GYTS-4 India Data</button>
+              <button type="button" class="pill-btn" onclick="resetNormDemo()">↻ Reset Guess</button>
+            </div>
+
+            <div class="norm-reveal-card" id="normRevealBox">
+              <strong style="font-size:1.08rem; color:#ecfdf5;" id="normGapHeadline"></strong>
+              <p style="font-size:0.88rem; color:#d1fae5; margin-top:4px;"
+                 data-en="According to MoHFW's Global Youth Tobacco Survey (GYTS-4, 80,772 students across 987 Indian schools), 91.5% of Indian school students DO NOT use tobacco! Only 8.5% currently use any form (9.6% boys, 7.4% girls)—and youth tobacco use dropped 42% over the decade."
+                 data-te="కేంద్ర ఆరోగ్య శాఖ GYTS-4 సర్వే ప్రకారం (80,772 మంది విద్యార్థులు), 91.5% మంది భారతీయ విద్యార్థులు పొగాకు వాడరు! కేవలం 8.5% మంది మాత్రమే వాడుతున్నారు. అంటే మత్తుకు దూరంగా ఉండటమే అసలైన మెజారిటీ!">
+                According to MoHFW's Global Youth Tobacco Survey (GYTS-4, 80,772 students across 987 Indian schools), <b>91.5% of Indian school students DO NOT use tobacco!</b> Only 8.5% currently use any form (9.6% boys, 7.4% girls)—and youth tobacco use dropped 42% over the decade.
+              </p>
+              <div class="norm-facts-mini">
+                <div class="mini-stat">
+                  <strong>9.9 – 11.5 yrs</strong>
+                  <span data-en="Median age of first tobacco trial in India (GYTS-4) — why skills start now!" data-te="మొదటిసారి రుచి చూసే సగటు వయసు — అందుకే ఇప్పుడే నేర్చుకోవాలి!">Median age of first tobacco trial in India (GYTS-4) — why skills start now!</span>
+                </div>
+                <div class="mini-stat">
+                  <strong>4.6 Lakh Children</strong>
+                  <span data-en="Need help for inhalants (whitener/glue/thinner) in India (AIIMS NDDTC, 2019)." data-te="వైట్నర్, గ్లూ వంటి ఇన్‌హేలెంట్స్ వల్ల సహాయం అవసరమైన పిల్లలు (AIIMS NDDTC).">Need help for inhalants (whitener/glue/thinner) in India (AIIMS NDDTC, 2019).</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="norm-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong style="font-size:0.95rem;" id="matrixTitle" data-en="100 Indian School Students (Your Class Guess)" data-te="100 మంది విద్యార్థులు (మీ అంచనా)">100 Indian School Students (Your Class Guess)</strong>
+              <span style="font-size:0.78rem; color:#6ee7b7;" id="matrixLegend">🟡 Guessed Users</span>
+            </div>
+            <div class="dot-matrix" id="dotMatrix"></div>
+            <p style="font-size:0.82rem; color:var(--text-dim); margin-top:10px; text-align:center;" id="matrixCaption"
+               data-en="Move the slider left or right, then tap Reveal to see the real majority."
+               data-te="స్లైడర్ జరిపి, నిజమైన మెజారిటీని చూడటానికి Reveal నొక్కండి.">
+              Move the slider left or right, then tap Reveal to see the real majority.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step B: Pre-Session Refusal Confidence (Feeds Paired t-Test) -->
+        <div class="scale-card">
+          <div class="thermo-legend">
+            <span data-en="Step B: Baseline Refusal Confidence — If a close friend or senior offers a substance today, how confident are you to say NO without losing respect?" data-te="అడుగు B: స్నేహితుడు లేదా సీనియర్ ఒత్తిడి చేస్తే, గౌరవం కోల్పోకుండా 'వద్దు' అని చెప్పగలననే నమ్మకం మీకు ఎంత ఉంది? (0–10)">Step B: Baseline Refusal Confidence — If a close friend or senior offers a substance today, how confident are you to say NO without losing respect?</span>
+          </div>
+          <div class="thermo-legend" style="font-size:0.85rem; color:#94a3b8;">
+            <span data-en="😟 0 — Very Hard to Refuse" data-te="😟 0 — తిరస్కరించడం చాలా కష్టం">😟 0 — Very Hard to Refuse</span>
+            <span data-en="10 — Completely Confident 🌟" data-te="10 — పూర్తి ఆత్మవిశ్వాసం 🌟">10 — Completely Confident 🌟</span>
+          </div>
+          <div class="thermo-stage" id="preThermo"></div>
+          <div class="live-strip">
+            <div class="live-metrics">
+              <span><span data-en="Students Recorded:" data-te="నమోదైనవి:">Students Recorded:</span> <strong id="preCount">0</strong></span>
+              <span><span data-en="Pre Mean:" data-te="ప్రారంభ సగటు:">Pre Mean:</span> <strong id="preMean">—</strong></span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="pill-btn" onclick="undoScore('pre')">↩ Undo</button>
+              <button type="button" class="pill-btn" onclick="clearScore('pre')">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: PRESSURE TACTICS RADAR + MOTIVATIONAL DECISIONAL BALANCE -->
+    <section class="stage" id="stage-3">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 3 of 6 • Social Influence + Motivational Interviewing" data-te="దశ 3 / 6 • ఒత్తిడి వ్యూహాలు & నిర్ణయ త్రాసు">Stage 3 of 6 • Social Influence + Motivational Interviewing</span>
+        <h2 class="stage-title" data-en="Decode Peer Pressure Traps & Weigh the Real Trade-Off" data-te="ఒత్తిడి ఉచ్చులను గుర్తించండి & నిజమైన లాభనష్టాలను తూకం వేయండి">Decode Peer Pressure Traps &amp; Weigh the Real Trade-Off</h2>
+        <p class="stage-prompt" data-en="let students expose the exact pressure lines used around campuses/villages (left) and weigh short-term lures against long-term goals on the live balance beam (right)."
+           data-te="ఉపన్యాసం కాకుండా, విద్యార్థులే ఎదుర్కొనే ఒత్తిడి మాటలను ఎడమవైపు గుర్తించి, కుడివైపు త్రాసులో నిజమైన లాభనష్టాలను తూకం వేద్దాం.">
+           let students expose the exact pressure lines used around campuses/villages (left) and weigh short-term lures against long-term goals on the live balance beam (right).
+        </p>
+
+        <div class="split-stage">
+          <!-- Left: Pressure Radar (Chi-Square Poll) -->
+          <div class="sub-card">
+            <h3 data-en="1. Campus & Village Pressure Radar (Tap Class Votes)" data-te="1. అత్యధికంగా ఎదురయ్యే ఒత్తిడి మాటలు (ఓట్లు వేయండి)">1. Campus &amp; Village Pressure Radar (Tap Class Votes)</h3>
+            <p class="sub-desc" data-en="Which peer pressure trap do students around your age hear most often?" data-te="మీ వయసు విద్యార్థులు ఎక్కువగా ఏ ఒత్తిడి మాట వింటారు?">Which peer pressure trap do students around your age hear most often?</p>
+            <div class="race-list" id="categoryList"></div>
+            <div class="live-strip">
+              <div class="live-metrics"><span><span data-en="Total Votes:" data-te="మొత్తం ఓట్లు:">Total Votes:</span> <strong id="catTotalLabel">0</strong></span></div>
+              <button type="button" class="pill-btn" onclick="resetCategories()">Reset Radar</button>
+            </div>
+          </div>
+
+          <!-- Right: Motivational Interviewing Animated Decisional Balance -->
+          <div class="sub-card">
+            <h3 data-en="2. Live Decisional Balance Scale (Tap Weights to Tilt)" data-te="2. నిర్ణయ సమతుల్యత త్రాసు (అంశాలను నొక్కండి)">2. Live Decisional Balance Scale (Tap Weights to Tilt)</h3>
+            <p class="sub-desc" data-en="Motivational Interviewing honours honesty: acknowledge the 2-minute lure, then stack what you actually stand to lose." data-te="క్షణిక ఆకర్షణను నిజాయితీగా ఒప్పుకుంటూనే, మనం కోల్పోయే ముఖ్యమైన విషయాలను త్రాసులో వేసి చూడండి.">Motivational Interviewing honours honesty: acknowledge the 2-minute lure, then stack what you actually stand to lose.</p>
+
+            <div class="beam-wrap">
+              <svg viewBox="0 0 360 135" width="100%" height="126" aria-label="Decisional Balance Beam">
+                <!-- Base & Fulcrum -->
+                <polygon points="180,58 158,120 202,120" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+                <rect x="128" y="120" width="104" height="8" rx="4" fill="#475569"/>
+                <!-- Rotating Beam Group -->
+                <g id="balanceBeamGroup" style="transform-origin: 180px 58px; transition: transform 0.45s cubic-bezier(.22,1,.36,1);">
+                  <line x1="46" y1="58" x2="314" y2="58" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="180" cy="58" r="8" fill="#fbbf24"/>
+                  <!-- Left Pan: Short-Term Lure -->
+                  <line x1="62" y1="58" x2="62" y2="88" stroke="#fbbf24" stroke-width="2"/>
+                  <path d="M30,88 Q62,108 94,88 Z" fill="#f59e0b" opacity="0.88"/>
+                  <text x="62" y="80" text-anchor="middle" font-size="11" font-weight="900" fill="#fde68a" id="svgLureScore">0</text>
+                  <!-- Right Pan: Future Goals & Health -->
+                  <line x1="298" y1="58" x2="298" y2="88" stroke="#34d399" stroke-width="2"/>
+                  <path d="M266,88 Q298,108 330,88 Z" fill="#10b981" opacity="0.88"/>
+                  <text x="298" y="80" text-anchor="middle" font-size="11" font-weight="900" fill="#a7f3d0" id="svgProtectScore">0</text>
+                </g>
+              </svg>
+              <div id="beamVerdict" style="font-size:0.88rem; font-weight:800; color:#6ee7b7;"
+                   data-en="Tap items below to compare the 2-minute lure vs. your real goals."
+                   data-te="క్షణిక ఆకర్షణ vs. మీ భవిష్యత్తు లక్ష్యాలను పోల్చడానికి క్రింది అంశాలను నొక్కండి.">
+                Tap items below to compare the 2-minute lure vs. your real goals.
+              </div>
+            </div>
+
+            <div class="mi-cols">
+              <div>
+                <div style="font-size:0.78rem; font-weight:800; color:#fde68a; margin-bottom:6px; text-transform:uppercase;" data-en="⚡ Short-Term Lure (2 Mins)" data-te="⚡ క్షణిక ఆకర్షణ (2 నిమిషాలు)">⚡ Short-Term Lure (2 Mins)</div>
+                <div id="miLureList"></div>
+              </div>
+              <div>
+                <div style="font-size:0.78rem; font-weight:800; color:#6ee7b7; margin-bottom:6px; text-transform:uppercase;" data-en="🛡️ What I Protect (Years)" data-te="🛡️ నేను కాపాడుకునేవి (భవిష్యత్తు)">🛡️ What I Protect (Years)</div>
+                <div id="miProtectList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: R.E.A.L. REFUSAL SIMULATOR (keepin' it REAL — RCT Validated) -->
+    <section class="stage" id="stage-4">
+      <div class="glass-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <span class="stage-kicker" data-en="Stage 4 of 6 • keepin' it R.E.A.L. Behavioural Rehearsal" data-te="దశ 4 / 6 • R.E.A.L. తిరస్కరణ నైపుణ్య సాధన">Stage 4 of 6 • keepin' it R.E.A.L. Behavioural Rehearsal</span>
+            <h2 class="stage-title" data-en="Live R.E.A.L. Refusal Simulator (Role-Play Out Loud!)" data-te="లైవ్ R.E.A.L. తిరస్కరణ సాధన (గట్టిగా ప్రాక్టీస్ చేద్దాం!)">Live R.E.A.L. Refusal Simulator (Role-Play Out Loud!)</h2>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="pill-btn" style="cursor:default;"><span data-en="Mastery:" data-te="ఖచ్చితత్వం:">Mastery:</span> <strong id="simAccLive" style="color:#fde68a;">—</strong></span>
+            <button type="button" class="pill-btn" onclick="resetSimulator()">↻ Restart</button>
+          </div>
+        </div>
+
+        <div class="real-legend">
+          <div class="real-badge"><span class="real-letter" style="background:#059669; color:#fff;">R</span><strong data-en="Refuse" data-te="Refuse (వద్దు)">Refuse</strong><span data-en="Direct, firm 'No'" data-te="స్పష్టంగా 'వద్దు' చెప్పడం">Direct, firm "No"</span></div>
+          <div class="real-badge"><span class="real-letter" style="background:#0284c7; color:#fff;">E</span><strong data-en="Explain" data-te="Explain (కారణం)">Explain</strong><span data-en="Brief goal/health reason" data-te="చిన్న కారణం చెప్పడం">Brief goal/health reason</span></div>
+          <div class="real-badge"><span class="real-letter" style="background:#7c3aed; color:#fff;">A</span><strong data-en="Avoid" data-te="Avoid (దూరంగా)">Avoid</strong><span data-en="Skip risky spots/times" data-te="ప్రమాదకర చోటుకు వెళ్లకపోవడం">Skip risky spots/times</span></div>
+          <div class="real-badge"><span class="real-letter" style="background:#d97706; color:#fff;">L</span><strong data-en="Leave" data-te="Leave (వెళ్లిపోవడం)">Leave</strong><span data-en="Walk away immediately" data-te="వెంటనే అక్కడి నుండి వెళ్లడం">Walk away immediately</span></div>
+        </div>
+
+        <div class="sim-progress"><div class="sim-progress-fill" id="simProgressFill"></div></div>
+
+        <div class="sim-stage-box" id="simStageBox"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: INDIAN LAW SHIELD, HELPLINES, POST-CHECK & FEEDBACK -->
+    <section class="stage" id="stage-5">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 5 of 6 • Legal Shield, Helplines & Post-Check" data-te="దశ 5 / 6 • చట్టపరమైన రక్షణ & సెషన్ తర్వాత స్థాయి">Stage 5 of 6 • Legal Shield, Helplines &amp; Post-Check</span>
+        <h2 class="stage-title" data-en="Your Legal Protection in India & Final Confidence Check" data-te="భారత చట్టాల రక్షణ & సెషన్ తర్వాత మీ ఆత్మవిశ్వాసం">Your Legal Protection in India &amp; Final Confidence Check</h2>
+        <p class="stage-prompt" data-en="Share these 3 Indian child-protection laws and free 24×7 confidential helplines, then record each student's updated Refusal Confidence (0–10)."
+           data-te="విద్యార్థులను రక్షించే 3 భారత చట్టాలు & ఉచిత హెల్ప్‌లైన్ నంబర్లను పంచుకుని, ఆపై సెషన్ తర్వాత ఆత్మవిశ్వాస స్థాయిని నమోదు చేయండి.">
+          Share these 3 Indian child-protection laws and free 24×7 confidential helplines, then record each student's updated Refusal Confidence (0–10).
+        </p>
+
+        <div class="law-grid">
+          <div class="law-card">
+            <h4 data-en="🏫 COTPA 2003 (Section 6) & ToFEI" data-te="🏫 COTPA 2003 (సెక్షన్ 6) — 100 గజాల నియమం">🏫 COTPA 2003 (Section 6) &amp; ToFEI</h4>
+            <p data-en="Selling tobacco to anyone under 18 or within 100 yards of any school is illegal across India." data-te="18 ఏళ్ల లోపు పిల్లలకు లేదా పాఠశాలకు 100 గజాల లోపు పొగాకు అమ్మడం చట్టరీత్యా నేరం.">Selling tobacco to anyone under 18 or within 100 yards of any school is illegal across India.</p>
+          </div>
+          <div class="law-card">
+            <h4 data-en="⚖️ Juvenile Justice Act (Section 77)" data-te="⚖️ జువెనైల్ జస్టిస్ చట్టం (సెక్షన్ 77)">⚖️ Juvenile Justice Act (Section 77)</h4>
+            <p data-en="Giving or selling liquor, tobacco, or any addictive drug to a minor carries up to 7 years rigorous imprisonment + ₹1 lakh fine." data-te="మైనర్‌కు మద్యం, పొగాకు లేదా మత్తుపదార్థం ఇస్తే 7 ఏళ్ల జైలు శిక్ష మరియు ₹1 లక్ష జరిమానా.">Giving or selling liquor, tobacco, or any addictive drug to a minor carries up to 7 years rigorous imprisonment + ₹1 lakh fine.</p>
+          </div>
+          <div class="law-card">
+            <h4 data-en="🚫 PECA 2019 (E-Cigarette Ban)" data-te="🚫 PECA 2019 (ఈ-సిగరెట్ / వేప్ నిషేధం)">🚫 PECA 2019 (E-Cigarette Ban)</h4>
+            <p data-en="All e-cigarettes and flavoured vapes are strictly banned in India—they contain high-dose nicotine that hooks adolescent brains fast." data-te="భారతదేశంలో ఈ-సిగరెట్లు, వేప్స్ పూర్తిగా నిషేధించబడ్డాయి—వీటిలో మెదడుకు హానిచేసే నికోటిన్ అధికంగా ఉంటుంది.">All e-cigarettes and flavoured vapes are strictly banned in India—they contain high-dose nicotine that hooks adolescent brains fast.</p>
+          </div>
+        </div>
+
+        <div class="helpline-bar">
+          <strong style="font-size:0.94rem; color:#ecfdf5;" data-en="24×7 Free & Confidential Support:" data-te="24×7 ఉచిత & గోప్యమైన సహాయ నంబర్లు:">24×7 Free &amp; Confidential Support:</strong>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span class="hl-pill">📞 14446 — De-addiction (NMBA)</span>
+            <span class="hl-pill">🚭 1800-11-2356 — Tobacco Quitline</span>
+            <span class="hl-pill">🛡️ 1933 — NCB MANAS</span>
+            <span class="hl-pill">🧠 14416 — Tele-MANAS</span>
+            <span class="hl-pill">🧒 1098 — Childline</span>
+          </div>
+        </div>
+
+        <div class="scale-card">
+          <div class="thermo-legend">
+            <span data-en="Post-Session Check-Out: After practising R.E.A.L. refusal scripts, how confident do you feel now? (0–10)" data-te="సెషన్ తర్వాత పరిశీలన: R.E.A.L. సాధన తర్వాత ఇప్పుడు ఒత్తిడిని తిరస్కరించగలననే ఆత్మవిశ్వాసం ఎంత? (0–10)">Post-Session Check-Out: After practising R.E.A.L. refusal scripts, how confident do you feel now? (0–10)</span>
+          </div>
+          <div class="thermo-stage" id="postThermo"></div>
+          <div class="live-strip">
+            <div class="live-metrics">
+              <span><span data-en="Post Responses:" data-te="నమోదైనవి:">Post Responses:</span> <strong id="postCount">0</strong></span>
+              <span><span data-en="Post Mean:" data-te="తర్వాత సగటు:">Post Mean:</span> <strong id="postMean">—</strong></span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="pill-btn" onclick="undoScore('post')">↩ Undo</button>
+              <button type="button" class="pill-btn" onclick="clearScore('post')">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <h3 style="font-size:1.1rem; font-weight:800; color:#fde68a;" data-en="Quick Classroom Feedback (Show of Hands — Tap Count)" data-te="విద్యార్థుల అభిప్రాయం (చేతులు ఎత్తి సంఖ్యను నొక్కండి)">Quick Classroom Feedback (Show of Hands — Tap Count)</h3>
+          <div class="fb-row">
+            <button type="button" class="fb-tile" onclick="tapFb('safe')"><strong data-en="😲 Surprised by 91.5% Real Stat" data-te="😲 91.5% నిజమైన గణాంకం కొత్తగా తెలిసింది">😲 Surprised by 91.5% Real Stat</strong><span class="fb-num" id="fbSafe">0</span></button>
+            <button type="button" class="fb-tile" onclick="tapFb('skill')"><strong data-en="🗣️ Can Use 1 R.E.A.L. Refusal Line" data-te="🗣️ ఒక R.E.A.L. వాక్యాన్ని వాడగలను">🗣️ Can Use 1 R.E.A.L. Refusal Line</strong><span class="fb-num" id="fbSkill">0</span></button>
+            <button type="button" class="fb-tile" onclick="tapFb('more')"><strong data-en="🛡️ Felt Respected (Zero Lecturing)" data-te="🛡️ బోధనలా కాకుండా ఆసక్తికరంగా ఉంది">🛡️ Felt Respected (Zero Lecturing)</strong><span class="fb-num" id="fbMore">0</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 6: EXECUTIVE STATISTICAL REPORT -->
+    <section class="stage" id="stage-6">
+      <div class="report-paper">
+        <div class="print-only-header">
+          <h2 style="font-size:1.3rem;">MINDBRIDGE COUNSELLING LAB — SUBSTANCE PREVENTION OUTCOME REPORT</h2>
+          <p id="printMetaLine" style="font-size:0.88rem; color:#334155;"></p>
+        </div>
+
+        <div class="alert-redflag" id="redFlagBox"></div>
+
+        <div class="vault-banner no-print">
+          <span>✅ Session saved automatically to this device's Session Records (Zero PII).</span>
+          <a href="../dashboard.html" id="vaultDashBtn" style="color:#166534; font-weight:800;">Open Session Records Dashboard →</a>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:10px;">
+          <div>
+            <h2 style="font-size:1.42rem; font-weight:900; color:#0f172a;">Module 05: Peer Pressure &amp; Substance Refusal — Session Report</h2>
+            <p id="reportMetaBanner" style="font-size:0.9rem; color:#475569;"></p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="report-btn solid" onclick="window.print()">🖨️ Print / Save PDF</button>
+            <button type="button" class="report-btn" onclick="exportCurrentCSV()">⬇️ Download CSV</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="charts-grid">
+          <div class="chart-card"><h4>1. Pre vs. Post Refusal Confidence (Mean ± 1 SD)</h4><div id="chartErrorBars"></div></div>
+          <div class="chart-card"><h4>2. Refusal Confidence Distribution (0–10)</h4><div id="chartHistogram"></div></div>
+          <div class="chart-card"><h4>3. Peer Pressure Traps Poll (Chi-Square χ²)</h4><div id="chartCategoryChi"></div></div>
+          <div class="chart-card"><h4>4. R.E.A.L. Simulator First-Try Mastery</h4><div id="chartMasteryDonut"></div></div>
+        </div>
+
+        <h3 style="font-size:1.03rem; margin-top:14px;">Table 1: Comprehensive Descriptives</h3>
+        <table class="stats-table">
+          <thead><tr><th>Variable</th><th>N</th><th>Mean (M)</th><th>Median</th><th>Mode</th><th>SD</th><th>Variance</th><th>Min–Max (Range)</th><th>IQR</th></tr></thead>
+          <tbody id="descTableBody"></tbody>
+        </table>
+
+        <h3 style="font-size:1.03rem; margin-top:14px;">Table 2: Inferential Statistics &amp; Normative Shift</h3>
+        <table class="stats-table">
+          <thead><tr><th>Statistical Test / Indicator</th><th>Statistic</th><th>df</th><th>p-value</th><th>Effect Size / 95% CI</th><th>Interpretation</th></tr></thead>
+          <tbody id="infTableBody"></tbody>
+        </table>
+
+        <div class="narrative-box" id="narrativeBox"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="stage-footer no-print">
+    <div class="footer-inner">
+      <button type="button" class="nav-cta nav-prev" id="prevBtn" onclick="stepStage(-1)">← Previous</button>
+      <span id="stageStatusLabel" style="font-weight:700; color:#cbd5e1; font-size:0.93rem;">Stage 1 of 6</span>
+      <button type="button" class="nav-cta nav-next" id="nextBtn" onclick="stepStage(1)">Start Reality Check →</button>
+    </div>
+  </footer>
+
+  <script src="../mindbridge-engine.js"></script>
+  <script>
+    if (!window.MindBridgeEngine) document.write('<script src="mindbridge-engine.js"><\/script>');
+  </script>
+  <script>
+    if (!window.location.pathname.includes("/worksheets/")) {
+      document.getElementById("backHomeLink").href = "index.html";
+      document.getElementById("dashLink").href = "dashboard.html";
+      document.getElementById("vaultDashBtn").href = "dashboard.html";
+    }
+
+    let lang = "en";
+    let currentStage = 1;
+    let cohort = "Boys";
+    let preScores = [];
+    let postScores = [];
+    let feedback = { safe: 0, skill: 0, more: 0 };
+    let currentSessionId = null;
+
+    // Stage 2: Normative Reality Check State (GYTS-4 India 2019: 8.5% current tobacco use -> 91.5% non-users)
+    let classNormGuess = 45;
+    let normRevealed = false;
+    const ACTUAL_GYTS4_PCT = 8.5;
+
+    // Stage 3A: Peer Pressure Traps Poll (Chi-Square)
+    const pressureTraps = [
+      { key: "justonce", icon: "🎲", en: "'Just Try Once — Nothing Happens'", te: "'ఒక్కసారి రుచి చూడు — ఏమీ కాదు'", desc_en: "Minimizing addiction risk to lower guard", desc_te: "అలవాటు అవ్వదు అని నమ్మించడం", count: 0, color: "#0284c7" },
+      { key: "dare",     icon: "😤", en: "Mockery / Dare ('Don't Be a Kid')", te: "'భయపడుతున్నావా? చిన్నపిల్లాడివా?'", desc_en: "Teasing bravery or maturity in front of friends", desc_te: "ధైర్యం పేరుతో ఎగతాళి చేయడం", count: 0, color: "#dc2626" },
+      { key: "bonding",  icon: "🤝", en: "Senior / Festival Group Bonding", te: "సీనియర్లు / పండుగల్లో స్నేహం కోసం", desc_en: "Feeling awkward saying no to older peers or relatives", desc_te: "తెలిసిన వారికి కాదనడానికి మొహమాటం", count: 0, color: "#d97706" },
+      { key: "escape",   icon: "🌫️", en: "'Helps You Forget Stress / Pain'", te: "'ఒత్తిడి, బాధ తగ్గుతుంది' అనే అపోహ", desc_en: "False promise of instant relief during exams or hurt", desc_te: "టెన్షన్ తగ్గుతుందని తప్పుగా నమ్మడం", count: 0, color: "#7c3aed" },
+      { key: "curiosity",icon: "🧪", en: "Curiosity (Whitener, Gutka, Vape)", te: "కుతూహలం (వైట్నర్, గుట్కా, వేప్)", desc_en: "Wanting to see what friends or reels talk about", desc_te: "అదెలా ఉంటుందో చూడాలనే ఆసక్తి", count: 0, color: "#059669" }
+    ];
+
+    // Stage 3B: Motivational Interviewing Decisional Balance Items
+    const miLures = [
+      { id: "l1", weight: 1, active: false, en: "2-minute curiosity or buzz", te: "2 నిమిషాల కుతూహలం" },
+      { id: "l2", weight: 1, active: false, en: "Avoiding 10 seconds of teasing", te: "10 సెకన్ల వెక్కిరింత తప్పించుకోవడం" },
+      { id: "l3", weight: 1, active: false, en: "Feeling 'grown-up' momentarily", te: "క్షణికంగా పెద్దవాళ్లమనే భావన" }
+    ];
+    const miProtects = [
+      { id: "p1", weight: 2, active: false, en: "My residential seat, sports stamina & focus", te: "నా హాస్టల్ సీటు, క్రీడా శక్తి & ఏకాగ్రత" },
+      { id: "p2", weight: 2, active: false, en: "Protecting teenage brain from fast nicotine hook", te: "నికోటిన్ బారిన పడకుండా మెదడు రక్షణ" },
+      { id: "p3", weight: 2, active: false, en: "My parents' trust & zero disciplinary trouble", te: "అమ్మానాన్నల నమ్మకం & క్రమశిక్షణ" },
+      { id: "p4", weight: 2, active: false, en: "Real freedom — no chemical controlling my mood", te: "నిజమైన స్వేచ్ఛ — వ్యసనానికి బానిస కాకపోవడం" }
+    ];
+
+    // Stage 4: keepin' it R.E.A.L. Simulator (6 Realistic Indian Adolescent Scenarios)
+    const simScenarios = [
+      {
+        id: "r1",
+        tag_en: "Scenario 1 of 6 • Hostel Courtyard",
+        tag_te: "సందర్భం 1 / 6 • హాస్టల్ ఆవరణ",
+        who_en: "An older student whispers after evening games:",
+        who_te: "సాయంత్రం ఆటల తర్వాత ఒక సీనియర్ నెమ్మదిగా అంటాడు:",
+        quote_en: "\"Take this small gutka/pan-masala pouch—nobody will smell it, and all seniors try it once!\"",
+        quote_te: "\"ఈ చిన్న గుట్కా ప్యాకెట్ వేసుకో — వాసన రాదు, సీనియర్లందరూ ఒక్కసారి ట్రై చేస్తారు!\"",
+        options: [
+          { type: "R", isSafe: true, en: "Refuse firmly: \"No thanks, I don't touch gutka.\"", te: "Refuse: \"వద్దు అన్నయ్య, నేను గుట్కా ముట్టుకోను.\"", script_en: "\"No thanks—I don't use gutka. Catch you at dinner!\"", script_te: "\"వద్దు అన్నయ్య—నేను గుట్కా వేసుకోను. భోజనం దగ్గర కలుద్దాం!\"", fb_en: "Direct, calm refusal without lecturing the senior works fast and keeps respect.", fb_te: "వాదించకుండా స్పష్టంగా 'వద్దు' చెప్పడం ఉత్తమ పద్ధతి." },
+          { type: "E", isSafe: true, en: "Explain briefly: \"No, I'm training for sports/exams and I protect my stamina.\"", te: "Explain: \"వద్దు, నేను స్పోర్ట్స్ & పరీక్షల కోసం ఆరోగ్యం కాపాడుకుంటున్నాను.\"", script_en: "\"Not for me—I'm keeping my stamina sharp for the track event.\"", script_te: "\"నాకు వద్దు—నేను ఆటల కోసం నా ఆరోగ్యాన్ని కాపాడుకుంటున్నాను.\"", fb_en: "Linking your 'No' to a positive personal goal gives a strong, face-saving exit.", fb_te: "మీ లక్ష్యాన్ని కారణంగా చెప్పడం వల్ల ఎవరూ మిమ్మల్ని ఒత్తిడి చేయలేరు." },
+          { type: "TRAP", isSafe: false, en: "Take it just to avoid looking scared, thinking 'just this once'.", te: "భయపడ్డానని అనుకుంటారేమో అని 'ఒక్కసారే కదా' అని తీసుకోవడం.", script_en: "Try a R.E.A.L. move instead!", script_te: "దీనికి బదులు R.E.A.L. పద్ధతిని ఎంచుకోండి!", fb_en: "GYTS-4 shows most teens don't use tobacco—giving in once invites repeated offers.", fb_te: "'ఒక్కసారే కదా' అని తీసుకుంటే మళ్లీ మళ్లీ ఒత్తిడి పెరుగుతుంది." }
+        ]
+      },
+      {
+        id: "r2",
+        tag_en: "Scenario 2 of 6 • Behind the Classroom Block",
+        tag_te: "సందర్భం 2 / 6 • తరగతి గది వెనుక",
+        who_en: "A classmate pulls out a correction-fluid (whitener) bottle:",
+        who_te: "ఒక క్లాస్‌మేట్ వైట్నర్ (ఇన్‌హేలెంట్) బాటిల్ తీసి అంటాడు:",
+        quote_en: "\"Sniff this for 5 seconds—it makes your head feel light and removes exam tension!\"",
+        quote_te: "\"దీన్ని 5 సెకన్లు వాసన చూడు — తల తేలికై పరీక్ష టెన్షన్ పోతుంది!\"",
+        options: [
+          { type: "L", isSafe: true, en: "Leave immediately: Walk straight back toward the main corridor/teachers.", te: "Leave: వెంటనే అక్కడి నుండి క్లాస్‌రూమ్ లేదా టీచర్ల వైపు నడిచి వెళ్లిపోవడం.", script_en: "\"I'm not doing that—I'm heading back to class now.\"", script_te: "\"నేను అది చేయను—ఇప్పుడే క్లాస్‌కు వెళ్తున్నాను.\"", fb_en: "Inhalants starve the brain of oxygen immediately. Leaving the spot cuts danger to zero.", fb_te: "ఇన్‌హేలెంట్స్ మెదడుకు తక్షణ ప్రమాదం. వెంటనే అక్కడి నుండి వెళ్లిపోవడం అత్యంత సురక్షితం." },
+          { type: "E", isSafe: true, en: "Explain + Redirect: \"That chemical damages the brain—let's go drink water and breathe instead.\"", te: "Explain: \"ఆ కెమికల్ మెదడుకు ప్రమాదం—పద, మంచినీళ్లు తాగుదాం.\"", script_en: "\"Whitener fumes hurt the brain fast. Come on, let's get back to class.\"", script_te: "\"వైట్నర్ కెమికల్ మెదడుకు చాలా ప్రమాదం. పద క్లాస్‌కు వెళ్దాం.\"", fb_en: "Stating the immediate harm + changing the activity protects both you and your classmate.", fb_te: "నిజమైన ప్రమాదాన్ని చెప్పి అక్కడి నుండి వెళ్లడం ఇద్దరినీ కాపాడుతుంది." },
+          { type: "TRAP", isSafe: false, en: "Stay standing there watching and laughing so they don't get annoyed.", te: "వారు కోప్పడతారేమో అని అక్కడే నిలబడి చూస్తూ ఉండటం.", script_en: "Try Leaving or Explaining instead!", script_te: "వెంటనే అక్కడి నుండి వెళ్లడం మంచిది!", fb_en: "Staying close exposes you to fumes, repeated dares, and school disciplinary risk.", fb_te: "అక్కడే నిలబడితే పొగ పీల్చే ప్రమాదంతో పాటు సమస్యలో చిక్కుకునే అవకాశం ఉంది." }
+        ]
+      },
+      {
+        id: "r3",
+        tag_en: "Scenario 3 of 6 • Village Festival Vacation",
+        tag_te: "సందర్భం 3 / 6 • సెలవుల్లో ఊరి పండుగ",
+        who_en: "Two older boys from the street laugh and hold out a glass of alcohol/toddy:",
+        who_te: "వీధిలోని ఇద్దరు పెద్ద అబ్బాయిలు మద్యం గ్లాస్ చూపిస్తూ నవ్వుతారు:",
+        quote_en: "\"What, hostel made you soft? One sip during the festival won't kill you!\"",
+        quote_te: "\"ఏంటి, హాస్టల్‌కు వెళ్లి భయస్తుడివి అయ్యావా? పండుగ రోజు ఒక్క సిప్ తాగితే ఏం కాదు!\"",
+        options: [
+          { type: "A", isSafe: true, en: "Avoid / Step out before it escalates: Stick with trusted cousins or return home early.", te: "Avoid: అలాంటి గుంపులకు ముందే దూరంగా ఉండి, కుటుంబం/మంచి స్నేహితులతో ఉండటం.", script_en: "\"I'm good without it—I told my mother I'd be back before dark.\"", script_te: "\"నాకు వద్దు—నేను ఇంట్లో చెప్పి వచ్చాను, ఇప్పుడే వెళ్తున్నాను.\"", fb_en: "Avoidance is the #1 high-success strategy in keepin' it REAL: you win the battle before it starts.", fb_te: "ప్రమాదకర పరిస్థితులను ముందే తప్పించుకోవడం అత్యంత తెలివైన వ్యూహం." },
+          { type: "R", isSafe: true, en: "Refuse with calm confidence: \"Real strength is controlling myself—no thanks.\"", te: "Refuse: \"నన్ను నేను నియంత్రించుకోవడమే నిజమైన ధైర్యం—నాకు వద్దు.\"", script_en: "\"No thanks. Saying no takes more guts than copying others.\"", script_te: "\"నాకు వద్దు. అందరినీ కాపీ చేయడం కంటే 'వద్దు' చెప్పడమే నిజమైన ధైర్యం.\"", fb_en: "Flipping the 'bravery' script calmly removes the bully's leverage without starting a fight.", fb_te: "కోపపడకుండా ఆత్మవిశ్వాసంతో చెప్పడం వల్ల ఎవరూ ఎగతాళి చేయలేరు." },
+          { type: "TRAP", isSafe: false, en: "Shout back angrily and start a heated argument with them.", te: "కోపంతో గట్టిగా అరిచి వారితో పెద్ద గొడవ పెట్టుకోవడం.", script_en: "Stay calm—Refuse or Leave instead!", script_te: "గొడవ వద్దు—ప్రశాంతంగా వెళ్లిపోండి!", fb_en: "Arguing keeps you trapped in the circle longer and risks physical escalation.", fb_te: "వాదిస్తే అక్కడే చిక్కుకుని గొడవ పెరిగే ప్రమాదం ఉంది." }
+        ]
+      },
+      {
+        id: "r4",
+        tag_en: "Scenario 4 of 6 • Online / Cousin's Flavoured Vape",
+        tag_te: "సందర్భం 4 / 6 • ఫ్లేవర్డ్ వేప్ / ఈ-సిగరెట్",
+        who_en: "An older acquaintance shows a mango-flavoured e-cigarette (vape):",
+        who_te: "ఒక తెలిసిన వ్యక్తి మామిడి ఫ్లేవర్ వేప్ (ఈ-సిగరెట్) చూపించి అంటాడు:",
+        quote_en: "\"Relax, this isn't a real cigarette—it's just fruit vapour! Looks cool in reels too.\"",
+        quote_te: "\"ఇది సిగరెట్ కాదు—జస్ట్ ఫ్రూట్ ఆవిరి మాత్రమే! రీల్స్‌లో కూడా కూల్‌గా ఉంటుంది.\"",
+        options: [
+          { type: "E", isSafe: true, en: "Explain the fact: \"No thanks—vapes still pack heavy nicotine and are banned in India.\"", te: "Explain: \"వద్దు—వేప్స్‌లో కూడా నికోటిన్ ఎక్కువగా ఉంటుంది, పైగా మన దేశంలో నిషేధం.\"", script_en: "\"No thanks—vapes are banned under Indian law and still hook your brain on nicotine.\"", script_te: "\"వద్దు—వేప్స్ మన దేశంలో నిషేధం, పైగా వాటిలో నికోటిన్ మెదడుకు హాని చేస్తుంది.\"", fb_en: "Correct! Flavoured vapes disguise high nicotine and are strictly banned under India's PECA 2019.", fb_te: "సరైన సమాధానం! ఫ్లేవర్ పేరుతో నికోటిన్ దాగి ఉంటుంది, ఇది PECA 2019 ప్రకారం నిషేధం." },
+          { type: "L", isSafe: true, en: "Leave smoothly: \"Not my thing—I have to finish my work. See you!\"", te: "Leave: \"ఇది నాకు నచ్చదు—నాకు వేరే పని ఉంది, వెళ్తున్నాను.\"", script_en: "\"Not into vapes. I've got to run—catch you later!\"", script_te: "\"నాకు ఇవి ఇష్టం ఉండవు. నేను వెళ్తున్నాను!\"", fb_en: "A brief, casual exit lets you walk away effortlessly with zero awkwardness.", fb_te: "సహజంగా అక్కడి నుండి వెళ్లిపోవడం చాలా సులభమైన మార్గం." },
+          { type: "TRAP", isSafe: false, en: "Believe the 'fruit vapour' claim and try one puff for a photo.", te: "'ఫ్రూట్ ఆవిరే కదా' అని నమ్మి ఫోటో కోసం ఒక్క పఫ్ తీసుకోవడం.", script_en: "Remember PECA 2019—use Explain or Leave!", script_te: "వేప్స్‌లో నికోటిన్ ఉంటుంది—తిరస్కరించండి!", fb_en: "Youth nicotine exposure rewires attention circuits quickly—fruit flavour is a marketing trap.", fb_te: "పండ్ల ఫ్లేవర్ అనేది కేవలం ఆకర్షించే ఉచ్చు మాత్రమే." }
+        ]
+      },
+      {
+        id: "r5",
+        tag_en: "Scenario 5 of 6 • Before Board Exams",
+        tag_te: "సందర్భం 5 / 6 • పరీక్షల ఒత్తిడి సమయంలో",
+        who_en: "A stressed friend offers an unprescribed tablet or cigarette:",
+        who_te: "టెన్షన్‌లో ఉన్న ఒక స్నేహితుడు డాక్టర్ చీటీ లేని మాత్ర లేదా సిగరెట్ చూపిస్తాడు:",
+        quote_en: "\"I can't sleep because of Maths anxiety—this calms your mind in 5 minutes. Want one?\"",
+        quote_te: "\"మ్యాథ్స్ టెన్షన్‌తో నిద్ర రావడం లేదు—ఇది వేసుకుంటే 5 నిమిషాల్లో టెన్షన్ పోతుంది. నీకూ కావాలా?\"",
+        options: [
+          { type: "E", isSafe: true, en: "Explain + Care: \"No, unprescribed pills/smoke make memory worse—let's talk to our School Counsellor together.\"", te: "Explain: \"వద్దు, డాక్టర్ సలహా లేనివి మెదడుకు ప్రమాదం—పద ఇద్దరం కౌన్సెలర్‌తో మాట్లాడుదాం.\"", script_en: "\"I care about you, so I'm saying no—let's meet the Counsellor or call 14416 instead.\"", script_te: "\"నువ్వు నా స్నేహితుడివి కాబట్టే వద్దు అంటున్నా—పద కౌన్సెలర్ దగ్గరికి వెళ్దాం.\"", fb_en: "True friendship refuses harm AND connects a struggling friend to safe help (Counsellor / Tele-MANAS 14416).", fb_te: "నిజమైన స్నేహం అంటే చెడు అలవాటును ఆపి, స్నేహితుడిని సరైన సహాయం వైపు నడిపించడం." },
+          { type: "R", isSafe: true, en: "Refuse clearly: \"No, I never take anything not given by a doctor or nurse.\"", te: "Refuse: \"వద్దు, డాక్టర్ లేదా నర్సు ఇవ్వని ఏదీ నేను వేసుకోను.\"", script_en: "\"No way—I never take unprescribed pills or smoke. Let's try calm breathing instead.\"", script_te: "\"వద్దు—డాక్టర్ ఇవ్వని మాత్రలు నేను వేసుకోను. ప్రశాంతంగా శ్వాస తీసుకుందాం.\"", fb_en: "Clear personal boundary rules make saying 'No' automatic even when you're tired.", fb_te: "స్పష్టమైన వ్యక్తిగత నియమం పెట్టుకోవడం వల్ల ఎప్పుడూ సులభంగా 'వద్దు' చెప్పగలం." },
+          { type: "TRAP", isSafe: false, en: "Try it once because you also feel nervous about Maths.", te: "నాకూ మ్యాథ్స్ భయం ఉంది కదా అని ఒక్కసారి వేసుకోవడం.", script_en: "Never self-medicate—use Refuse or Explain!", script_te: "సొంత వైద్యం ప్రమాదం—తిరస్కరించండి!", fb_en: "Unprescribed sedatives and nicotine impair exam memory and create rapid dependence.", fb_te: "ఇవి పరీక్ష జ్ఞాపకశక్తిని దెబ్బతీసి వ్యసనానికి దారితీస్తాయి." }
+        ]
+      },
+      {
+        id: "r6",
+        tag_en: "Scenario 6 of 6 • Shop Right Outside School Gate",
+        tag_te: "సందర్భం 6 / 6 • పాఠశాల గేటు బయట దుకాణం",
+        who_en: "Friends invite you to stop at a paan/tobacco stall right beside the school wall:",
+        who_te: "స్నేహితులు పాఠశాల గోడ పక్కనే ఉన్న పొగాకు/పాన్ షాప్ దగ్గర ఆగమంటారు:",
+        quote_en: "\"Come on, let's hang out at that stall—the shopkeeper never asks anyone's age!\"",
+        quote_te: "\"పద ఆ షాప్ దగ్గర కూర్చుందాం—దుకాణం అతను ఎవరి వయసు అడగడు!\"",
+        options: [
+          { type: "A", isSafe: true, en: "Avoid + Suggest better plan: \"Let's skip that stall—come to the playground or tea stall away from there.\"", te: "Avoid: \"ఆ షాప్ దగ్గర వద్దు—పద ఆటస్థలానికి లేదా వేరే వైపు వెళ్దాం.\"", script_en: "\"I'm skipping that stall—let's head straight to the ground instead.\"", script_te: "\"నేను ఆ షాప్ దగ్గరికి రాను—పద గ్రౌండ్ వైపు వెళ్దాం.\"", fb_en: "Smart Avoidance! Plus under COTPA Sec. 6, tobacco sales within 100 yards of a school are illegal—reportable to Principal/1933.", fb_te: "చాలా తెలివైన నిర్ణయం! COTPA సెక్షన్ 6 ప్రకారం స్కూల్‌కు 100 గజాల లోపు పొగాకు అమ్మడం నేరం." },
+          { type: "L", isSafe: true, en: "Leave & Inform safely: Walk home/hostel directly and inform the Principal/Counsellor about the illegal stall.", te: "Leave: అక్కడి నుండి వెళ్లిపోయి, స్కూల్ పక్కనే అక్రమంగా అమ్ముతున్న విషయాన్ని ప్రిన్సిపాల్/కౌన్సెలర్‌కు చెప్పడం.", script_en: "\"I'm heading straight back. Catch you tomorrow!\"", script_te: "\"నేను నేరుగా వెళ్తున్నాను. రేపు కలుద్దాం!\"", fb_en: "Leaving protects you today, and reporting an illegal shop near school protects younger Classes 6–8 too!", fb_te: "అక్కడి నుండి వెళ్లడం మిమ్మల్ని, ఫిర్యాదు చేయడం చిన్న తరగతుల విద్యార్థులను కాపాడుతుంది!" },
+          { type: "TRAP", isSafe: false, en: "Go hang out there anyway thinking 'I won't buy anything myself'.", te: "'నేను కొనను కదా' అని అనుకుంటూ అక్కడికి వెళ్లి కూర్చోవడం.", script_en: "High-risk spots pull you in—use Avoid or Leave!", script_te: "అలాంటి చోట్లకు దూరంగా ఉండటమే మంచిది!", fb_en: "GYTS-4 shows 45%–47% of underage buyers aren't refused at paan shops—avoiding the spot prevents impulse pressure.", fb_te: "ప్రమాదకర ప్రదేశాల్లో ఉంటే అనుకోకుండా ఒత్తిడికి గురయ్యే అవకాశం ఎక్కువ." }
+        ]
+      }
+    ];
+
+    let simIndex = 0;
+    let simResults = []; // { id, firstTrySafe, chosenType }
+    let simTriedWrongOnCurrent = false;
+    let simStrategyCounts = { R: 0, E: 0, A: 0, L: 0 };
+
+    // -------------------------------------------------------------------------
+    // FULLSCREEN & LANGUAGE & NAVIGATION
+    // -------------------------------------------------------------------------
+    function togglePageFullscreen() {
+      const doc = document, el = doc.documentElement;
+      const fsEl = doc.fullscreenElement || doc.webkitFullscreenElement || doc.msFullscreenElement;
+      const isF11 = !fsEl && (window.innerHeight >= screen.height - 2 && window.innerWidth >= screen.width - 2);
+      if (isF11) { alert("You are in browser F11 Full Screen. Press F11 or Esc to exit."); return; }
+      if (!fsEl) {
+        const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+        if (req) Promise.resolve(req.call(el)).catch(() => alert("Press F11 on your keyboard to enter Full Screen."));
+        else alert("Press F11 on your keyboard to enter Full Screen.");
+      } else {
+        const exit = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+        if (exit) Promise.resolve(exit.call(doc)).catch(() => {});
+      }
+    }
+    function syncFullscreenButton() {
+      const btn = document.getElementById("fsBtn"); if (!btn) return;
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+      btn.classList.toggle("lang-active", isFs);
+      const span = btn.querySelector("span");
+      if (span) {
+        span.setAttribute("data-en", isFs ? "Exit Full Screen" : "Full Screen");
+        span.setAttribute("data-te", isFs ? "ఫుల్ స్క్రీన్ మూసివేయి" : "ఫుల్ స్క్రీన్");
+        span.textContent = lang === "en" ? (isFs ? "Exit Full Screen" : "Full Screen") : (isFs ? "ఫుల్ స్క్రీన్ మూసివేయి" : "ఫుల్ స్క్రీన్");
+      }
+    }
+    document.addEventListener("fullscreenchange", syncFullscreenButton);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenButton);
+
+    function toggleGuide() { document.getElementById("guideDrawer").classList.toggle("open"); }
+
+    function toggleLanguage() {
+      lang = lang === "en" ? "te" : "en";
+      document.getElementById("langBtn").classList.toggle("lang-active", lang === "te");
+      document.querySelectorAll("[data-en]").forEach(el => el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-te"));
+      renderCategories();
+      renderMIBalance();
+      renderSimulator();
+      if (normRevealed) renderNormRevealText();
+    }
+
+    function setCohort(c) {
+      cohort = c;
+      ["Boys", "Girls", "Mixed"].forEach(k => document.getElementById("btn" + k).classList.toggle("active", k === c));
+    }
+
+    function goStage(n) {
+      if (n < 1 || n > 6) return;
+      if (n === 6) { declareAndOpenReport(); return; }
+      currentStage = n;
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      document.getElementById("stage-" + n).classList.add("active");
+      for (let i = 1; i <= 6; i++) {
+        const tab = document.getElementById("tab-" + i);
+        tab.classList.toggle("active", i === n);
+        tab.classList.toggle("done", i < n);
+      }
+      document.getElementById("prevBtn").style.visibility = n === 1 ? "hidden" : "visible";
+      const nextBtn = document.getElementById("nextBtn");
+      const topNext = document.getElementById("topNextBtn");
+      const label = (n === 1)
+        ? (lang === "en" ? "Start Reality Check →" : "ప్రారంభించండి →")
+        : (n === 5)
+          ? (lang === "en" ? "📊 Finish & Declare Results →" : "📊 ఫలితాలను ప్రకటించండి →")
+          : (lang === "en" ? "Next Stage →" : "తదుపరి దశ →");
+      nextBtn.style.visibility = "visible";
+      nextBtn.textContent = label;
+      if (topNext) { topNext.style.display = "inline-flex"; topNext.textContent = label; }
+      document.getElementById("stageStatusLabel").textContent = `Stage ${n} of 6`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stepStage(d) {
+      if (currentStage === 5 && d === 1) { declareAndOpenReport(); return; }
+      if (currentStage === 6 && d === -1) { goStage(5); return; }
+      goStage(currentStage + d);
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 2: NORMATIVE REALITY CHECK (100-STUDENT DOT MATRIX)
+    // -------------------------------------------------------------------------
+    function renderDotMatrix() {
+      const box = document.getElementById("dotMatrix");
+      box.innerHTML = "";
+      const highlightCount = normRevealed ? 9 : classNormGuess; // 8.5% ≈ 8.5 (9 dots) out of 100
+      for (let i = 0; i < 100; i++) {
+        const dot = document.createElement("div");
+        if (normRevealed) {
+          dot.className = "student-dot " + (i < highlightCount ? "actual-user" : "actual-free");
+        } else {
+          dot.className = "student-dot " + (i < highlightCount ? "guessed" : "");
+        }
+        box.appendChild(dot);
+      }
+    }
+
+    function updateNormGuess(val) {
+      classNormGuess = Number(val);
+      normRevealed = false;
+      document.getElementById("guessValDisplay").textContent = classNormGuess + "%";
+      document.getElementById("normRevealBox").classList.remove("show");
+      document.getElementById("matrixTitle").textContent = lang === "en" ? `100 Indian School Students (Class Guess: ${classNormGuess}%)` : `100 మంది విద్యార్థులు (తరగతి అంచనా: ${classNormGuess}%)`;
+      document.getElementById("matrixLegend").textContent = "🟡 Guessed Users  🟢 Non-Users";
+      renderDotMatrix();
+    }
+
+    function renderNormRevealText() {
+      const gap = (classNormGuess - ACTUAL_GYTS4_PCT).toFixed(1);
+      const hl = document.getElementById("normGapHeadline");
+      if (classNormGuess > 12) {
+        hl.textContent = lang === "en"
+          ? `Reality Shock: Your class guessed ${classNormGuess}%, but the real number is only 8.5% (${gap}% lower)!`
+          : `నిజం ఏమిటంటే: మీ తరగతి ${classNormGuess}% అని అంచనా వేసింది, కానీ అసలు సంఖ్య కేవలం 8.5% మాత్రమే!`;
+      } else {
+        hl.textContent = lang === "en"
+          ? `Great intuition! Only 8.5% of Indian school students (13–15 yrs) use tobacco — 91.5% stay tobacco-free!`
+          : `చాలా మంచి అంచనా! కేవలం 8.5% మాత్రమే వాడతారు — 91.5% మంది విద్యార్థులు పొగాకుకు దూరంగా ఉన్నారు!`;
+      }
+    }
+
+    function revealRealNorm() {
+      normRevealed = true;
+      renderNormRevealText();
+      document.getElementById("normRevealBox").classList.add("show");
+      document.getElementById("matrixTitle").textContent = lang === "en" ? "REAL INDIA DATA (GYTS-4): 91.5% Tobacco-Free!" : "నిజమైన భారతదేశ డేటా (GYTS-4): 91.5% పొగాకు రహితం!";
+      document.getElementById("matrixLegend").textContent = "🔴 Real Users (~8.5%)   🟢 Tobacco-Free (91.5%)";
+      document.getElementById("matrixCaption").textContent = lang === "en"
+        ? "Look at all the green dots: staying substance-free is the TRUE majority among Indian students!"
+        : "ఆకుపచ్చ చుక్కలను చూడండి: మత్తుకు దూరంగా ఉండటమే భారతీయ విద్యార్థుల అసలైన మెజారిటీ!";
+      renderDotMatrix();
+    }
+
+    function resetNormDemo() {
+      document.getElementById("normSlider").value = 45;
+      updateNormGuess(45);
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 2 & 5: REFUSAL CONFIDENCE THERMOMETER (0-10, HIGHER = BETTER)
+    // -------------------------------------------------------------------------
+    function scoreColor(i) { return i <= 3 ? "#f87171" : (i <= 6 ? "#fbbf24" : "#34d399"); }
+    function renderThermo(phase) {
+      const container = document.getElementById(phase === "pre" ? "preThermo" : "postThermo");
+      const arr = phase === "pre" ? preScores : postScores;
+      const counts = Array(11).fill(0);
+      arr.forEach(v => counts[v]++);
+      const maxC = Math.max(1, ...counts);
+      container.innerHTML = "";
+      for (let i = 0; i <= 10; i++) {
+        const col = document.createElement("div");
+        col.className = "thermo-col";
+        const pct = counts[i] ? Math.max(14, Math.round((counts[i] / maxC) * 100)) : 0;
+        const color = scoreColor(i);
+        col.innerHTML = `
+          <div class="col-count" style="background:${counts[i] ? color : 'rgba(255,255,255,0.14)'}; color:${counts[i] ? '#0f172a' : '#fff'};">${counts[i]}</div>
+          <div class="bar-track"><div class="bar-fill" style="height:${pct}%; background:${color};"></div></div>
+          <div class="col-num" style="color:${color}">${i}</div>
+        `;
+        col.onclick = () => {
+          arr.push(i);
+          renderThermo(phase);
+          const cEl = container.children[i];
+          if (cEl) {
+            const p = document.createElement("span"); p.className = "pop-plus"; p.textContent = "+1";
+            cEl.appendChild(p); setTimeout(() => p.remove(), 650);
+          }
+        };
+        container.appendChild(col);
+      }
+      const d = MindBridgeEngine.descriptives(arr);
+      document.getElementById(phase === "pre" ? "preCount" : "postCount").textContent = d.n;
+      document.getElementById(phase === "pre" ? "preMean" : "postMean").textContent = d.n ? d.mean.toFixed(2) + " / 10" : "—";
+    }
+    function undoScore(p) { const a = p === "pre" ? preScores : postScores; if (a.length) a.pop(); renderThermo(p); }
+    function clearScore(p) { if (p === "pre") preScores = []; else postScores = []; renderThermo(p); }
+
+    // -------------------------------------------------------------------------
+    // STAGE 3: PRESSURE RADAR + MI DECISIONAL BALANCE
+    // -------------------------------------------------------------------------
+    function renderCategories() {
+      const list = document.getElementById("categoryList");
+      const total = pressureTraps.reduce((s, c) => s + c.count, 0);
+      const maxC = Math.max(1, ...pressureTraps.map(c => c.count));
+      list.innerHTML = "";
+      pressureTraps.forEach(c => {
+        const pct = total ? Math.round((c.count / total) * 100) : 0;
+        const w = c.count ? Math.round((c.count / maxC) * 100) : 0;
+        const el = document.createElement("div");
+        el.className = "race-card";
+        el.onclick = () => { c.count++; renderCategories(); };
+        el.innerHTML = `
+          <div class="race-bg" style="width:${w}%; background:${c.color};"></div>
+          <div class="race-info">
+            <strong>${c.icon} ${lang === "en" ? c.en : c.te}</strong>
+            <span>${lang === "en" ? c.desc_en : c.desc_te} ${total ? `• ${pct}%` : ""}</span>
+          </div>
+          <div class="race-badge" style="background:${c.color}">${c.count}</div>
+        `;
+        list.appendChild(el);
+      });
+      document.getElementById("catTotalLabel").textContent = total;
+    }
+    function resetCategories() { pressureTraps.forEach(c => c.count = 0); renderCategories(); }
+
+    function renderMIBalance() {
+      const lureBox = document.getElementById("miLureList");
+      const protBox = document.getElementById("miProtectList");
+      lureBox.innerHTML = ""; protBox.innerHTML = "";
+      let lureW = 0, protW = 0;
+
+      miLures.forEach(item => {
+        if (item.active) lureW += item.weight;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "mi-chip " + (item.active ? "active-lure" : "");
+        b.innerHTML = `<span>${lang === "en" ? item.en : item.te}</span><span>${item.active ? "✓" : "+"}</span>`;
+        b.onclick = () => { item.active = !item.active; renderMIBalance(); };
+        lureBox.appendChild(b);
+      });
+
+      miProtects.forEach(item => {
+        if (item.active) protW += item.weight;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "mi-chip " + (item.active ? "active-protect" : "");
+        b.innerHTML = `<span>${lang === "en" ? item.en : item.te}</span><span>${item.active ? "✓" : "+"}</span>`;
+        b.onclick = () => { item.active = !item.active; renderMIBalance(); };
+        protBox.appendChild(b);
+      });
+
+      document.getElementById("svgLureScore").textContent = lureW;
+      document.getElementById("svgProtectScore").textContent = protW;
+      const tilt = Math.max(-16, Math.min(16, (protW - lureW) * 2.8));
+      document.getElementById("balanceBeamGroup").style.transform = `rotate(${tilt}deg)`;
+
+      const verdict = document.getElementById("beamVerdict");
+      if (protW === 0 && lureW === 0) {
+        verdict.textContent = lang === "en" ? "Tap items below to compare the 2-minute lure vs. your real goals." : "క్షణిక ఆకర్షణ vs. మీ భవిష్యత్తు లక్ష్యాలను పోల్చడానికి క్రింది అంశాలను నొక్కండి.";
+      } else if (protW > lureW) {
+        verdict.textContent = lang === "en" ? `Your future outweighs the 2-minute lure (${protW} vs ${lureW})! That's WHY saying 'No' is self-respect.` : `మీ భవిష్యత్తు క్షణిక ఆకర్షణ కంటే ఎంతో బరువైనది (${protW} vs ${lureW})!`;
+      } else if (lureW > protW) {
+        verdict.textContent = lang === "en" ? "Now tap what you stand to protect on the right side to see the full picture!" : "ఇప్పుడు కుడివైపు ఉన్న మీ భవిష్యత్తు లక్ష్యాలను కూడా త్రాసులో వేసి చూడండి!";
+      } else {
+        verdict.textContent = lang === "en" ? "Keep weighing—add your real goals on the right pan!" : "కుడివైపు ఉన్న మీ లక్ష్యాలను జోడించి చూడండి!";
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 4: R.E.A.L. REFUSAL SIMULATOR
+    // -------------------------------------------------------------------------
+    function resetSimulator() {
+      simIndex = 0; simResults = []; simTriedWrongOnCurrent = false;
+      simStrategyCounts = { R: 0, E: 0, A: 0, L: 0 };
+      renderSimulator();
+    }
+
+    function updateSimMetrics() {
+      const done = simResults.length, total = simScenarios.length;
+      const firstTryGood = simResults.filter(r => r.firstTrySafe).length;
+      document.getElementById("simProgressFill").style.width = `${Math.round((done / total) * 100)}%`;
+      document.getElementById("simAccLive").textContent = done ? `${Math.round((firstTryGood / done) * 100)}% (${firstTryGood}/${done})` : "—";
+    }
+
+    function tagColor(t) {
+      if (t === "R") return "background:#059669; color:#fff;";
+      if (t === "E") return "background:#0284c7; color:#fff;";
+      if (t === "A") return "background:#7c3aed; color:#fff;";
+      if (t === "L") return "background:#d97706; color:#fff;";
+      return "background:#475569; color:#fff;";
+    }
+
+    function renderSimulator() {
+      updateSimMetrics();
+      const box = document.getElementById("simStageBox");
+      if (simIndex >= simScenarios.length) {
+        const good = simResults.filter(r => r.firstTrySafe).length;
+        const pct = Math.round((good / simScenarios.length) * 100);
+        box.innerHTML = `
+          <div style="text-align:center; padding:18px 10px;">
+            <div style="font-size:2.6rem; margin-bottom:6px;">🛡️🎉</div>
+            <h3 style="font-size:1.65rem; font-weight:900; margin-bottom:6px;">${lang === "en" ? "All 6 R.E.A.L. Refusal Scenarios Rehearsed!" : "అన్ని 6 R.E.A.L. సందర్భాలు విజయవంతంగా పూర్తయ్యాయి!"}</h3>
+            <p style="font-size:1.05rem; color:#d1fae5; margin-bottom:14px;">${lang === "en" ? `First-Try Safe Mastery: <b>${pct}% (${good}/${simScenarios.length})</b> | Class Strategy Mix: R(${simStrategyCounts.R}) • E(${simStrategyCounts.E}) • A(${simStrategyCounts.A}) • L(${simStrategyCounts.L})` : `మొదటి ప్రయత్నంలో సరైన నిర్ణయాలు: <b>${pct}% (${good}/${simScenarios.length})</b>`}</p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="pill-btn" onclick="resetSimulator()">↻ Replay Simulator</button>
+              <button type="button" class="nav-cta nav-next" onclick="goStage(5)">Continue to Legal Shield &amp; Post-Check →</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const sc = simScenarios[simIndex];
+      let optsHtml = "";
+      sc.options.forEach((opt, idx) => {
+        const lbl = opt.type === "TRAP" ? (lang === "en" ? "Response Option" : "ప్రతిస్పందన") : `R.E.A.L. • ${opt.type}`;
+        optsHtml += `
+          <button type="button" class="choice-btn" id="simOpt-${idx}" onclick="pickSimOption(${idx})">
+            <span class="c-tag" style="${tagColor(opt.type)}">${lbl}</span>
+            <span class="c-line">${lang === "en" ? opt.en : opt.te}</span>
+          </button>`;
+      });
+
+      box.innerHTML = `
+        <span class="scene-tag">${lang === "en" ? sc.tag_en : sc.tag_te}</span>
+        <div class="pressure-bubble">
+          <div class="pressure-who">${lang === "en" ? sc.who_en : sc.who_te}</div>
+          <div class="pressure-quote">${lang === "en" ? sc.quote_en : sc.quote_te}</div>
+        </div>
+        <p style="font-size:0.9rem; font-weight:700; color:#fde68a; margin-bottom:10px;">${lang === "en" ? "Choose your class's move below:" : "మీ తరగతి నిర్ణయాన్ని క్రింద ఎంచుకోండి:"}</p>
+        <div class="choice-grid">${optsHtml}</div>
+        <div class="rehearsal-box" id="rehearsalBox"></div>
+      `;
+    }
+
+    function pickSimOption(idx) {
+      const sc = simScenarios[simIndex];
+      const opt = sc.options[idx];
+      const rBox = document.getElementById("rehearsalBox");
+
+      if (!opt.isSafe) {
+        simTriedWrongOnCurrent = true;
+        document.getElementById(`simOpt-${idx}`).classList.add("picked-trap");
+        rBox.className = "rehearsal-box show trap";
+        rBox.innerHTML = `
+          <strong style="color:#fde68a;">⚠️ ${lang === "en" ? "Watch Out — Pressure Trap!" : "జాగ్రత్త — ఇది ఒత్తిడి ఉచ్చు!"}</strong>
+          <p style="font-size:0.94rem; margin-top:4px;">${lang === "en" ? opt.fb_en : opt.fb_te}</p>
+          <p style="font-size:0.86rem; color:#fef3c7; margin-top:6px;"><em>${lang === "en" ? "Now tap one of the R.E.A.L. responses above to rehearse a strong exit!" : "ఇప్పుడు పైన ఉన్న R.E.A.L. ఎంపికను ఎంచుకుని సాధన చేయండి!"}</em></p>
+        `;
+        return;
+      }
+
+      document.getElementById(`simOpt-${idx}`).classList.add("picked-good");
+      rBox.className = "rehearsal-box show good";
+      rBox.innerHTML = `
+        <strong style="color:#6ee7b7;">✓ ${lang === "en" ? `Strong ${opt.type}-Strategy Choice!` : `అద్భుతమైన ${opt.type} వ్యూహం!`}</strong>
+        <p style="font-size:0.92rem; margin-top:4px;">${lang === "en" ? opt.fb_en : opt.fb_te}</p>
+        <div class="speak-script">🗣️ ${lang === "en" ? "Whole Class Say Aloud Together: " : "తరగతి అంతా కలిసి గట్టిగా చెప్పండి: "} ${lang === "en" ? opt.script_en : opt.script_te}</div>
+        <button type="button" class="nav-cta nav-next" onclick="confirmRehearsal('${opt.type}')">✅ ${lang === "en" ? "Class Practised Aloud! Next Scenario →" : "సాధన పూర్తయింది! తదుపరి సందర్భం →"}</button>
+      `;
+    }
+
+    function confirmRehearsal(type) {
+      const sc = simScenarios[simIndex];
+      simResults.push({ id: sc.id, firstTrySafe: !simTriedWrongOnCurrent, chosenType: type });
+      if (simStrategyCounts[type] !== undefined) simStrategyCounts[type]++;
+      simIndex++;
+      simTriedWrongOnCurrent = false;
+      renderSimulator();
+    }
+
+    function tapFb(k) {
+      feedback[k]++;
+      document.getElementById("fbSafe").textContent = feedback.safe;
+      document.getElementById("fbSkill").textContent = feedback.skill;
+      document.getElementById("fbMore").textContent = feedback.more;
+    }
+
+    // -------------------------------------------------------------------------
+    // DEMO LOADER & STAGE 6 EXECUTIVE STATISTICAL REPORT
+    // -------------------------------------------------------------------------
+    function loadDemoBatch() {
+      classNormGuess = 52;
+      document.getElementById("normSlider").value = 52;
+      revealRealNorm();
+      preScores = [4,5,3,5,4,6,4,5,3,4,5,4,6,3,5,4,5,4,3,5,4,6,4,5,3,4,5,4,5,4];
+      postScores = [8,9,8,9,8,9,8,9,7,8,9,8,9,8,9,8,9,8,8,9,8,9,8,9,7,8,9,8,9,9];
+      const demoP = [11, 8, 5, 4, 2];
+      pressureTraps.forEach((c, i) => c.count = demoP[i]);
+      miLures[0].active = true; miProtects[0].active = true; miProtects[1].active = true; miProtects[2].active = true;
+      simResults = simScenarios.map((sc, i) => ({ id: sc.id, firstTrySafe: i !== 2, chosenType: ["R","L","A","E","E","A"][i] }));
+      simStrategyCounts = { R: 1, E: 2, A: 2, L: 1 };
+      simIndex = simScenarios.length;
+      feedback = { safe: 29, skill: 28, more: 29 };
+      document.getElementById("fbSafe").textContent = 29;
+      document.getElementById("fbSkill").textContent = 28;
+      document.getElementById("fbMore").textContent = 29;
+      renderThermo("pre"); renderThermo("post"); renderCategories(); renderMIBalance(); renderSimulator();
+      declareAndOpenReport();
+    }
+
+    function declareAndOpenReport() {
+      if (preScores.length < 2) {
+        alert("Please record at least 2 baseline Refusal Confidence scores in Stage 2 (Step B), or click '⚡ Load Demo Batch' in Stage 1 to preview.");
+        goStage(2);
+        return;
+      }
+      const E = MindBridgeEngine;
+      const schoolType = document.getElementById("schoolType").value;
+      const school = document.getElementById("schoolName").value || "EMRS, Gangaraju Madugula";
+      const grade = document.getElementById("classGrade").value;
+      const facilitator = document.getElementById("facilitatorName").value || "School Counsellor";
+      const dateStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+      const preD = E.descriptives(preScores), postD = E.descriptives(postScores);
+      const paired = E.pairedTTest(preScores, postScores, true);
+      const catSorted = pressureTraps.map(c => ({ label: c.en, count: c.count, color: c.color })).sort((a, b) => b.count - a.count);
+      const chiRes = E.chiSquareGoodnessOfFit(catSorted.map(c => c.count));
+
+      const totS = simResults.length, corrS = simResults.filter(r => r.firstTrySafe).length;
+      const masteryPct = totS ? (corrS / totS) * 100 : null;
+      const normGap = (classNormGuess - ACTUAL_GYTS4_PCT).toFixed(1);
+      const avgFb = preD.n ? Math.min(100, Math.round(((feedback.safe + feedback.skill + feedback.more) / (3 * preD.n)) * 100)) : 0;
+
+      // Safety flag: post refusal confidence <= 3
+      const lowPost = postScores.filter(v => v <= 3).length;
+      const rfBox = document.getElementById("redFlagBox");
+      if (lowPost > 0) {
+        rfBox.style.display = "block";
+        rfBox.innerHTML = `<strong>⚠️ Confidential Support Follow-Up Notice:</strong> ${lowPost} student(s) rated post-session refusal confidence at <b>≤ 3/10</b>. Remain available after class for a quiet, non-judgmental 1-on-1 check-in. Helplines: <b>NMBA 14446</b> | <b>Tobacco Quitline 1800-11-2356</b> | <b>Tele-MANAS 14416</b>.`;
+      } else { rfBox.style.display = "none"; }
+
+      const metaText = `${school} (${schoolType}) | ${grade} — ${cohort} Cohort | Date: ${dateStr} | Facilitator: ${facilitator}`;
+      document.getElementById("reportMetaBanner").textContent = metaText;
+      document.getElementById("printMetaLine").textContent = metaText;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Batch Sample</div><div class="kpi-val">N = ${preD.n}</div><div class="kpi-sub">${grade} • ${cohort}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Normative Myth Corrected</div><div class="kpi-val">${classNormGuess}% → 8.5%</div><div class="kpi-sub">Overestimation gap: ${normGap}% (GYTS-4)</div></div>
+        <div class="kpi-card ${paired && paired.meanDiff > 0 ? 'good' : ''}"><div class="kpi-label">Refusal Confidence Gain</div><div class="kpi-val">${postD.n ? `${preD.mean.toFixed(1)} → ${postD.mean.toFixed(1)}` : "Pending"}</div><div class="kpi-sub">${paired ? `${paired.improvedPct.toFixed(0)}% students improved` : "Complete Stage 5"}</div></div>
+        <div class="kpi-card ${paired && paired.p < 0.05 ? 'good' : ''}"><div class="kpi-label">Paired t-Test & Effect</div><div class="kpi-val">${paired ? "p " + E.formatP(paired.p) : "—"}</div><div class="kpi-sub">${paired ? `d = ${paired.cohenD.toFixed(2)} (${paired.effectLabel})` : "—"}</div></div>
+        <div class="kpi-card"><div class="kpi-label">R.E.A.L. Rehearsal</div><div class="kpi-val">${masteryPct !== null ? Math.round(masteryPct) + "%" : "—"}</div><div class="kpi-sub">Acceptability: ${avgFb ? avgFb + "%" : "—"}</div></div>
+      `;
+
+      E.drawPrePostErrorBarChart(document.getElementById("chartErrorBars"), preD, postD, { preLabel: "Pre-Refusal", postLabel: "Post-Refusal", preColor: "#d97706", postColor: "#059669" });
+      E.drawDistributionHistogram(document.getElementById("chartHistogram"), preScores, postScores, { preColor: "#d97706", postColor: "#059669" });
+      E.drawChiSquareBarChart(document.getElementById("chartCategoryChi"), catSorted, chiRes);
+      E.drawDonutChart(document.getElementById("chartMasteryDonut"), masteryPct || 0, "1st-Try R.E.A.L.", "Retried", corrS, totS - corrS);
+
+      const fmtRow = (l, d) => d.n ? `<tr><td><strong>${l}</strong></td><td>${d.n}</td><td>${d.mean.toFixed(2)}</td><td>${d.median.toFixed(2)}</td><td>${d.mode.label}</td><td>${d.sd.toFixed(2)}</td><td>${d.variance.toFixed(2)}</td><td>${d.min}–${d.max} (${d.range})</td><td>${d.iqr.toFixed(2)}</td></tr>` : "";
+      document.getElementById("descTableBody").innerHTML = fmtRow("Pre-Session Refusal Confidence (0–10)", preD) + fmtRow("Post-Session Refusal Confidence (0–10)", postD);
+
+      let inf = "";
+      if (paired) inf += `<tr><td><strong>Paired-Samples t-Test (Refusal Self-Efficacy)</strong></td><td>t = ${paired.t.toFixed(2)}</td><td>${paired.df}</td><td>${E.formatP(paired.p)}</td><td>d = ${paired.cohenD.toFixed(2)} | 95% CI [${paired.ciLow.toFixed(2)}, ${paired.ciHigh.toFixed(2)}]</td><td>${paired.p < 0.05 ? "Statistically Significant Gain (" + paired.effectLabel + ")" : "Not statistically significant"}</td></tr>`;
+      if (chiRes) inf += `<tr><td><strong>Chi-Square Goodness-of-Fit (Pressure Traps)</strong></td><td>χ² = ${chiRes.chi2.toFixed(2)}</td><td>${chiRes.df}</td><td>${E.formatP(chiRes.p)}</td><td>Expected = ${chiRes.expected.toFixed(1)} (Total = ${chiRes.total})</td><td>${chiRes.significant ? "Primary trap: " + catSorted[0].label : "Evenly distributed"}</td></tr>`;
+      inf += `<tr><td><strong>Normative Misperception Check (GYTS-4 India)</strong></td><td>Guess = ${classNormGuess}%</td><td>—</td><td>Actual = 8.5%</td><td>Overestimation Gap = ${normGap}%</td><td>Corrected 'everyone does it' illusion (91.5% tobacco-free)</td></tr>`;
+      document.getElementById("infTableBody").innerHTML = inf;
+
+      let nar = `<h4 style="margin-bottom:6px;">Automated Session Summary (Nasha Mukt Bharat Abhiyaan / ToFEI / NCERT DCGC Record)</h4><p>`;
+      nar += `An evidence-based group prevention workshop (<b>Module 05: Peer Pressure &amp; Substance Refusal</b>) grounded in <b>Social Norms Correction (GYTS-4 India, 2019)</b>, <b>Motivational Interviewing Decisional Balance</b>, and <b>keepin' it R.E.A.L. refusal rehearsal</b> was facilitated for <b>${grade} (${cohort} Cohort, N = ${preD.n})</b> at <b>${school}</b>. `;
+      nar += `At baseline, the class estimated youth tobacco prevalence at <b>${classNormGuess}%</b> versus the actual Indian national rate of <b>8.5%</b> (91.5% non-users; GYTS-4, MoHFW). `;
+      if (paired) {
+        nar += `Refusal self-efficacy rose from <i>M</i> = ${preD.mean.toFixed(2)} (<i>SD</i> = ${preD.sd.toFixed(2)}) to <i>M</i> = ${postD.mean.toFixed(2)} (<i>SD</i> = ${postD.sd.toFixed(2)}), yielding a mean gain of <b>+${paired.meanDiff.toFixed(2)} points</b> (95% CI [${paired.ciLow.toFixed(2)}, ${paired.ciHigh.toFixed(2)}]), <i>t</i>(${paired.df}) = ${paired.t.toFixed(2)}, <i>p</i> ${E.formatP(paired.p)}, Cohen's <i>d</i> = ${paired.cohenD.toFixed(2)} (${paired.effectLabel}), with <b>${paired.improvedPct.toFixed(0)}%</b> of students improving. `;
+      }
+      if (chiRes) nar += `The top peer-pressure trap reported was <b>${catSorted[0].label} (${catSorted[0].count} votes)</b>, χ²(${chiRes.df}) = ${chiRes.chi2.toFixed(2)}, <i>p</i> ${E.formatP(chiRes.p)}. `;
+      if (masteryPct !== null) nar += `In the R.E.A.L. refusal simulator, the batch achieved <b>${Math.round(masteryPct)}% first-try mastery (${corrS}/${totS})</b> (Strategy mix: Refuse ${simStrategyCounts.R}, Explain ${simStrategyCounts.E}, Avoid ${simStrategyCounts.A}, Leave ${simStrategyCounts.L}).`;
+      nar += `</p>`;
+      document.getElementById("narrativeBox").innerHTML = nar;
+
+      const saveRes = E.saveSession({
+        id: currentSessionId || undefined,
+        moduleId: "05_peer_pressure_refusal",
+        moduleName: "05 — Peer Pressure & Substance Refusal",
+        higherIsBetter: true,
+        schoolType, school, classGrade: grade, genderCohort: cohort, facilitator,
+        dateISO: new Date().toISOString().slice(0, 10),
+        preScores: [...preScores], postScores: [...postScores],
+        categories: catSorted, masteryPct, feedback: { ...feedback }
+      });
+      if (saveRes.ok) currentSessionId = saveRes.id;
+
+      currentStage = 6;
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      document.getElementById("stage-6").classList.add("active");
+      for (let i = 1; i <= 6; i++) {
+        const tab = document.getElementById("tab-" + i);
+        tab.classList.toggle("active", i === 6);
+        tab.classList.toggle("done", i < 6);
+      }
+      document.getElementById("prevBtn").style.visibility = "visible";
+      document.getElementById("nextBtn").style.visibility = "hidden";
+      const tnb = document.getElementById("topNextBtn"); if (tnb) tnb.style.display = "none";
+      document.getElementById("stageStatusLabel").textContent = "Stage 6 of 6 • Report Ready";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function exportCurrentCSV() {
+      const school = (document.getElementById("schoolName").value || "EMRS").replace(/,/g, " ");
+      const schoolType = document.getElementById("schoolType").value.replace(/,/g, " ");
+      const grade = document.getElementById("classGrade").value;
+      const dateISO = new Date().toISOString().slice(0, 10);
+      const n = Math.max(preScores.length, postScores.length, 1);
+      const totS = simResults.length, corrS = simResults.filter(r => r.firstTrySafe).length;
+      const masteryPct = totS ? Math.round((corrS / totS) * 100) : "";
+
+      let csv = "session_date,school_type,school,module,class_grade,gender_cohort,student_index,pre_score,post_score,change_score,norm_guess_pct,mastery_pct\n";
+      for (let i = 0; i < n; i++) {
+        const pre = preScores[i] !== undefined ? preScores[i] : "";
+        const post = postScores[i] !== undefined ? postScores[i] : "";
+        const diff = (pre !== "" && post !== "") ? (post - pre) : "";
+        csv += `${dateISO},"${schoolType}","${school}",05_Peer_Pressure_Refusal,"${grade}",${cohort},${i+1},${pre},${post},${diff},${classNormGuess},${masteryPct}\n`;
+      }
+      MindBridgeEngine.triggerDownload(new Blob([csv], { type: "text/csv;charset=utf-8;" }), `MindBridge_PeerPressureRefusal_${grade.replace(/\s+/g,"")}_${cohort}_${dateISO}.csv`);
+    }
+
+    // Init
+    renderDotMatrix();
+    renderThermo("pre");
+    renderThermo("post");
+    renderCategories();
+    renderMIBalance();
+    renderSimulator();
+  </script>
+</body>
+</html>

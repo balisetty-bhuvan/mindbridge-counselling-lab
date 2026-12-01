@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>06 — Digital Wellbeing &amp; Screen Habits | MindBridge Counselling Lab</title>
+  <style>
+    :root {
+      --bg-deep: #070d1f;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-strong: rgba(255, 255, 255, 0.13);
+      --text-light: #f8fafc;
+      --text-dim: rgba(226, 232, 240, 0.86);
+      --accent-1: #4338ca;
+      --accent-2: #0284c7;
+      --accent-glow: rgba(56, 189, 248, 0.34);
+      --grad: linear-gradient(135deg, #4338ca, #0284c7);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { min-height: 100%; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
+      background:
+        radial-gradient(ellipse at 14% 16%, rgba(67, 56, 202, 0.36) 0%, transparent 48%),
+        radial-gradient(ellipse at 86% 22%, rgba(2, 132, 199, 0.3) 0%, transparent 46%),
+        radial-gradient(ellipse at 50% 96%, rgba(16, 185, 129, 0.18) 0%, transparent 48%),
+        linear-gradient(155deg, #060b1a 0%, #0d1b38 52%, #082338 100%);
+      background-attachment: fixed;
+      color: var(--text-light);
+      line-height: 1.54;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: relative; z-index: 90;
+      background: rgba(6, 11, 26, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 9px 20px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .top-title h1 { font-size: 1.14rem; font-weight: 800; letter-spacing: -0.2px; }
+    .top-title p { font-size: 0.78rem; color: var(--text-dim); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff; text-decoration: none;
+      padding: 8px 15px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .pill-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+    .pill-btn.lang-active { background: #fbbf24; color: #0f172a; border-color: #fbbf24; }
+
+    /* Guide Drawer */
+    .guide-drawer { display: none; max-width: 1120px; margin: 14px auto 0; padding: 0 20px; }
+    .guide-drawer.open { display: block; }
+    .guide-inner {
+      background: rgba(10, 22, 48, 0.96); border: 1.5px solid rgba(56, 189, 248, 0.4);
+      border-radius: 20px; padding: 20px;
+    }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 12px; }
+    .guide-card { background: rgba(255,255,255,0.06); border-radius: 14px; padding: 14px; font-size: 0.88rem; color: #e2e8f0; }
+    .guide-card h4 { color: #7dd3fc; margin-bottom: 5px; font-size: 0.94rem; }
+
+    /* Stepper */
+    .stepper-wrap { max-width: 1120px; width: 100%; margin: 12px auto 0; padding: 0 20px; }
+    .stepper-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stepper {
+      flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px; padding: 6px; overflow-x: auto;
+    }
+    .step-tab {
+      flex: 1; min-width: 112px;
+      background: transparent; border: none; color: rgba(226,232,240,0.74);
+      padding: 9px 11px; border-radius: 999px;
+      font-size: 0.83rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .step-tab:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .step-tab.active { background: var(--grad); color: #fff; box-shadow: 0 6px 18px var(--accent-glow); }
+    .step-tab.done { color: #7dd3fc; }
+    .step-dot {
+      width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.18);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800;
+    }
+
+    /* Stage Shell */
+    .stage-shell { flex: 1; max-width: 1120px; width: 100%; margin: 14px auto 16px; padding: 0 20px; }
+    .stage { display: none; animation: stageFade 0.34s cubic-bezier(.22,1,.36,1); }
+    .stage.active { display: block; }
+    @keyframes stageFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .glass-panel {
+      background: rgba(12, 24, 52, 0.74);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: var(--radius-xl);
+      padding: 24px 26px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.36);
+    }
+    .stage-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.38);
+      padding: 4px 13px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
+      color: #7dd3fc; margin-bottom: 8px;
+    }
+    .stage-title {
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem); font-weight: 900; line-height: 1.18; letter-spacing: -0.4px;
+      margin-bottom: 6px;
+      background: linear-gradient(95deg, #ffffff 0%, #bae6fd 65%, #fde68a 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stage-prompt { font-size: clamp(0.95rem, 1.5vw, 1.1rem); color: var(--text-dim); margin-bottom: 18px; max-width: 890px; }
+
+    /* Setup Grid */
+    .setup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .field-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 12px 14px; }
+    .field-box label { display: block; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #7dd3fc; margin-bottom: 7px; }
+    .field-box input, .field-box select {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.2); background: rgba(6, 11, 26, 0.78); color: #fff;
+      font-size: 1rem; font-weight: 600;
+    }
+    .field-box select option { background: #0f172a; color: #fff; }
+    .big-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .big-pill {
+      flex: 1; min-width: 78px; padding: 9px 10px; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.07); color: #e2e8f0;
+      font-size: 0.96rem; font-weight: 800; cursor: pointer;
+    }
+    .big-pill.active { background: var(--grad); color: #fff; border-color: transparent; }
+
+    .evidence-strip { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .ev-badge { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 11px 13px; font-size: 0.84rem; color: #cbd5e1; }
+    .ev-badge strong { display: block; color: #fde68a; font-size: 0.86rem; margin-bottom: 2px; }
+
+    /* =====================================================================
+       STAGE 2: 24-HOUR BRAIN BUDGET DISPLACEMENT SIMULATOR (IAP 2022 + CARTER)
+       ===================================================================== */
+    .budget-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; align-items: stretch; margin-bottom: 20px; }
+    @media (max-width: 860px) { .budget-grid { grid-template-columns: 1fr; } }
+
+    .budget-card {
+      background: rgba(6, 11, 26, 0.62); border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: 20px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .hours-readout { display: flex; justify-content: space-between; align-items: baseline; margin: 10px 0 4px; }
+    .hours-big { font-size: 2.4rem; font-weight: 900; color: #38bdf8; line-height: 1; }
+    .range-slider { width: 100%; height: 14px; border-radius: 999px; accent-color: #38bdf8; cursor: pointer; margin: 10px 0 12px; }
+
+    .bedtime-toggle {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.18);
+      border-radius: 14px; padding: 12px 14px; cursor: pointer; margin: 8px 0 12px;
+    }
+    .bedtime-toggle.active-warn { background: rgba(239, 68, 68, 0.22); border-color: #f87171; }
+    .toggle-pill {
+      padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
+      background: #10b981; color: #052e16;
+    }
+    .bedtime-toggle.active-warn .toggle-pill { background: #ef4444; color: #fff; }
+
+    .displacement-alert {
+      border-radius: 14px; padding: 13px 15px; font-size: 0.88rem; margin-top: 8px;
+      transition: all 0.25s ease;
+    }
+    .alert-ok { background: rgba(16, 185, 129, 0.2); border: 1.5px solid #34d399; color: #d1fae5; }
+    .alert-mid { background: rgba(245, 158, 11, 0.22); border: 1.5px solid #fbbf24; color: #fef3c7; }
+    .alert-high { background: rgba(239, 68, 68, 0.24); border: 1.5px solid #f87171; color: #fee2e2; }
+
+    .wheel-legend { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; font-size: 0.83rem; }
+    .wl-item { display: flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.05); padding: 6px 10px; border-radius: 9px; }
+    .wl-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+
+    .aser-strip {
+      margin-top: 10px; padding: 10px 13px; border-radius: 12px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(125, 211, 252, 0.35);
+      font-size: 0.82rem; color: #e0f2fe;
+    }
+
+    /* Scale Card (0-10) */
+    .scale-card { background: rgba(6, 11, 26, 0.56); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 16px; }
+    .thermo-legend { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 0.94rem; font-weight: 700; color: #e2e8f0; }
+    .thermo-stage { display: grid; grid-template-columns: repeat(11, 1fr); gap: 7px; align-items: end; min-height: 170px; }
+    @media (max-width: 820px) { .thermo-stage { grid-template-columns: repeat(6, 1fr); min-height: auto; } }
+    .thermo-col {
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      cursor: pointer; user-select: none; position: relative;
+      padding: 7px 3px 8px; border-radius: 14px;
+      background: rgba(255,255,255,0.04); border: 2px solid rgba(255,255,255,0.1);
+      transition: transform 0.12s, background 0.15s;
+    }
+    .thermo-col:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+    .bar-track { width: 22px; height: 68px; border-radius: 999px; background: rgba(255,255,255,0.08); display: flex; align-items: flex-end; overflow: hidden; margin-bottom: 6px; }
+    .bar-fill { width: 100%; height: 0%; border-radius: 999px; transition: height 0.3s ease; }
+    .col-count { font-size: 0.88rem; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-bottom: 5px; }
+    .col-num { font-size: 1.25rem; font-weight: 900; line-height: 1; }
+    .pop-plus { position: absolute; top: 4px; font-weight: 900; font-size: 1rem; color: #fde047; pointer-events: none; animation: floatUp 0.65s ease-out forwards; }
+    @keyframes floatUp { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-28px); } }
+
+    .live-strip {
+      margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; padding: 10px 15px;
+    }
+    .live-metrics { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.98rem; }
+    .live-metrics strong { color: #fde68a; font-size: 1.15rem; }
+
+    /* =====================================================================
+       STAGE 3: NIMHANS MUST POLL + LIVE SMARTPHONE FRICTION LAB (OLSON RCT)
+       ===================================================================== */
+    .split-stage { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .split-stage { grid-template-columns: 1fr; } }
+
+    .sub-card {
+      background: rgba(6, 11, 26, 0.58); border: 1.5px solid rgba(255,255,255,0.14);
+      border-radius: 20px; padding: 18px;
+    }
+    .sub-card h3 { font-size: 1.1rem; font-weight: 800; color: #fde68a; margin-bottom: 5px; }
+    .sub-card p.sub-desc { font-size: 0.86rem; color: var(--text-dim); margin-bottom: 13px; }
+
+    .race-list { display: flex; flex-direction: column; gap: 10px; }
+    .race-card {
+      position: relative; overflow: hidden;
+      background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 14px; padding: 11px 14px; cursor: pointer; user-select: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      transition: transform 0.14s, border-color 0.2s;
+    }
+    .race-card:hover { transform: translateX(3px); border-color: rgba(255,255,255,0.38); }
+    .race-bg { position: absolute; inset: 0 auto 0 0; width: 0%; opacity: 0.28; transition: width 0.35s ease; pointer-events: none; }
+    .race-info { position: relative; z-index: 1; }
+    .race-info strong { display: block; font-size: 0.98rem; font-weight: 800; color: #fff; }
+    .race-info span { font-size: 0.81rem; color: var(--text-dim); }
+    .race-badge {
+      position: relative; z-index: 1; min-width: 40px; height: 40px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem; font-weight: 900; color: #fff;
+    }
+
+    /* Interactive Phone Mockup + Nudge Switches */
+    .phone-lab-grid { display: grid; grid-template-columns: 188px 1fr; gap: 16px; align-items: center; }
+    @media (max-width: 580px) { .phone-lab-grid { grid-template-columns: 1fr; justify-items: center; } }
+
+    .mock-phone {
+      width: 184px; height: 326px; border-radius: 28px;
+      border: 4px solid #475569; background: linear-gradient(160deg, #1e1b4b, #0c4a6e);
+      padding: 12px 11px; position: relative; overflow: hidden;
+      box-shadow: 0 16px 34px rgba(0,0,0,0.5);
+      transition: filter 0.45s ease, transform 0.35s ease, opacity 0.35s ease;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .mock-phone.mode-gray { filter: grayscale(100%) contrast(0.92); }
+    .mock-phone.mode-night { background: linear-gradient(160deg, #291c0e, #1c1917); border-color: #d97706; }
+    .mock-phone.mode-away { transform: scale(0.92) rotate(-3deg); opacity: 0.72; }
+
+    .phone-notch { width: 58px; height: 10px; background: #020617; border-radius: 999px; margin: 0 auto 8px; }
+    .phone-banner {
+      background: rgba(239, 68, 68, 0.92); color: #fff; border-radius: 10px;
+      padding: 6px 8px; font-size: 0.7rem; font-weight: 800; line-height: 1.25;
+      margin-bottom: 10px; transition: all 0.3s ease;
+    }
+    .phone-banner.muted { background: rgba(16, 185, 129, 0.25); color: #a7f3d0; border: 1px solid #34d399; }
+
+    .app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .app-ico {
+      aspect-ratio: 1; border-radius: 11px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.05rem; position: relative; font-weight: 800;
+      transition: all 0.35s ease;
+    }
+    .app-ico.social { background: linear-gradient(135deg, #ec4899, #f97316); }
+    .app-ico.video { background: linear-gradient(135deg, #ef4444, #dc2626); }
+    .app-ico.game { background: linear-gradient(135deg, #8b5cf6, #3b82f6); }
+    .app-ico.study { background: linear-gradient(135deg, #0d9488, #0ea5e9); }
+    .app-ico.hidden-app { opacity: 0.16; transform: scale(0.7); }
+    .red-badge {
+      position: absolute; top: -5px; right: -5px; background: #ef4444; color: #fff;
+      font-size: 0.6rem; font-weight: 900; padding: 1px 5px; border-radius: 999px;
+      transition: opacity 0.25s;
+    }
+    .red-badge.off { opacity: 0; }
+
+    .phone-footer-status {
+      background: rgba(0,0,0,0.45); border-radius: 10px; padding: 7px 8px;
+      font-size: 0.7rem; font-weight: 700; text-align: center; color: #e2e8f0;
+    }
+
+    .nudge-list { display: flex; flex-direction: column; gap: 8px; }
+    .nudge-toggle {
+      width: 100%; text-align: left; padding: 10px 12px; border-radius: 12px;
+      border: 1.5px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06);
+      color: #e2e8f0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      transition: all 0.18s;
+    }
+    .nudge-toggle:hover { background: rgba(255,255,255,0.14); }
+    .nudge-toggle.on { background: rgba(16, 185, 129, 0.25); border-color: #34d399; color: #ecfdf5; }
+    .nudge-toggle strong { display: block; font-size: 0.86rem; }
+    .nudge-toggle small { display: block; font-size: 0.74rem; color: #94a3b8; }
+    .nudge-toggle.on small { color: #a7f3d0; }
+    .switch-tag { font-size: 0.72rem; font-weight: 900; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.12); white-space: nowrap; }
+    .nudge-toggle.on .switch-tag { background: #10b981; color: #052e16; }
+
+    .shield-meter { margin-top: 10px; }
+    .shield-bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; margin-top: 4px; }
+    .shield-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #10b981); transition: width 0.35s ease; }
+
+    /* =====================================================================
+       STAGE 4: "THINK BEFORE YOU TAP" — CYBER SAFETY & HABIT SIMULATOR
+       ===================================================================== */
+    .sim-progress { width: 100%; height: 9px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; margin-bottom: 16px; }
+    .sim-progress-fill { height: 100%; width: 0%; background: var(--grad); transition: width 0.35s ease; }
+    .sim-box {
+      background: rgba(6, 11, 26, 0.68); border: 1.5px solid rgba(255,255,255,0.18);
+      border-radius: 22px; padding: 22px;
+    }
+    .scene-tag {
+      display: inline-block; background: #0f172a; color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; margin-bottom: 12px;
+    }
+    .dilemma-card {
+      background: linear-gradient(135deg, rgba(67, 56, 202, 0.26), rgba(2, 132, 199, 0.22));
+      border: 1.5px solid rgba(125, 211, 252, 0.45);
+      border-radius: 18px; padding: 18px 20px; margin-bottom: 18px;
+    }
+    .dilemma-ctx { font-size: 0.82rem; font-weight: 800; color: #fde68a; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+    .dilemma-text { font-size: clamp(1.12rem, 2.1vw, 1.42rem); font-weight: 800; color: #fff; line-height: 1.36; }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 11px; }
+    .choice-btn {
+      background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 15px; padding: 14px 15px; color: #fff; text-align: left; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .choice-btn:hover { background: rgba(255,255,255,0.16); transform: translateY(-2px); border-color: #38bdf8; }
+    .choice-btn .c-line { display: block; font-size: 0.95rem; font-weight: 700; line-height: 1.36; }
+    .choice-btn.picked-good { background: rgba(16, 185, 129, 0.3); border-color: #34d399; }
+    .choice-btn.picked-trap { background: rgba(239, 68, 68, 0.28); border-color: #f87171; }
+
+    .rehearsal-box { display: none; margin-top: 16px; border-radius: 16px; padding: 16px 18px; animation: stageFade 0.25s ease; }
+    .rehearsal-box.show { display: block; }
+    .rehearsal-box.good { background: rgba(16, 185, 129, 0.22); border: 1.5px solid #34d399; }
+    .rehearsal-box.trap { background: rgba(245, 158, 11, 0.22); border: 1.5px solid #fbbf24; }
+    .ifthen-box {
+      background: rgba(6, 11, 26, 0.68); border-left: 4px solid #38bdf8;
+      padding: 11px 14px; border-radius: 10px; margin: 10px 0 12px; font-size: 1rem; font-weight: 700; color: #e0f2fe;
+    }
+
+    /* =====================================================================
+       STAGE 5: IAP + NCERT SHIELD, HELPLINES & POST CHECK
+       ===================================================================== */
+    .law-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .law-card { background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 15px; }
+    .law-card h4 { color: #7dd3fc; font-size: 0.95rem; margin-bottom: 4px; }
+    .law-card p { font-size: 0.84rem; color: var(--text-dim); }
+    .helpline-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(67, 56, 202, 0.22), rgba(2, 132, 199, 0.2));
+      border: 1px solid rgba(125, 211, 252, 0.42); border-radius: 16px; padding: 13px 16px;
+      align-items: center; justify-content: space-between;
+    }
+    .hl-pill { background: rgba(6, 11, 26, 0.76); border: 1px solid rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; color: #fde68a; }
+
+    .fb-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 16px; }
+    .fb-tile {
+      background: rgba(255,255,255,0.09); border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 16px; padding: 15px; color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;
+    }
+    .fb-tile:hover { background: rgba(255,255,255,0.16); }
+    .fb-num { background: var(--grad); padding: 5px 13px; border-radius: 999px; font-size: 1.1rem; font-weight: 900; }
+
+    /* Footer Navigation (Normal Flow) */
+    .stage-footer { max-width: 1120px; width: 100%; margin: 6px auto 54px; padding: 0 20px; }
+    .footer-inner {
+      background: rgba(12, 24, 52, 0.82); backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255,255,255,0.16); border-radius: 20px; padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .nav-cta {
+      padding: 11px 22px; border-radius: 999px; border: none; font-size: 0.96rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .nav-prev { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+    .nav-next { background: var(--grad); color: #fff; box-shadow: 0 8px 20px var(--accent-glow); }
+
+    /* Stage 6: Light Executive Statistical Report */
+    .report-paper { background: #ffffff; color: #0f172a; border-radius: var(--radius-xl); padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+    .alert-redflag { display: none; background: #fef2f2; border: 2px solid #dc2626; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; color: #991b1b; font-size: 0.93rem; }
+    .vault-banner { background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 10px 15px; border-radius: 12px; font-size: 0.9rem; font-weight: 700; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 14px 0; }
+    .kpi-card { background: #f1f5f9; border-radius: 13px; padding: 14px; border-left: 4px solid #4338ca; }
+    .kpi-card.good { background: #f0fdf4; border-left-color: #16a34a; }
+    .kpi-label { font-size: 0.73rem; font-weight: 800; color: #64748b; text-transform: uppercase; }
+    .kpi-val { font-size: 1.4rem; font-weight: 900; color: #0f172a; margin: 3px 0; }
+    .kpi-sub { font-size: 0.8rem; color: #334155; }
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 16px; margin: 16px 0; }
+    .chart-card { border: 1px solid #e2e8f0; border-radius: 15px; padding: 14px; background: #fff; }
+    .chart-card h4 { font-size: 0.94rem; color: #0f172a; margin-bottom: 8px; }
+    .stats-table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 0.87rem; overflow-x: auto; display: block; }
+    .stats-table th, .stats-table td { border: 1px solid #cbd5e1; padding: 8px 11px; text-align: left; white-space: nowrap; }
+    .stats-table th { background: #0f172a; color: #fff; }
+    .stats-table tr:nth-child(even) { background: #f8fafc; }
+    .narrative-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-top: 12px; font-size: 0.93rem; }
+    .report-btn { padding: 9px 15px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: 1.5px solid #0f172a; background: #fff; color: #0f172a; }
+    .report-btn.solid { background: #0f172a; color: #fff; }
+    .print-only-header { display: none; }
+
+    @media print {
+      body { background: #fff !important; color: #000; padding: 0; }
+      .topbar, .stepper-wrap, .stage-footer, .guide-drawer, .no-print { display: none !important; }
+      .stage-shell { margin: 0; padding: 0; max-width: 100%; }
+      .stage { display: none !important; }
+      #stage-6 { display: block !important; }
+      .report-paper { box-shadow: none; padding: 0; border-radius: 0; }
+      .print-only-header { display: block; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar no-print">
+    <div class="top-left">
+      <a href="../index.html" id="backHomeLink" class="pill-btn">← Home</a>
+      <div class="top-title">
+        <h1 data-en="Module 06: Digital Wellbeing & Screen Habits" data-te="మాడ్యూల్ 06: డిజిటల్ శ్రేయస్సు & స్క్రీన్ అలవాట్లు">Module 06: Digital Wellbeing &amp; Screen Habits</h1>
+        <p data-en="Evidence-Based Screen Balance • 24-Hr Displacement Wheel, Nudge Friction Lab & Cyber Safety" data-te="శాస్త్రీయ స్క్రీన్ సమతుల్యత • 24-గంటల చక్రం, ఫోన్ నియంత్రణ ల్యాబ్ & సైబర్ భద్రత">Evidence-Based Screen Balance • 24-Hr Displacement Wheel, Nudge Friction Lab &amp; Cyber Safety</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="pill-btn" onclick="toggleGuide()">📘 <span data-en="Evidence Base" data-te="శాస్త్రీయ ఆధారం">Evidence Base</span></button>
+      <button type="button" class="pill-btn" id="langBtn" onclick="toggleLanguage()">తెలుగు / EN</button>
+      <button type="button" class="pill-btn" id="fsBtn" onclick="togglePageFullscreen()">⛶ <span data-en="Full Screen" data-te="ఫుల్ స్క్రీన్">Full Screen</span></button>
+      <a href="../dashboard.html" id="dashLink" class="pill-btn">📊 <span data-en="Records" data-te="రికార్డులు">Records</span></a>
+    </div>
+  </header>
+
+  <section class="guide-drawer no-print" id="guideDrawer">
+    <div class="guide-inner">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:1rem; color:#7dd3fc;">Verified Clinical Research &amp; Indian Digital Guidelines</strong>
+        <button type="button" class="pill-btn" onclick="toggleGuide()">Close ✕</button>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h4>Indian Youth Reality &amp; Guidelines</h4>
+          <p><b>ASER 2023 (Pratham; N=34,745 rural youth 14–18):</b> ~90% have smartphone access and 90.5% use social media, yet only ~50% know online safety settings. <b>IAP Guidelines (<i>Indian Pediatrics</i>, 2022)</b> advise balancing adolescent screens so they never displace 8–9h sleep, ≥1h outdoor play, or study.</p>
+        </div>
+        <div class="guide-card">
+          <h4>Proven Mechanisms (RCTs &amp; Meta-Analysis)</h4>
+          <p><b>Carter et al. (<i>JAMA Pediatrics</i>, 2016):</b> Bedtime device use more than doubles inadequate sleep odds (OR = 2.17). <b>PROTECT Trial (Lindenberg et al., <i>JAMA Netw Open</i>, 2022):</b> CBT targeting escapism/boredom lowers symptoms over 12 months. <b>Olson et al. (2022 RCT):</b> Environmental friction nudges beat willpower and passive trackers.</p>
+        </div>
+        <div class="guide-card">
+          <h4>NIMHANS SHUT &amp; NCERT Cyber Safety</h4>
+          <p>Trigger categories reflect the Indian <b>NIMHANS SHUT Clinic MUST scale</b> (Craving, Loss of Control, Coping, Consequences; Sharma et al., 2021). Cyber dilemmas align with <b>NCERT CIET Digital Safety e-Handbook</b> &amp; <b>Helpline 1930</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stepper-wrap no-print">
+    <div class="stepper-row">
+      <div class="stepper">
+        <button type="button" class="step-tab active" id="tab-1" onclick="goStage(1)"><span class="step-dot">1</span> <span data-en="Setup" data-te="ప్రారంభం">Setup</span></button>
+        <button type="button" class="step-tab" id="tab-2" onclick="goStage(2)"><span class="step-dot">2</span> <span data-en="24-Hr Wheel" data-te="24-గం చక్రం">24-Hr Wheel</span></button>
+        <button type="button" class="step-tab" id="tab-3" onclick="goStage(3)"><span class="step-dot">3</span> <span data-en="Phone Lab" data-te="ఫోన్ ల్యాబ్">Phone Lab</span></button>
+        <button type="button" class="step-tab" id="tab-4" onclick="goStage(4)"><span class="step-dot">4</span> <span data-en="Cyber Sim" data-te="సైబర్ ఆట">Cyber Sim</span></button>
+        <button type="button" class="step-tab" id="tab-5" onclick="goStage(5)"><span class="step-dot">5</span> <span data-en="Rules & Out" data-te="నియమాలు">Rules &amp; Out</span></button>
+        <button type="button" class="step-tab" id="tab-6" onclick="declareAndOpenReport()"><span class="step-dot">6</span> <span data-en="Report" data-te="నివేదిక">Report</span></button>
+      </div>
+      <button type="button" class="nav-cta nav-next" id="topNextBtn" style="padding:10px 18px; font-size:0.88rem; white-space:nowrap;" onclick="stepStage(1)">Start 24-Hr Wheel →</button>
+    </div>
+  </div>
+
+  <main class="stage-shell">
+
+    <!-- STAGE 1: SETUP -->
+    <section class="stage active" id="stage-1">
+      <div class="glass-panel">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div>
+            <span class="stage-kicker" data-en="Stage 1 of 6 • Digital Wellbeing Launch" data-te="దశ 1 / 6 • సెషన్ ప్రారంభం">Stage 1 of 6 • Digital Wellbeing Launch</span>
+            <h2 class="stage-title" data-en="Module 06: Digital Wellbeing & Screen Habits" data-te="మాడ్యూల్ 06: డిజిటల్ శ్రేయస్సు & స్క్రీన్ అలవాట్లు">Module 06: Digital Wellbeing &amp; Screen Habits</h2>
+            <p class="stage-prompt" data-en="Phones are tools—not enemies. Built for both day-school routines and hostel vacation transitions using IAP 2022 sleep science, NIMHANS SHUT Clinic domains, and RCT-tested smartphone friction nudges."
+               data-te="ఫోన్లు మనకు ఉపయోగపడే సాధనాలు—శత్రువులు కావు. నిద్ర, ఏకాగ్రత & సైబర్ భద్రతను కాపాడుకునే శాస్త్రీయ అలవాట్లను ప్రాక్టికల్‌గా నేర్చుకుందాం.">
+              Phones are tools—not enemies. Built for both day-school routines and hostel vacation transitions using IAP 2022 sleep science, NIMHANS SHUT Clinic domains, and RCT-tested smartphone friction nudges.
+            </p>
+          </div>
+          <button type="button" class="pill-btn" onclick="loadDemoBatch()">⚡ Load Demo Batch (N=30)</button>
+        </div>
+
+        <div class="setup-grid">
+          <div class="field-box">
+            <label data-en="School Category" data-te="పాఠశాల రకం">School Category</label>
+            <select id="schoolType">
+              <option value="EMRS / Central Residential">EMRS / Central Residential</option>
+              <option value="AP Residential (APREIS / Gurukulam)">AP Residential (APREIS / Gurukulam)</option>
+              <option value="Central Day School (KVS / CBSE)">Central Day School (KVS / CBSE)</option>
+              <option value="State Govt. / ZPHS">State Govt. / ZPHS</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label data-en="School Name" data-te="పాఠశాల పేరు">School Name</label>
+            <input type="text" id="schoolName" value="EMRS, Gangaraju Madugula" />
+          </div>
+          <div class="field-box">
+            <label data-en="Class / Grade" data-te="తరగతి">Class / Grade</label>
+            <select id="classGrade">
+              <option value="Class 6">Class 6</option>
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8">Class 8</option>
+              <option value="Class 9" selected>Class 9</option>
+              <option value="Class 10">Class 10</option>
+              <option value="Class 11">Class 11</option>
+              <option value="Class 12">Class 12</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label data-en="Student Cohort" data-te="విద్యార్థుల గ్రూప్">Student Cohort</label>
+            <div class="big-pills">
+              <button type="button" class="big-pill active" id="btnBoys" onclick="setCohort('Boys')" data-en="Boys" data-te="బాలురు">Boys</button>
+              <button type="button" class="big-pill" id="btnGirls" onclick="setCohort('Girls')" data-en="Girls" data-te="బాలికలు">Girls</button>
+              <button type="button" class="big-pill" id="btnMixed" onclick="setCohort('Mixed')" data-en="Mixed" data-te="మిశ్రమం">Mixed</button>
+            </div>
+          </div>
+          <div class="field-box">
+            <label data-en="Counsellor / Facilitator" data-te="కౌన్సెలర్">Counsellor / Facilitator</label>
+            <input type="text" id="facilitatorName" value="B. Bhuvan, School Counsellor" />
+          </div>
+        </div>
+
+        <div class="evidence-strip">
+          <div class="ev-badge"><strong>1. 24-Hr Displacement</strong><span>IAP 2022 Guidelines &amp; Carter et al. (<i>JAMA Pediatr.</i> 2016)</span></div>
+          <div class="ev-badge"><strong>2. Nudge Friction Lab</strong><span>Olson et al. (2022 RCT): Environment beats willpower</span></div>
+          <div class="ev-badge"><strong>3. Indian Clinical Map</strong><span>NIMHANS SHUT Clinic MUST &amp; ASER 2023 Youth Data</span></div>
+          <div class="ev-badge"><strong>4. Cyber Safety Shield</strong><span>NCERT CIET e-Handbook &amp; National Helpline 1930</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: 24-HOUR BRAIN BUDGET DISPLACEMENT WHEEL + BASELINE SELF-CONTROL -->
+    <section class="stage" id="stage-2">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 2 of 6 • Sleep & Time Displacement Simulator (IAP 2022)" data-te="దశ 2 / 6 • 24-గంటల సమయ & నిద్ర విశ్లేషణ">Stage 2 of 6 • Sleep &amp; Time Displacement Simulator (IAP 2022)</span>
+        <h2 class="stage-title" data-en="The 24-Hour Brain Budget: What Does Extra Scrolling Steal?" data-te="24 గంటల సమయ బడ్జెట్: అదనపు స్క్రీన్ సమయం దేనిని దొంగిలిస్తుంది?">The 24-Hour Brain Budget: What Does Extra Scrolling Steal?</h2>
+        <p class="stage-prompt" data-en="Indian Academy of Pediatrics (2022) emphasizes balance over rigid bans: slide daily recreational screen hours (reels/gaming) to see what gets crowded out of a 24-hour student day."
+           data-te="ఇండియన్ అకాడమీ ఆఫ్ పీడియాట్రిక్స్ (2022) ప్రకారం: రీల్స్ లేదా గేమింగ్ గంటలు పెరిగేకొద్దీ మీ నిద్ర, ఆటలు & చదువు సమయం ఎలా తగ్గిపోతుందో క్రింది చక్రంలో చూడండి.">
+          Indian Academy of Pediatrics (2022) emphasizes balance over rigid bans: slide daily recreational screen hours (reels/gaming) to see what gets crowded out of a 24-hour student day.
+        </p>
+
+        <div class="budget-grid">
+          <div class="budget-card">
+            <div>
+              <strong style="font-size:1rem; color:#fde68a;" data-en="Step A: Slide Typical Daily Reels / Gaming Hours (Home or Vacation)" data-te="అడుగు A: సగటున రోజుకు రీల్స్ / గేమింగ్ చూసే గంటలను జరపండి">Step A: Slide Typical Daily Reels / Gaming Hours (Home or Vacation)</strong>
+              <div class="hours-readout">
+                <span style="font-size:0.9rem; color:#cbd5e1;" data-en="Recreational Screen Time:" data-te="వినోద స్క్రీన్ సమయం:">Recreational Screen Time:</span>
+                <span class="hours-big" id="screenHrsDisplay">2.0 hrs</span>
+              </div>
+              <input type="range" min="0" max="7" step="0.5" value="2" id="screenSlider" class="range-slider" oninput="updateBudgetWheel()" />
+
+              <div class="bedtime-toggle" id="bedtimeToggle" onclick="toggleBedtimePhone()">
+                <div>
+                  <strong style="display:block; font-size:0.92rem;" data-en="📱 Phone in Bed / After 10 PM?" data-te="📱 రాత్రి పడుకునేటప్పుడు పక్కన ఫోన్ ఉంచుకుంటున్నారా?">📱 Phone in Bed / After 10 PM?</strong>
+                  <span style="font-size:0.78rem; color:#cbd5e1;" data-en="Tap to toggle bedtime scrolling / bedside phone" data-te="రాత్రి ఫోన్ వాడకం ప్రభావం చూడటానికి నొక్కండి">Tap to toggle bedtime scrolling / bedside phone</span>
+                </div>
+                <span class="toggle-pill" id="bedtimePill">OFF</span>
+              </div>
+            </div>
+
+            <div class="displacement-alert alert-ok" id="displacementAlert"></div>
+
+            <div class="aser-strip"
+                 data-en="📊 India Fact (ASER 2023, N=34,745 rural youth 14–18): 90.5% use social media—yet only ~50% know online privacy & safety settings."
+                 data-te="📊 భారతదేశ డేటా (ASER 2023, 34,745 మంది విద్యార్థులు): 90.5% మంది సోషల్ మీడియా వాడుతున్నారు—కానీ సగం మందికి మాత్రమే ఆన్‌లైన్ భద్రతా సెట్టింగ్స్ తెలుసు.">
+              📊 <b>India Fact (ASER 2023, N=34,745 rural youth 14–18):</b> 90.5% use social media—yet only ~50% know online privacy &amp; safety settings.
+            </div>
+          </div>
+
+          <div class="budget-card" style="align-items:center; justify-content:center;">
+            <div id="wheelSvgWrap" style="width:100%; max-width:250px;"></div>
+            <div class="wheel-legend" id="wheelLegend" style="width:100%;"></div>
+          </div>
+        </div>
+
+        <!-- Step B: Pre-Session Digital Self-Control Rating -->
+        <div class="scale-card">
+          <div class="thermo-legend">
+            <span data-en="Step B: Baseline Digital Control — How confident are you right now about stopping reels/games on time and protecting your sleep & privacy? (0–10)" data-te="అడుగు B: ప్రస్తుతం సమయానికి ఫోన్ పక్కన పెట్టి, మీ నిద్ర & ఆన్‌లైన్ భద్రతను కాపాడుకోగలననే నమ్మకం ఎంత? (0–10)">Step B: Baseline Digital Control — How confident are you right now about stopping reels/games on time and protecting your sleep &amp; privacy? (0–10)</span>
+          </div>
+          <div class="thermo-legend" style="font-size:0.85rem; color:#94a3b8;">
+            <span data-en="😟 0 — Screen Controls Me" data-te="😟 0 — ఫోన్ నన్ను నియంత్రిస్తోంది">😟 0 — Screen Controls Me</span>
+            <span data-en="10 — I Control My Screen 🌟" data-te="10 — ఫోన్ నా నియంత్రణలో ఉంది 🌟">10 — I Control My Screen 🌟</span>
+          </div>
+          <div class="thermo-stage" id="preThermo"></div>
+          <div class="live-strip">
+            <div class="live-metrics">
+              <span><span data-en="Students Recorded:" data-te="నమోదైనవి:">Students Recorded:</span> <strong id="preCount">0</strong></span>
+              <span><span data-en="Pre Mean:" data-te="ప్రారంభ సగటు:">Pre Mean:</span> <strong id="preMean">—</strong></span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="pill-btn" onclick="undoScore('pre')">↩ Undo</button>
+              <button type="button" class="pill-btn" onclick="clearScore('pre')">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: NIMHANS TRIGGER POLL + INTERACTIVE SMARTPHONE NUDGE FRICTION LAB -->
+    <section class="stage" id="stage-3">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 3 of 6 • NIMHANS SHUT Triggers + Olson (2022) Nudge RCT Lab" data-te="దశ 3 / 6 • ఫోన్ ఆకర్షణ కారణాలు & స్మార్ట్‌ఫోన్ నియంత్రణ ల్యాబ్">Stage 3 of 6 • NIMHANS SHUT Triggers + Olson (2022) Nudge RCT Lab</span>
+        <h2 class="stage-title" data-en="Why Do We Keep Scrolling? Hack Back the Phone Design!" data-te="మనం ఎందుకు ఆపకుండా స్క్రోల్ చేస్తాం? ఫోన్ సెట్టింగ్స్‌తో తిరిగి నియంత్రణ తెచ్చుకుందాం!">Why Do We Keep Scrolling? Hack Back the Phone Design!</h2>
+        <p class="stage-prompt" data-en="Controlled trials prove passive willpower fails against engineered apps—but 5 simple environmental friction nudges cut problematic screen use back to healthy levels. Map class triggers (left), then flip the switches on the live phone (right)!"
+           data-te="కేవలం గట్టిగా అనుకుంటే సరిపోదు—యాప్స్ మన దృష్టిని లాగేలా తయారయ్యాయి. ఎడమవైపు తరగతి ఓట్లు వేసి, కుడివైపు ఉన్న ఫోన్‌లో 5 శాస్త్రీయ సెట్టింగ్స్ మార్చి చూడండి!">
+          Controlled trials prove passive willpower fails against engineered apps—but 5 simple environmental friction nudges cut problematic screen use back to healthy levels. Map class triggers (left), then flip the switches on the live phone (right)!
+        </p>
+
+        <div class="split-stage">
+          <!-- Left: NIMHANS SHUT Trigger Poll (Chi-Square) -->
+          <div class="sub-card">
+            <h3 data-en="1. What Hooks Our Class Most? (Tap Votes)" data-te="1. మనల్ని ఎక్కువగా ఫోన్ వైపు లాగేది ఏమిటి? (ఓట్లు వేయండి)">1. What Hooks Our Class Most? (Tap Votes)</h3>
+            <p class="sub-desc" data-en="Based on NIMHANS SHUT Clinic MUST domains (craving, coping, loss of control, consequences)." data-te="NIMHANS SHUT క్లినిక్ పరిశోధన ఆధారంగా రూపొందించిన అంశాలు.">Based on NIMHANS SHUT Clinic MUST domains (craving, coping, loss of control, consequences).</p>
+            <div class="race-list" id="categoryList"></div>
+            <div class="live-strip">
+              <div class="live-metrics"><span><span data-en="Total Votes:" data-te="మొత్తం ఓట్లు:">Total Votes:</span> <strong id="catTotalLabel">0</strong></span></div>
+              <button type="button" class="pill-btn" onclick="resetCategories()">Reset Poll</button>
+            </div>
+          </div>
+
+          <!-- Right: Live Smartphone Friction Simulator (Olson et al., 2022 RCT) -->
+          <div class="sub-card">
+            <h3 data-en="2. Live Smartphone Nudge Lab (Tap Switches to Calm the Phone!)" data-te="2. లైవ్ స్మార్ట్‌ఫోన్ నియంత్రణ ల్యాబ్ (స్విచ్‌లు నొక్కి మార్పు చూడండి!)">2. Live Smartphone Nudge Lab (Tap Switches to Calm the Phone!)</h3>
+            <p class="sub-desc" data-en="Watch how each RCT-proven friction setting strips away the dopamine trap in real time." data-te="ప్రతి సెట్టింగ్ మార్చగానే ఫోన్ మనసును లాగే ఆకర్షణ ఎలా తగ్గుతుందో ప్రత్యక్షంగా చూడండి.">Watch how each RCT-proven friction setting strips away the dopamine trap in real time.</p>
+
+            <div class="phone-lab-grid">
+              <!-- Live Interactive Phone Mockup -->
+              <div class="mock-phone" id="mockPhone">
+                <div>
+                  <div class="phone-notch"></div>
+                  <div class="phone-banner" id="phoneBanner">🔔 14 New Reels &amp; Friend Tagged You!</div>
+                  <div class="app-grid">
+                    <div class="app-ico social" id="appSocial">📸<span class="red-badge" id="badge1">99+</span></div>
+                    <div class="app-ico video" id="appVideo">▶️<span class="red-badge" id="badge2">12</span></div>
+                    <div class="app-ico game" id="appGame">🎮<span class="red-badge" id="badge3">5</span></div>
+                    <div class="app-ico study">📚</div>
+                    <div class="app-ico study">⏰</div>
+                    <div class="app-ico study">🧮</div>
+                  </div>
+                </div>
+                <div class="phone-footer-status" id="phoneStatus">🔥 High Dopamine Pull (Default)</div>
+              </div>
+
+              <!-- 5 RCT Nudge Switches -->
+              <div>
+                <div class="nudge-list" id="nudgeList"></div>
+                <div class="shield-meter">
+                  <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:800;">
+                    <span data-en="Friction Shield Power:" data-te="నియంత్రణ కవచం శక్తి:">Friction Shield Power:</span>
+                    <span id="shieldPctLabel" style="color:#6ee7b7;">0%</span>
+                  </div>
+                  <div class="shield-bar"><div class="shield-fill" id="shieldFill"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: THINK BEFORE YOU TAP — CYBER SAFETY & HABIT SIMULATOR -->
+    <section class="stage" id="stage-4">
+      <div class="glass-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <span class="stage-kicker" data-en="Stage 4 of 6 • NCERT CIET Cyber Safety + PROTECT CBT Lab" data-te="దశ 4 / 6 • సైబర్ భద్రత & స్మార్ట్ నిర్ణయాల సాధన">Stage 4 of 6 • NCERT CIET Cyber Safety + PROTECT CBT Lab</span>
+            <h2 class="stage-title" data-en="'Think Before You Tap' — 6 Real Digital Dilemmas" data-te="'నొక్కే ముందు ఆలోచించండి' — 6 నిజమైన డిజిటల్ సందర్భాలు">"Think Before You Tap" — 6 Real Digital Dilemmas</h2>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="pill-btn" style="cursor:default;"><span data-en="Mastery:" data-te="ఖచ్చితత్వం:">Mastery:</span> <strong id="simAccLive" style="color:#fde68a;">—</strong></span>
+            <button type="button" class="pill-btn" onclick="resetSimulator()">↻ Restart</button>
+          </div>
+        </div>
+
+        <div class="sim-progress"><div class="sim-progress-fill" id="simProgressFill"></div></div>
+        <div class="sim-box" id="simStageBox"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: IAP + NCERT SHIELD, HELPLINES, POST-CHECK & FEEDBACK -->
+    <section class="stage" id="stage-5">
+      <div class="glass-panel">
+        <span class="stage-kicker" data-en="Stage 5 of 6 • Healthy Digital Rules, Helplines & Post-Check" data-te="దశ 5 / 6 • ఆరోగ్యకర డిజిటల్ నియమాలు & ముగింపు స్థాయి">Stage 5 of 6 • Healthy Digital Rules, Helplines &amp; Post-Check</span>
+        <h2 class="stage-title" data-en="Your 3 Digital Golden Rules & Final Self-Control Check" data-te="మీ 3 డిజిటల్ బంగారు నియమాలు & సెషన్ తర్వాత ఆత్మవిశ్వాసం">Your 3 Digital Golden Rules &amp; Final Self-Control Check</h2>
+        <p class="stage-prompt" data-en="Review these 3 evidence-backed Indian guidelines and national cyber helplines, then record each student's updated Digital Self-Control score (0–10)."
+           data-te="ఈ 3 శాస్త్రీయ నియమాలు & జాతీయ సైబర్ హెల్ప్‌లైన్ నంబర్లను గుర్తుంచుకొని, సెషన్ తర్వాత మీ నియంత్రణ స్థాయిని నమోదు చేయండి.">
+          Review these 3 evidence-backed Indian guidelines and national cyber helplines, then record each student's updated Digital Self-Control score (0–10).
+        </p>
+
+        <div class="law-grid">
+          <div class="law-card">
+            <h4 data-en="🌙 IAP Sleep & Zone Rule (2022)" data-te="🌙 IAP నిద్ర & స్క్రీన్-ఫ్రీ నియమం">🌙 IAP Sleep &amp; Zone Rule (2022)</h4>
+            <p data-en="Protect 8–9 hours of sleep & ≥1 hour of outdoor play. Keep meals and beds screen-free; charge the phone outside or across the room at night." data-te="రోజుకు 8–9 గంటల నిద్ర & కనీసం 1 గంట బయట ఆటలు ముఖ్యం. భోజనం & నిద్ర సమయంలో ఫోన్ దూరంగా ఉంచండి.">Protect 8–9 hours of sleep &amp; ≥1 hour of outdoor play. Keep meals and beds screen-free; charge the phone outside or across the room at night.</p>
+          </div>
+          <div class="law-card">
+            <h4 data-en="👀 20–20–20 Eye & Posture Reset" data-te="👀 20–20–20 కంటి విశ్రాంతి నియమం">👀 20–20–20 Eye &amp; Posture Reset</h4>
+            <p data-en="Every 20 minutes of study or screen use, look at an object 20 feet away for 20 seconds and blink slowly to stop headaches and eye strain." data-te="ప్రతి 20 నిమిషాలకు ఒకసారి 20 అడుగుల దూరంలోని వస్తువును 20 సెకన్లు చూడటం వల్ల కంటి అలసట, తలనొప్పి తగ్గుతాయి.">Every 20 minutes of study or screen use, look at an object 20 feet away for 20 seconds and blink slowly to stop headaches and eye strain.</p>
+          </div>
+          <div class="law-card">
+            <h4 data-en="🔐 NCERT 'Think Before You Post'" data-te="🔐 NCERT 'పోస్ట్ చేసే ముందు ఆలోచించండి'">🔐 NCERT "Think Before You Post"</h4>
+            <p data-en="Never share OTPs, passwords, or private photos—even with friends. If bullied online, do NOT retaliate or delete: take a screenshot and tell a trusted adult." data-te="OTP, పాస్‌వర్డ్ లేదా వ్యక్తిగత ఫోటోలు ఎవరికీ పంపకండి. ఆన్‌లైన్ వేధింపులు జరిగితే డిలీట్ చేయకుండా స్క్రీన్‌షాట్ తీసి పెద్దలకు చెప్పండి.">Never share OTPs, passwords, or private photos—even with friends. If bullied online, do NOT retaliate or delete: take a screenshot and tell a trusted adult.</p>
+          </div>
+        </div>
+
+        <div class="helpline-bar">
+          <strong style="font-size:0.93rem; color:#e0f2fe;" data-en="24×7 National Cyber & Wellbeing Helplines:" data-te="24×7 జాతీయ సైబర్ & మానసిక ఆరోగ్య హెల్ప్‌లైన్లు:">24×7 National Cyber &amp; Wellbeing Helplines:</strong>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span class="hl-pill">🛡️ 1930 — Cyber Crime Helpline (cybercrime.gov.in)</span>
+            <span class="hl-pill">🧠 14416 — Tele-MANAS</span>
+            <span class="hl-pill">🧒 1098 — Childline India</span>
+          </div>
+        </div>
+
+        <div class="scale-card">
+          <div class="thermo-legend">
+            <span data-en="Post-Session Check-Out: How confident do you feel now about controlling screen time, sleep hygiene & cyber safety? (0–10)" data-te="సెషన్ తర్వాత పరిశీలన: ఇప్పుడు మీ స్క్రీన్ సమయం, నిద్ర & సైబర్ భద్రతను నియంత్రించుకోగలననే ఆత్మవిశ్వాసం ఎంత? (0–10)">Post-Session Check-Out: How confident do you feel now about controlling screen time, sleep hygiene &amp; cyber safety? (0–10)</span>
+          </div>
+          <div class="thermo-stage" id="postThermo"></div>
+          <div class="live-strip">
+            <div class="live-metrics">
+              <span><span data-en="Post Responses:" data-te="నమోదైనవి:">Post Responses:</span> <strong id="postCount">0</strong></span>
+              <span><span data-en="Post Mean:" data-te="తర్వాత సగటు:">Post Mean:</span> <strong id="postMean">—</strong></span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="pill-btn" onclick="undoScore('post')">↩ Undo</button>
+              <button type="button" class="pill-btn" onclick="clearScore('post')">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <h3 style="font-size:1.1rem; font-weight:800; color:#fde68a;" data-en="Quick Classroom Feedback (Show of Hands — Tap Count)" data-te="విద్యార్థుల అభిప్రాయం (చేతులు ఎత్తి సంఖ్యను నొక్కండి)">Quick Classroom Feedback (Show of Hands — Tap Count)</h3>
+          <div class="fb-row">
+            <button type="button" class="fb-tile" onclick="tapFb('safe')"><strong data-en="📱 Will Try 1 Phone Nudge Setting" data-te="📱 కనీసం 1 ఫోన్ సెట్టింగ్ మారుస్తాను">📱 Will Try 1 Phone Nudge Setting</strong><span class="fb-num" id="fbSafe">0</span></button>
+            <button type="button" class="fb-tile" onclick="tapFb('skill')"><strong data-en="🛡️ Learned Cyber Safety & 1930" data-te="🛡️ సైబర్ భద్రత & 1930 గురించి తెలిసింది">🛡️ Learned Cyber Safety &amp; 1930</strong><span class="fb-num" id="fbSkill">0</span></button>
+            <button type="button" class="fb-tile" onclick="tapFb('more')"><strong data-en="🌙 Will Protect Bedtime Sleep" data-te="🌙 రాత్రి నిద్రకు ఫోన్ దూరంగా ఉంచుతాను">🌙 Will Protect Bedtime Sleep</strong><span class="fb-num" id="fbMore">0</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 6: EXECUTIVE STATISTICAL REPORT -->
+    <section class="stage" id="stage-6">
+      <div class="report-paper">
+        <div class="print-only-header">
+          <h2 style="font-size:1.3rem;">MINDBRIDGE COUNSELLING LAB — DIGITAL WELLBEING OUTCOME REPORT</h2>
+          <p id="printMetaLine" style="font-size:0.88rem; color:#334155;"></p>
+        </div>
+
+        <div class="alert-redflag" id="redFlagBox"></div>
+
+        <div class="vault-banner no-print">
+          <span>✅ Session saved automatically to this device's Session Records (Zero PII).</span>
+          <a href="../dashboard.html" id="vaultDashBtn" style="color:#166534; font-weight:800;">Open Session Records Dashboard →</a>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:10px;">
+          <div>
+            <h2 style="font-size:1.42rem; font-weight:900; color:#0f172a;">Module 06: Digital Wellbeing &amp; Screen Habits — Session Report</h2>
+            <p id="reportMetaBanner" style="font-size:0.9rem; color:#475569;"></p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="report-btn solid" onclick="window.print()">🖨️ Print / Save PDF</button>
+            <button type="button" class="report-btn" onclick="exportCurrentCSV()">⬇️ Download CSV</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="charts-grid">
+          <div class="chart-card"><h4>1. Pre vs. Post Digital Control (Mean ± 1 SD)</h4><div id="chartErrorBars"></div></div>
+          <div class="chart-card"><h4>2. Digital Control Distribution (0–10)</h4><div id="chartHistogram"></div></div>
+          <div class="chart-card"><h4>3. Digital Usage Triggers Poll (Chi-Square χ²)</h4><div id="chartCategoryChi"></div></div>
+          <div class="chart-card"><h4>4. Cyber Safety &amp; Habit Mastery</h4><div id="chartMasteryDonut"></div></div>
+        </div>
+
+        <h3 style="font-size:1.03rem; margin-top:14px;">Table 1: Comprehensive Descriptives</h3>
+        <table class="stats-table">
+          <thead><tr><th>Variable</th><th>N</th><th>Mean (M)</th><th>Median</th><th>Mode</th><th>SD</th><th>Variance</th><th>Min–Max (Range)</th><th>IQR</th></tr></thead>
+          <tbody id="descTableBody"></tbody>
+        </table>
+
+        <h3 style="font-size:1.03rem; margin-top:14px;">Table 2: Inferential Statistics &amp; Behavioural Indicators</h3>
+        <table class="stats-table">
+          <thead><tr><th>Statistical Test / Indicator</th><th>Statistic</th><th>df</th><th>p-value</th><th>Effect Size / 95% CI</th><th>Interpretation</th></tr></thead>
+          <tbody id="infTableBody"></tbody>
+        </table>
+
+        <div class="narrative-box" id="narrativeBox"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="stage-footer no-print">
+    <div class="footer-inner">
+      <button type="button" class="nav-cta nav-prev" id="prevBtn" onclick="stepStage(-1)">← Previous</button>
+      <span id="stageStatusLabel" style="font-weight:700; color:#cbd5e1; font-size:0.93rem;">Stage 1 of 6</span>
+      <button type="button" class="nav-cta nav-next" id="nextBtn" onclick="stepStage(1)">Start 24-Hr Wheel →</button>
+    </div>
+  </footer>
+
+  <script src="../mindbridge-engine.js"></script>
+  <script>
+    if (!window.MindBridgeEngine) document.write('<script src="mindbridge-engine.js"><\/script>');
+  </script>
+  <script>
+    if (!window.location.pathname.includes("/worksheets/")) {
+      document.getElementById("backHomeLink").href = "index.html";
+      document.getElementById("dashLink").href = "dashboard.html";
+      document.getElementById("vaultDashBtn").href = "dashboard.html";
+    }
+
+    let lang = "en";
+    let currentStage = 1;
+    let cohort = "Boys";
+    let preScores = [];
+    let postScores = [];
+    let feedback = { safe: 0, skill: 0, more: 0 };
+    let currentSessionId = null;
+
+    // Stage 2: 24-Hour Brain Budget State
+    let screenHrs = 2.0;
+    let bedtimePhoneOn = false;
+
+    // Stage 3A: NIMHANS SHUT MUST-aligned Digital Triggers Poll
+    const digitalTriggers = [
+      { key: "reels",   icon: "♾️", en: "Endless Reels / Shorts Autoplay", te: "ఆగకుండా వచ్చే రీల్స్ / షార్ట్స్", desc_en: "Loss of control — 'just 5 mins' becomes 1 hour", desc_te: "'5 నిమిషాలే' అనుకుని గంట గడిచిపోవడం", count: 0, color: "#ec4899" },
+      { key: "escape",  icon: "🌫️", en: "Escaping Exam Stress or Boredom", te: "పరీక్షల ఒత్తిడి / బోర్ కొట్టడం", desc_en: "Coping/escapism when tired, lonely, or anxious", desc_te: "అలసట లేదా ఆందోళన నుండి తప్పించుకోవడానికి", count: 0, color: "#7c3aed" },
+      { key: "gaming",  icon: "🎮", en: "Multiplayer Gaming Loops", te: "ఆన్‌లైన్ గేమింగ్ (మరో మ్యాచ్ ఆశ)", desc_en: "Craving rewards, ranks, or squad invites", desc_te: "ర్యాంకులు, స్నేహితుల పిలుపు వల్ల ఆపలేకపోవడం", count: 0, color: "#2563eb" },
+      { key: "bedtime", icon: "🌙", en: "Late-Night Bedtime Scrolling", te: "రాత్రి పడుకునే ముందు ఫోన్ చూడటం", desc_en: "Consequence: delayed sleep & morning fatigue", desc_te: "నిద్ర ఆలస్యమై ఉదయం అలసట కలగడం", count: 0, color: "#d97706" },
+      { key: "alerts",  icon: "🔔", en: "Constant Pings & FOMO", te: "నోటిఫికేషన్లు & మెసేజ్ ఆతృత", desc_en: "Checking phone mid-study whenever it buzzes", desc_te: "చదువు మధ్యలో మెసేజ్ రాగానే ఫోన్ చూడటం", count: 0, color: "#0d9488" }
+    ];
+
+    // Stage 3B: Olson et al. (2022 RCT) Evidence-Based Nudge Switches
+    const nudgeItems = [
+      { id: "n_alerts",  on: false, en: "Mute Non-Essential Notifications", te: "అనవసర నోటిఫికేషన్లు ఆఫ్ చేయండి", meta: "98% compliance (Olson RCT)" },
+      { id: "n_hide",    on: false, en: "Move Social/Game Apps Off Home Screen", te: "సోషల్/గేమ్ యాప్స్ హోమ్ స్క్రీన్ నుండి దాచండి", meta: "90% compliance (adds friction)" },
+      { id: "n_gray",    on: false, en: "Switch Display to Grayscale (B&W)", te: "స్క్రీన్‌ను గ్రేస్కేల్ (బ్లాక్ & వైట్) చేయండి", meta: "Cuts reel session depth (~20m/day)" },
+      { id: "n_night",   on: false, en: "Warm Night Filter + Charge Across Room", te: "నైట్ లైట్ + రాత్రి ఫోన్ దూరంగా ఛార్జ్", meta: "94% night-filter compliance (IAP)" },
+      { id: "n_reach",   on: false, en: "Silent, Face-Down & Out of Reach in Study", te: "చదువు సమయంలో ఫోన్ కంటికి కనిపించకుండా ఉంచండి", meta: "Stops 'Brain Drain' (Ward et al.)" }
+    ];
+
+    // Stage 4: Think Before You Tap — 6 NCERT CIET & PROTECT CBT Scenarios
+    const simScenarios = [
+      {
+        id: "d1",
+        tag_en: "Scenario 1 of 6 • 10:30 PM Before a School Test",
+        tag_te: "సందర్భం 1 / 6 • పరీక్ష ముందు రాత్రి 10:30",
+        ctx_en: "Bedtime Sleep Protection (Carter et al., JAMA Pediatrics):",
+        ctx_te: "రాత్రి నిద్ర రక్షణ:",
+        text_en: "You finished studying and got into bed with your phone. Autoplay starts a funny reel—you think, 'Just 2 more videos and I'll sleep.'",
+        text_te: "చదువు ముగించి ఫోన్‌తో మంచంపైకి వెళ్లారు. ఆటోప్లేలో సరదా రీల్ మొదలైంది—'ఇంకో 2 వీడియోలు చూసి పడుకుంటా' అనిపిస్తోంది.",
+        options: [
+          { isSafe: true, en: "Put the phone on silent across the room right now—protecting 8–9 hrs of sleep so memory consolidates.", te: "వెంటనే ఫోన్ సైలెంట్ చేసి గదిలో దూరంగా పెట్టడం—8–9 గంటల నిద్ర మెదడు జ్ఞాపకశక్తిని పెంచుతుంది.", ifthen_en: "IF it is 30 mins before sleep, THEN I plug my phone in away from my pillow.", ifthen_te: "పడుకునే 30 నిమిషాల ముందే ఫోన్‌ను తలగడకు దూరంగా ఛార్జింగ్ పెడతాను.", fb_en: "Spot on! Carter et al. (JAMA Pediatrics) found bedtime device use more than doubles poor sleep risk (OR = 2.17).", fb_te: "అద్భుతం! పడుకునే ముందు ఫోన్ వాడితే నిద్ర దెబ్బతినే ప్రమాదం రెట్టింపు అవుతుంది." },
+          { isSafe: true, en: "Turn on Grayscale + Bedtime Mode and close the app after setting tomorrow's alarm.", te: "గ్రేస్కేల్ & బెడ్‌టైమ్ మోడ్ ఆన్ చేసి, అలారం పెట్టి యాప్ మూసివేయడం.", ifthen_en: "IF autoplay starts at night, THEN I switch to Grayscale and lock the screen.", ifthen_te: "రాత్రి ఆటోప్లే మొదలైతే వెంటనే ఫోన్ లాక్ చేసి పడుకుంటాను.", fb_en: "Smart friction! Muting colour rewards and locking the screen breaks the infinite-scroll loop.", fb_te: "రంగుల ఆకర్షణ తగ్గించి స్క్రీన్ లాక్ చేయడం వల్ల స్క్రోలింగ్ సులభంగా ఆగుతుంది." },
+          { isSafe: false, en: "Keep watching under the blanket with brightness lowered to 'relax' your eyes.", te: "దుప్పటి కింద బ్రైట్‌నెస్ తగ్గించి 'రిలాక్స్' అవ్వడానికి ఇంకొన్ని వీడియోలు చూడటం.", ifthen_en: "", ifthen_te: "", fb_en: "Even dim reels keep your brain hyper-alert and delay melatonin, causing morning brain fog.", fb_te: "బ్రైట్‌నెస్ తగ్గించినా రీల్స్ మెదడును మేల్కొని ఉంచి ఉదయం ఏకాగ్రతను దెబ్బతీస్తాయి." }
+        ]
+      },
+      {
+        id: "d2",
+        tag_en: "Scenario 2 of 6 • Friendly Stranger in an Online Game",
+        tag_te: "సందర్భం 2 / 6 • ఆన్‌లైన్ గేమ్‌లో అపరిచితుడు",
+        ctx_en: "NCERT CIET Digital Safety Rule (Online Grooming / Privacy):",
+        ctx_te: "NCERT సైబర్ భద్రతా నియమం:",
+        text_en: "A skilled teammate you met in an online game praises your gameplay and asks for your WhatsApp number, school name, and a selfie to 'join their pro clan'.",
+        text_te: "ఆన్‌లైన్ గేమ్‌లో కలిసిన ఒక అపరిచిత వ్యక్తి మిమ్మల్ని మెచ్చుకుంటూ, 'ప్రో టీమ్'లో చేరడానికి మీ వాట్సాప్ నంబర్, స్కూల్ పేరు & సెల్ఫీ అడుగుతున్నాడు.",
+        options: [
+          { isSafe: true, en: "Refuse to share any personal info, mute/block the player if they push, and tell a parent/counsellor.", te: "వ్యక్తిగత వివరాలు అస్సలు ఇవ్వకుండా, ఒత్తిడి చేస్తే బ్లాక్ చేసి పెద్దలకు చెప్పడం.", ifthen_en: "IF anyone online asks for my phone number, school, or photo, THEN I never share it and block immediately.", ifthen_te: "ఆన్‌లైన్‌లో ఎవరైనా నంబర్, స్కూల్ పేరు లేదా ఫోటో అడిగితే అస్సలు ఇవ్వను.", fb_en: "100% aligned with NCERT CIET Digital Safety guidelines: online strangers may not be who they claim to be.", fb_te: "NCERT మార్గదర్శకాల ప్రకారం ఆన్‌లైన్ అపరిచితులకు వ్యక్తిగత వివరాలు ఎప్పుడూ ఇవ్వకూడదు." },
+          { isSafe: false, en: "Share just your school name and one group photo since they seem friendly and your age.", te: "మంచిగానే మాట్లాడుతున్నారు కదా అని స్కూల్ పేరు & ఒక ఫోటో పంపడం.", ifthen_en: "", ifthen_te: "", fb_en: "Danger! School uniforms, landmarks, and photos reveal your real-world location and can be misused.", fb_te: "ప్రమాదం! స్కూల్ పేరు, యూనిఫాం ఫోటోల ద్వారా మీ నిజమైన చిరునామా తెలిసిపోతుంది." },
+          { isSafe: false, en: "Give your mother's WhatsApp number so you don't lose the gaming teammate.", te: "గేమ్ స్నేహితుడిని వదులుకోకుండా అమ్మ వాట్సాప్ నంబర్ ఇవ్వడం.", ifthen_en: "", ifthen_te: "", fb_en: "Never share a family member's contact details with online strangers—it risks scams and harassment.", fb_te: "కుటుంబ సభ్యుల ఫోన్ నంబర్లు కూడా అపరిచితులకు ఎప్పుడూ ఇవ్వకూడదు." }
+        ]
+      },
+      {
+        id: "d3",
+        tag_en: "Scenario 3 of 6 • Cyberbullying in a Class / Group Chat",
+        tag_te: "సందర్భం 3 / 6 • గ్రూప్ చాట్‌లో సైబర్ వేధింపు",
+        ctx_en: "NCERT Evidence-Preservation Protocol:",
+        ctx_te: "NCERT సాక్ష్యాల రక్షణ నియమం:",
+        text_en: "Someone edits an embarrassing photo or sends nasty teasing messages about you in a WhatsApp/Instagram group. Your heart starts pounding.",
+        text_te: "ఎవరో మీ ఫోటోను ఎడిట్ చేసి లేదా ఇబ్బందికరమైన మెసేజ్‌లు గ్రూప్‌లో పెట్టారు. మీకు చాలా కోపం & భయం కలుగుతోంది.",
+        options: [
+          { isSafe: true, en: "Do NOT reply in anger and do NOT delete it—take clear screenshots (save evidence), block, and show a trusted adult / 1930.", te: "కోపంతో రిప్లై ఇవ్వకుండా, మెసేజ్ డిలీట్ చేయకుండా స్క్రీన్‌షాట్ (సాక్ష్యం) తీసి పెద్దలకు / 1930 కు చూపించడం.", ifthen_en: "IF I face cyberbullying, THEN I Pause → Screenshot Evidence → Block → Tell a Trusted Adult or 1930.", ifthen_te: "సైబర్ వేధింపు ఎదురైతే: ఆగు → స్క్రీన్‌షాట్ తీయి → బ్లాక్ చేయి → పెద్దలకు లేదా 1930 కు చెప్పు.", fb_en: "Exactly right! NCERT's e-Handbook stresses saving evidence without deleting and reporting via Principal/Parents/1930.", fb_te: "సరైన పద్ధతి! సాక్ష్యాన్ని స్క్రీన్‌షాట్ తీసి ఉంచడం వల్ల చట్టపరమైన చర్యలు తీసుకోవడం సులభమవుతుంది." },
+          { isSafe: false, en: "Delete the chat immediately and hide it from everyone out of embarrassment.", te: "సిగ్గుతో వెంటనే ఆ చాట్ మొత్తం డిలీట్ చేసి ఎవరికీ చెప్పకుండా దాచడం.", ifthen_en: "", ifthen_te: "", fb_en: "Deleting destroys evidence, and hiding lets bullies escalate. Cyberbullying is never the target's fault.", fb_te: "డిలీట్ చేస్తే సాక్ష్యం పోతుంది, మౌనంగా ఉంటే వేధింపులు ఇంకా పెరుగుతాయి." },
+          { isSafe: false, en: "Post an insulting edited meme back about them to teach them a lesson.", te: "వారికి బుద్ధి చెప్పడానికి వారిపై కూడా తిరిగి అవమానకరమైన మీమ్ పోస్ట్ చేయడం.", ifthen_en: "", ifthen_te: "", fb_en: "Retaliation creates a permanent digital footprint and can put YOU in legal/disciplinary trouble too.", fb_te: "తిరిగి పోస్ట్ చేస్తే మీకూ క్రమశిక్షణ & చట్టపరమైన సమస్యలు వస్తాయి." }
+        ]
+      },
+      {
+        id: "d4",
+        tag_en: "Scenario 4 of 6 • Friend Asks for Password / OTP",
+        tag_te: "సందర్భం 4 / 6 • పాస్‌వర్డ్ / OTP అడిగిన స్నేహితుడు",
+        ctx_en: "ASER 2023 Safety Gap & Account Security:",
+        ctx_te: "ఖాతా భద్రత & OTP రక్షణ:",
+        text_en: "A close friend says: 'Give me your Instagram/email password or the OTP that just came to your phone—I'll unlock free game coins for both of us!'",
+        text_te: "ఒక దగ్గరి స్నేహితుడు: 'నీ ఫోన్‌కు వచ్చిన OTP లేదా ఇన్‌స్టా పాస్‌వర్డ్ చెప్పు—మన ఇద్దరికీ ఫ్రీ గేమ్ కాయిన్స్ వస్తాయి!' అంటున్నాడు.",
+        options: [
+          { isSafe: true, en: "Refuse politely: 'Sorry, I never share OTPs or passwords with anyone—and free-coin offers are usually scams.'", te: "మర్యాదగా వద్దు చెప్పడం: 'సారీ, నేను OTP లేదా పాస్‌వర్డ్ ఎవరికీ చెప్పను—ఫ్రీ కాయిన్ ఆఫర్లు మోసం కావచ్చు.'", ifthen_en: "IF anyone asks for an OTP or password, THEN I say No—even to a close friend.", ifthen_te: "దగ్గరి స్నేహితుడైనా సరే OTP లేదా పాస్‌వర్డ్ ఎప్పుడూ పంచుకోను.", fb_en: "Spot on! NCERT's #1 principle: never share passwords or OTPs—even with closest friends. 'Free coins' often hijack accounts or UPI.", fb_te: "అద్భుతం! పాస్‌వర్డ్, OTP ఎవరికీ చెప్పకూడదు—ఫ్రీ కాయిన్ పేరుతో ఖాతాలు హ్యాక్ చేసే మోసాలు ఎక్కువ." },
+          { isSafe: false, en: "Share the password today and plan to change it next week.", te: "ఈరోజు ఇచ్చి వచ్చే వారం మార్చుకుందాం అని అనుకోవడం.", ifthen_en: "", ifthen_te: "", fb_en: "It takes less than 30 seconds for an account to be locked out or misused to message others in your name.", fb_te: "30 సెకన్లలోనే మీ ఖాతాను ఇతరులు స్వాధీనం చేసుకునే ప్రమాదం ఉంది." },
+          { isSafe: false, en: "Click the 'free coins' link first to check if it looks real.", te: "నిజమో కాదో చూడటానికి ఆ 'ఫ్రీ కాయిన్స్' లింక్ మీద క్లిక్ చేయడం.", ifthen_en: "", ifthen_te: "", fb_en: "Phishing links mimic real apps to steal logins or install malware automatically.", fb_te: "నకిలీ లింక్‌లు క్లిక్ చేస్తే ఫోన్ డేటా దొంగిలించబడే ప్రమాదం ఉంది." }
+        ]
+      },
+      {
+        id: "d5",
+        tag_en: "Scenario 5 of 6 • Phone Next to Your Textbook",
+        tag_te: "సందర్భం 5 / 6 • చదువుకునేటప్పుడు పక్కనే ఫోన్",
+        ctx_en: "Ward et al. 'Brain Drain' + Olson (2022) Study Friction:",
+        ctx_te: "ఏకాగ్రత & చదువు సమయం:",
+        text_en: "During evening study hour at home, you keep your phone right beside your Science book 'just to check definitions', but every 4 minutes a message buzzes.",
+        text_te: "సాయంత్రం చదువుకునేటప్పుడు డౌట్స్ కోసం ఫోన్ పుస్తకం పక్కనే పెట్టుకున్నారు, కానీ ప్రతి 4 నిమిషాలకు మెసేజ్ శబ్దం వస్తోంది.",
+        options: [
+          { isSafe: true, en: "Write doubts on a rough sheet to look up at the end, mute notifications, and keep the phone out of sight for 30 mins.", te: "సందేహాలను రఫ్ పేపర్‌పై రాసి పెట్టుకుని, 30 నిమిషాలు ఫోన్ సైలెంట్ చేసి కంటికి కనిపించకుండా పెట్టడం.", ifthen_en: "IF I sit down to study, THEN my phone goes silent and out of sight while I park doubts on paper.", ifthen_te: "చదువుకునేటప్పుడు ఫోన్ దూరంగా ఉంచి, సందేహాలను పేపర్‌పై రాసి చివర్లో చూస్తాను.", fb_en: "Research (Ward et al.; Olson et al., 2022) proves even a visible silent phone drains working memory—out of sight = deep focus!", fb_te: "ఫోన్ కంటి ముందు ఉంటేనే ఏకాగ్రత తగ్గుతుందని పరిశోధనలు నిరూపించాయి—దూరంగా పెడితే చదువు వేగంగా అవుతుంది!" },
+          { isSafe: false, en: "Keep it next to the book and rely on willpower not to glance at messages.", te: "పుస్తకం పక్కనే ఉంచుకుని, 'నేను చూడనులే' అని మనోబలంపై ఆధారపడటం.", ifthen_en: "", ifthen_te: "", fb_en: "Notifications hijack attention automatically—changing your environment beats relying on willpower.", fb_te: "నోటిఫికేషన్ శబ్దం రాగానే మెదడు దృష్టి మళ్లుతుంది—వాతావరణం మార్చడమే సరైన ఉపాయం." },
+          { isSafe: false, en: "Reply quickly to every message so friends don't feel ignored while you read.", te: "స్నేహితులు ఫీల్ అవ్వకుండా చదువుతూనే వెంటనే రిప్లై ఇస్తూ ఉండటం.", ifthen_en: "", ifthen_te: "", fb_en: "Task-switching every few minutes slashes memory retention and doubles homework time.", fb_te: "మధ్యమధ్యలో రిప్లై ఇస్తే చదివినది గుర్తుండదు & సమయం వృథా అవుతుంది." }
+        ]
+      },
+      {
+        id: "d6",
+        tag_en: "Scenario 6 of 6 • Feeling Angry When Asked to Put Phone Down",
+        tag_te: "సందర్భం 6 / 6 • ఫోన్ పెట్టమన్నప్పుడు కోపం రావడం",
+        ctx_en: "PROTECT CBT Trial & NIMHANS SHUT Clinic Insight:",
+        ctx_te: "NIMHANS SHUT & CBT అవగాహన:",
+        text_en: "After 2 hours of gaming during vacation, your parent asks you to put the phone away for dinner. You suddenly feel intense irritation and want to shout.",
+        text_te: "సెలవుల్లో 2 గంటలు గేమ్ ఆడాక, భోజనానికి ఫోన్ పెట్టమని అమ్మానాన్న అడిగారు. మీకు అకస్మాత్తుగా చాలా కోపం & చిరాకు వచ్చింది.",
+        options: [
+          { isSafe: true, en: "Pause and recognize the 'dopamine drop'—take 3 slow breaths, finish the round calmly, and hand it over without yelling.", te: "ఇది కేవలం 'డోపమైన్ తగ్గిన ప్రభావం' అని గుర్తించి, 3 సార్లు నెమ్మదిగా శ్వాస తీసుకుని ప్రశాంతంగా ఫోన్ పెట్టడం.", ifthen_en: "IF I feel irritable when stopping a game, THEN I take 3 breaths and switch to an offline activity (food/walk/chat).", ifthen_te: "గేమ్ ఆపినప్పుడు చిరాకు వస్తే, 3 సార్లు శ్వాస తీసుకుని ప్రశాంతంగా ఫోన్ పక్కన పెడతాను.", fb_en: "Self-awareness win! NIMHANS SHUT notes withdrawal irritability is a classic early warning sign—noticing it early restores control.", fb_te: "చాలా మంచి అవగాహన! ఆపినప్పుడు చిరాకు రావడం ముందస్తు హెచ్చరిక—దాన్ని గుర్తిస్తే నియంత్రణ మన చేతిలోకి వస్తుంది." },
+          { isSafe: true, en: "Agree on a clear timer BEFORE starting next time (e.g., 45 mins) so stopping never feels like a sudden ambush.", te: "తదుపరిసారి ఆడే ముందే 45 నిమిషాల టైమర్ పెట్టుకుని, సమయం కాగానే స్వయంగా ఆపడం.", ifthen_en: "IF I start a game or reels session, THEN I set a visible timer BEFORE opening the app.", ifthen_te: "గేమ్ లేదా రీల్స్ ప్రారంభించే ముందే టైమర్ పెట్టుకుంటాను.", fb_en: "Pre-commitment timers (used in CBT & IAP family media plans) eliminate daily arguments at home.", fb_te: "ముందే సమయం నిర్ణయించుకోవడం వల్ల ఇంట్లో వాదనలు తగ్గి ప్రశాంతత ఉంటుంది." },
+          { isSafe: false, en: "Refuse to eat dinner and lock yourself in the room with the phone.", te: "భోజనం మానేసి ఫోన్‌తో గదిలో తాళం వేసుకుని కూర్చోవడం.", ifthen_en: "", ifthen_te: "", fb_en: "Letting a game replace meals and family warmth is a red-flag sign of gaming dependency.", fb_te: "భోజనం & కుటుంబాన్ని పక్కన పెట్టి గేమ్ ఆడటం వ్యసనానికి ప్రారంభ సంకేతం." }
+        ]
+      }
+    ];
+
+    let simIndex = 0;
+    let simResults = [];
+    let simTriedWrongOnCurrent = false;
+
+    // -------------------------------------------------------------------------
+    // FULLSCREEN, LANGUAGE & NAVIGATION
+    // -------------------------------------------------------------------------
+    function togglePageFullscreen() {
+      const doc = document, el = doc.documentElement;
+      const fsEl = doc.fullscreenElement || doc.webkitFullscreenElement || doc.msFullscreenElement;
+      const isF11 = !fsEl && (window.innerHeight >= screen.height - 2 && window.innerWidth >= screen.width - 2);
+      if (isF11) { alert("You are in browser F11 Full Screen. Press F11 or Esc to exit."); return; }
+      if (!fsEl) {
+        const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+        if (req) Promise.resolve(req.call(el)).catch(() => alert("Press F11 on your keyboard to enter Full Screen."));
+        else alert("Press F11 on your keyboard to enter Full Screen.");
+      } else {
+        const exit = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+        if (exit) Promise.resolve(exit.call(doc)).catch(() => {});
+      }
+    }
+    function syncFullscreenButton() {
+      const btn = document.getElementById("fsBtn"); if (!btn) return;
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+      btn.classList.toggle("lang-active", isFs);
+      const span = btn.querySelector("span");
+      if (span) {
+        span.setAttribute("data-en", isFs ? "Exit Full Screen" : "Full Screen");
+        span.setAttribute("data-te", isFs ? "ఫుల్ స్క్రీన్ మూసివేయి" : "ఫుల్ స్క్రీన్");
+        span.textContent = lang === "en" ? (isFs ? "Exit Full Screen" : "Full Screen") : (isFs ? "ఫుల్ స్క్రీన్ మూసివేయి" : "ఫుల్ స్క్రీన్");
+      }
+    }
+    document.addEventListener("fullscreenchange", syncFullscreenButton);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenButton);
+
+    function toggleGuide() { document.getElementById("guideDrawer").classList.toggle("open"); }
+
+    function toggleLanguage() {
+      lang = lang === "en" ? "te" : "en";
+      document.getElementById("langBtn").classList.toggle("lang-active", lang === "te");
+      document.querySelectorAll("[data-en]").forEach(el => el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-te"));
+      updateBudgetWheel();
+      renderCategories();
+      renderNudges();
+      renderSimulator();
+    }
+
+    function setCohort(c) {
+      cohort = c;
+      ["Boys", "Girls", "Mixed"].forEach(k => document.getElementById("btn" + k).classList.toggle("active", k === c));
+    }
+
+    function goStage(n) {
+      if (n < 1 || n > 6) return;
+      if (n === 6) { declareAndOpenReport(); return; }
+      currentStage = n;
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      document.getElementById("stage-" + n).classList.add("active");
+      for (let i = 1; i <= 6; i++) {
+        const tab = document.getElementById("tab-" + i);
+        tab.classList.toggle("active", i === n);
+        tab.classList.toggle("done", i < n);
+      }
+      document.getElementById("prevBtn").style.visibility = n === 1 ? "hidden" : "visible";
+      const nextBtn = document.getElementById("nextBtn");
+      const topNext = document.getElementById("topNextBtn");
+      const label = (n === 1)
+        ? (lang === "en" ? "Start 24-Hr Wheel →" : "ప్రారంభించండి →")
+        : (n === 5)
+          ? (lang === "en" ? "📊 Finish & Declare Results →" : "📊 ఫలితాలను ప్రకటించండి →")
+          : (lang === "en" ? "Next Stage →" : "తదుపరి దశ →");
+      nextBtn.style.visibility = "visible";
+      nextBtn.textContent = label;
+      if (topNext) { topNext.style.display = "inline-flex"; topNext.textContent = label; }
+      document.getElementById("stageStatusLabel").textContent = `Stage ${n} of 6`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stepStage(d) {
+      if (currentStage === 5 && d === 1) { declareAndOpenReport(); return; }
+      if (currentStage === 6 && d === -1) { goStage(5); return; }
+      goStage(currentStage + d);
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 2: 24-HOUR BRAIN BUDGET DISPLACEMENT WHEEL
+    // -------------------------------------------------------------------------
+    function toggleBedtimePhone() {
+      bedtimePhoneOn = !bedtimePhoneOn;
+      const box = document.getElementById("bedtimeToggle");
+      box.classList.toggle("active-warn", bedtimePhoneOn);
+      document.getElementById("bedtimePill").textContent = bedtimePhoneOn ? "ON ⚠️" : "OFF";
+      updateBudgetWheel();
+    }
+
+    function updateBudgetWheel() {
+      screenHrs = Number(document.getElementById("screenSlider").value);
+      document.getElementById("screenHrsDisplay").textContent = screenHrs.toFixed(1) + " hrs";
+
+      // 24-hr realistic student allocation:
+      // Fixed school & meals/chores = 10h; ideal sleep = 8.5h, study/hobbies = 3.5h, outdoor play = 1.5h, screen = 0.5h..
+      // As recreational screen increases beyond 1.5h, it displaces play, then study, then sleep!
+      const fixedSchoolMeals = 10.0;
+      const extra = Math.max(0, screenHrs - 1.5);
+      const bedtimePenalty = bedtimePhoneOn ? 1.0 : 0;
+
+      let play = Math.max(0.2, 1.5 - extra * 0.25);
+      let study = Math.max(1.0, 4.0 - extra * 0.4);
+      let sleep = Math.max(4.5, 24 - fixedSchoolMeals - play - study - screenHrs);
+      const effectiveSleep = Math.max(4.0, sleep - bedtimePenalty * 0.5);
+
+      const slices = [
+        { label_en: "Sleep", label_te: "నిద్ర", hrs: sleep, color: "#10b981" },
+        { label_en: "School & Meals", label_te: "పాఠశాల & భోజనం", hrs: fixedSchoolMeals, color: "#64748b" },
+        { label_en: "Study & Hobbies", label_te: "చదువు & అభిరుచులు", hrs: study, color: "#38bdf8" },
+        { label_en: "Outdoor Play", label_te: "బయట ఆటలు", hrs: play, color: "#fbbf24" },
+        { label_en: "Reels / Gaming", label_te: "రీల్స్ / గేమింగ్", hrs: screenHrs, color: "#ec4899" }
+      ];
+
+      // Build SVG Donut
+      const r = 74, cx = 100, cy = 100, circ = 2 * Math.PI * r;
+      let offset = 0, circles = "";
+      slices.forEach(s => {
+        const frac = s.hrs / 24;
+        const len = frac * circ;
+        circles += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="26" stroke-dasharray="${len} ${circ}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"/>`;
+        offset += len;
+      });
+
+      const sleepColor = effectiveSleep >= 8 ? "#34d399" : (effectiveSleep >= 7 ? "#fbbf24" : "#f87171");
+      document.getElementById("wheelSvgWrap").innerHTML = `
+        <svg viewBox="0 0 200 200" width="100%" height="205">
+          ${circles}
+          <text x="100" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#cbd5e1">SLEEP LEFT</text>
+          <text x="100" y="116" text-anchor="middle" font-size="22" font-weight="900" fill="${sleepColor}">${effectiveSleep.toFixed(1)} hrs</text>
+          <text x="100" y="132" text-anchor="middle" font-size="9.5" fill="#94a3b8">IAP Goal: 8–9 hrs</text>
+        </svg>
+      `;
+
+      document.getElementById("wheelLegend").innerHTML = slices.map(s => `
+        <div class="wl-item"><span class="wl-dot" style="background:${s.color}"></span><span>${lang === "en" ? s.label_en : s.label_te}: <b>${s.hrs.toFixed(1)}h</b></span></div>
+      `).join("");
+
+      const alertEl = document.getElementById("displacementAlert");
+      if (bedtimePhoneOn || screenHrs >= 4.0) {
+        alertEl.className = "displacement-alert alert-high";
+        alertEl.innerHTML = lang === "en"
+          ? `🚨 <strong>High Displacement Zone!</strong> ${bedtimePhoneOn ? "Bedtime device use more than doubles inadequate sleep odds (OR = 2.17; Carter et al., <i>JAMA Pediatrics</i>) and suppresses melatonin. " : ""}At ${screenHrs.toFixed(1)} hrs/day, screens steal sleep, outdoor play, and exam memory.`
+          : `🚨 <strong>అధిక ప్రమాద స్థాయి!</strong> రాత్రి ఫోన్ వాడకం వల్ల నిద్ర దెబ్బతినే ప్రమాదం రెట్టింపు అవుతుంది మరియు రోజుకు ${screenHrs.toFixed(1)} గంటలు చదువు & నిద్రను దొంగిలిస్తాయి.`;
+      } else if (screenHrs > 2.0) {
+        alertEl.className = "displacement-alert alert-mid";
+        alertEl.innerHTML = lang === "en"
+          ? `⚠️ <strong>Creeping Displacement:</strong> Above 2 hrs/day, recreational screens begin shrinking study depth and outdoor play. Try 2 friction nudges in Stage 3!`
+          : `⚠️ <strong>జాగ్రత్త:</strong> రోజుకు 2 గంటలకు మించితే ఆటలు & చదువు సమయం తగ్గిపోతుంది.`;
+      } else {
+        alertEl.className = "displacement-alert alert-ok";
+        alertEl.innerHTML = lang === "en"
+          ? `✅ <strong>Healthy IAP Balance!</strong> Sleep stays in the 8–9 hr target zone, outdoor play ≥ 1 hr, and screens remain a helpful tool—not a master.`
+          : `✅ <strong>ఆరోగ్యకరమైన సమతుల్యత!</strong> నిద్ర (8–9 గం), ఆటలు & చదువు పూర్తిగా సురక్షితంగా ఉన్నాయి.`;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // THERMOMETER (0-10)
+    // -------------------------------------------------------------------------
+    function scoreColor(i) { return i <= 3 ? "#f87171" : (i <= 6 ? "#fbbf24" : "#34d399"); }
+    function renderThermo(phase) {
+      const container = document.getElementById(phase === "pre" ? "preThermo" : "postThermo");
+      const arr = phase === "pre" ? preScores : postScores;
+      const counts = Array(11).fill(0);
+      arr.forEach(v => counts[v]++);
+      const maxC = Math.max(1, ...counts);
+      container.innerHTML = "";
+      for (let i = 0; i <= 10; i++) {
+        const col = document.createElement("div");
+        col.className = "thermo-col";
+        const pct = counts[i] ? Math.max(14, Math.round((counts[i] / maxC) * 100)) : 0;
+        const color = scoreColor(i);
+        col.innerHTML = `
+          <div class="col-count" style="background:${counts[i] ? color : 'rgba(255,255,255,0.14)'}; color:${counts[i] ? '#0f172a' : '#fff'};">${counts[i]}</div>
+          <div class="bar-track"><div class="bar-fill" style="height:${pct}%; background:${color};"></div></div>
+          <div class="col-num" style="color:${color}">${i}</div>
+        `;
+        col.onclick = () => {
+          arr.push(i);
+          renderThermo(phase);
+          const cEl = container.children[i];
+          if (cEl) {
+            const p = document.createElement("span"); p.className = "pop-plus"; p.textContent = "+1";
+            cEl.appendChild(p); setTimeout(() => p.remove(), 650);
+          }
+        };
+        container.appendChild(col);
+      }
+      const d = MindBridgeEngine.descriptives(arr);
+      document.getElementById(phase === "pre" ? "preCount" : "postCount").textContent = d.n;
+      document.getElementById(phase === "pre" ? "preMean" : "postMean").textContent = d.n ? d.mean.toFixed(2) + " / 10" : "—";
+    }
+    function undoScore(p) { const a = p === "pre" ? preScores : postScores; if (a.length) a.pop(); renderThermo(p); }
+    function clearScore(p) { if (p === "pre") preScores = []; else postScores = []; renderThermo(p); }
+
+    // -------------------------------------------------------------------------
+    // STAGE 3: NIMHANS POLL + LIVE SMARTPHONE NUDGE SIMULATOR
+    // -------------------------------------------------------------------------
+    function renderCategories() {
+      const list = document.getElementById("categoryList");
+      const total = digitalTriggers.reduce((s, c) => s + c.count, 0);
+      const maxC = Math.max(1, ...digitalTriggers.map(c => c.count));
+      list.innerHTML = "";
+      digitalTriggers.forEach(c => {
+        const pct = total ? Math.round((c.count / total) * 100) : 0;
+        const w = c.count ? Math.round((c.count / maxC) * 100) : 0;
+        const el = document.createElement("div");
+        el.className = "race-card";
+        el.onclick = () => { c.count++; renderCategories(); };
+        el.innerHTML = `
+          <div class="race-bg" style="width:${w}%; background:${c.color};"></div>
+          <div class="race-info">
+            <strong>${c.icon} ${lang === "en" ? c.en : c.te}</strong>
+            <span>${lang === "en" ? c.desc_en : c.desc_te} ${total ? `• ${pct}%` : ""}</span>
+          </div>
+          <div class="race-badge" style="background:${c.color}">${c.count}</div>
+        `;
+        list.appendChild(el);
+      });
+      document.getElementById("catTotalLabel").textContent = total;
+    }
+    function resetCategories() { digitalTriggers.forEach(c => c.count = 0); renderCategories(); }
+
+    function renderNudges() {
+      const list = document.getElementById("nudgeList");
+      list.innerHTML = "";
+      let activeCount = 0;
+      nudgeItems.forEach(n => {
+        if (n.on) activeCount++;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nudge-toggle " + (n.on ? "on" : "");
+        btn.innerHTML = `
+          <div><strong>${lang === "en" ? n.en : n.te}</strong><small>${n.meta}</small></div>
+          <span class="switch-tag">${n.on ? "ON ✓" : "OFF"}</span>
+        `;
+        btn.onclick = () => { n.on = !n.on; renderNudges(); };
+        list.appendChild(btn);
+      });
+
+      // Visually transform the live phone mockup!
+      const isAlerts = nudgeItems[0].on;
+      const isHide   = nudgeItems[1].on;
+      const isGray   = nudgeItems[2].on;
+      const isNight  = nudgeItems[3].on;
+      const isReach  = nudgeItems[4].on;
+
+      const phone = document.getElementById("mockPhone");
+      phone.classList.toggle("mode-gray", isGray);
+      phone.classList.toggle("mode-night", isNight);
+      phone.classList.toggle("mode-away", isReach);
+
+      const banner = document.getElementById("phoneBanner");
+      banner.classList.toggle("muted", isAlerts);
+      banner.textContent = isAlerts ? "🔕 Focus Calm: Non-essential alerts muted" : "🔔 14 New Reels & Friend Tagged You!";
+      ["badge1", "badge2", "badge3"].forEach(id => document.getElementById(id).classList.toggle("off", isAlerts));
+      ["appSocial", "appVideo", "appGame"].forEach(id => document.getElementById(id).classList.toggle("hidden-app", isHide));
+
+      const pct = Math.round((activeCount / nudgeItems.length) * 100);
+      document.getElementById("shieldPctLabel").textContent = pct + "%";
+      document.getElementById("shieldFill").style.width = pct + "%";
+
+      const st = document.getElementById("phoneStatus");
+      if (activeCount === 0) st.textContent = "🔥 High Dopamine Pull (Default)";
+      else if (activeCount <= 2) st.textContent = "🛡️ Partial Friction Active";
+      else if (activeCount <= 4) st.textContent = "✨ Calm Tool Mode Engaged";
+      else st.textContent = "🏆 Full Friction Shield (100%)";
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 4: THINK BEFORE YOU TAP SIMULATOR
+    // -------------------------------------------------------------------------
+    function resetSimulator() {
+      simIndex = 0; simResults = []; simTriedWrongOnCurrent = false;
+      renderSimulator();
+    }
+
+    function updateSimMetrics() {
+      const done = simResults.length, total = simScenarios.length;
+      const good = simResults.filter(r => r.firstTrySafe).length;
+      document.getElementById("simProgressFill").style.width = `${Math.round((done / total) * 100)}%`;
+      document.getElementById("simAccLive").textContent = done ? `${Math.round((good / done) * 100)}% (${good}/${done})` : "—";
+    }
+
+    function renderSimulator() {
+      updateSimMetrics();
+      const box = document.getElementById("simStageBox");
+      if (simIndex >= simScenarios.length) {
+        const good = simResults.filter(r => r.firstTrySafe).length;
+        const pct = Math.round((good / simScenarios.length) * 100);
+        box.innerHTML = `
+          <div style="text-align:center; padding:18px 10px;">
+            <div style="font-size:2.6rem; margin-bottom:6px;">🔐🎉</div>
+            <h3 style="font-size:1.6rem; font-weight:900; margin-bottom:6px;">${lang === "en" ? "All 6 Digital Dilemmas Completed!" : "అన్ని 6 డిజిటల్ సందర్భాలు పూర్తయ్యాయి!"}</h3>
+            <p style="font-size:1.05rem; color:#bae6fd; margin-bottom:14px;">${lang === "en" ? `First-Try Cyber & Habit Mastery: <b>${pct}% (${good}/${simScenarios.length})</b>` : `మొదటి ప్రయత్నంలో సరైన నిర్ణయాలు: <b>${pct}% (${good}/${simScenarios.length})</b>`}</p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="pill-btn" onclick="resetSimulator()">↻ Replay Lab</button>
+              <button type="button" class="nav-cta nav-next" onclick="goStage(5)">Continue to Golden Rules &amp; Post-Check →</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const sc = simScenarios[simIndex];
+      let optsHtml = "";
+      sc.options.forEach((opt, idx) => {
+        optsHtml += `
+          <button type="button" class="choice-btn" id="simOpt-${idx}" onclick="pickSimOption(${idx})">
+            <span class="c-line">${lang === "en" ? opt.en : opt.te}</span>
+          </button>`;
+      });
+
+      box.innerHTML = `
+        <span class="scene-tag">${lang === "en" ? sc.tag_en : sc.tag_te}</span>
+        <div class="dilemma-card">
+          <div class="dilemma-ctx">${lang === "en" ? sc.ctx_en : sc.ctx_te}</div>
+          <div class="dilemma-text">${lang === "en" ? sc.text_en : sc.text_te}</div>
+        </div>
+        <p style="font-size:0.9rem; font-weight:700; color:#fde68a; margin-bottom:10px;">${lang === "en" ? "What is the smartest move here?" : "ఇక్కడ అత్యంత తెలివైన నిర్ణయం ఏమిటి?"}</p>
+        <div class="choice-grid">${optsHtml}</div>
+        <div class="rehearsal-box" id="rehearsalBox"></div>
+      `;
+    }
+
+    function pickSimOption(idx) {
+      const sc = simScenarios[simIndex];
+      const opt = sc.options[idx];
+      const rBox = document.getElementById("rehearsalBox");
+
+      if (!opt.isSafe) {
+        simTriedWrongOnCurrent = true;
+        document.getElementById(`simOpt-${idx}`).classList.add("picked-trap");
+        rBox.className = "rehearsal-box show trap";
+        rBox.innerHTML = `
+          <strong style="color:#fde68a;">⚠️ ${lang === "en" ? "Digital Trap Spotted!" : "జాగ్రత్త — ఇది డిజిటల్ ఉచ్చు!"}</strong>
+          <p style="font-size:0.94rem; margin-top:4px;">${lang === "en" ? opt.fb_en : opt.fb_te}</p>
+          <p style="font-size:0.86rem; color:#fef3c7; margin-top:6px;"><em>${lang === "en" ? "Tap a safer choice above to lock in your If–Then habit plan!" : "పైన ఉన్న సురక్షిత ఎంపికను ఎంచుకోండి!"}</em></p>
+        `;
+        return;
+      }
+
+      document.getElementById(`simOpt-${idx}`).classList.add("picked-good");
+      rBox.className = "rehearsal-box show good";
+      rBox.innerHTML = `
+        <strong style="color:#6ee7b7;">✓ ${lang === "en" ? "Smart Digital Habit!" : "అద్భుతమైన డిజిటల్ నిర్ణయం!"}</strong>
+        <p style="font-size:0.92rem; margin-top:4px;">${lang === "en" ? opt.fb_en : opt.fb_te}</p>
+        <div class="ifthen-box">🧩 ${lang === "en" ? "If–Then Rule (Read Together): " : "నియమం (కలిసి చదవండి): "} ${lang === "en" ? opt.ifthen_en : opt.ifthen_te}</div>
+        <button type="button" class="nav-cta nav-next" onclick="confirmScenario()">✅ ${lang === "en" ? "Got It! Next Dilemma →" : "అర్థమైంది! తదుపరి సందర్భం →"}</button>
+      `;
+    }
+
+    function confirmScenario() {
+      simResults.push({ id: simScenarios[simIndex].id, firstTrySafe: !simTriedWrongOnCurrent });
+      simIndex++;
+      simTriedWrongOnCurrent = false;
+      renderSimulator();
+    }
+
+    function tapFb(k) {
+      feedback[k]++;
+      document.getElementById("fbSafe").textContent = feedback.safe;
+      document.getElementById("fbSkill").textContent = feedback.skill;
+      document.getElementById("fbMore").textContent = feedback.more;
+    }
+
+    // -------------------------------------------------------------------------
+    // DEMO LOADER & STAGE 6 EXECUTIVE STATISTICAL REPORT
+    // -------------------------------------------------------------------------
+    function loadDemoBatch() {
+      document.getElementById("screenSlider").value = 4.5;
+      bedtimePhoneOn = true;
+      document.getElementById("bedtimeToggle").classList.add("active-warn");
+      document.getElementById("bedtimePill").textContent = "ON ⚠️";
+      updateBudgetWheel();
+
+      preScores = [4,3,5,4,6,3,5,4,3,5,4,5,6,3,4,5,4,3,5,4,5,3,4,5,4,3,5,4,5,4];
+      postScores = [8,8,9,8,9,7,8,9,8,8,9,8,9,8,9,8,9,8,8,9,9,8,8,9,8,7,9,8,9,8];
+      const demoT = [12, 7, 5, 4, 2];
+      digitalTriggers.forEach((c, i) => c.count = demoT[i]);
+      nudgeItems.forEach((n, i) => n.on = i < 4);
+      simResults = simScenarios.map((sc, i) => ({ id: sc.id, firstTrySafe: i !== 3 }));
+      simIndex = simScenarios.length;
+      feedback = { safe: 28, skill: 29, more: 27 };
+      document.getElementById("fbSafe").textContent = 28;
+      document.getElementById("fbSkill").textContent = 29;
+      document.getElementById("fbMore").textContent = 27;
+
+      renderThermo("pre"); renderThermo("post"); renderCategories(); renderNudges(); renderSimulator();
+      declareAndOpenReport();
+    }
+
+    function declareAndOpenReport() {
+      if (preScores.length < 2) {
+        alert("Please record at least 2 baseline Digital Control scores in Stage 2 (Step B), or click '⚡ Load Demo Batch' in Stage 1 to preview.");
+        goStage(2);
+        return;
+      }
+      const E = MindBridgeEngine;
+      const schoolType = document.getElementById("schoolType").value;
+      const school = document.getElementById("schoolName").value || "EMRS, Gangaraju Madugula";
+      const grade = document.getElementById("classGrade").value;
+      const facilitator = document.getElementById("facilitatorName").value || "School Counsellor";
+      const dateStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+      const preD = E.descriptives(preScores), postD = E.descriptives(postScores);
+      const paired = E.pairedTTest(preScores, postScores, true);
+      const catSorted = digitalTriggers.map(c => ({ label: c.en, count: c.count, color: c.color })).sort((a, b) => b.count - a.count);
+      const chiRes = E.chiSquareGoodnessOfFit(catSorted.map(c => c.count));
+
+      const totS = simResults.length, corrS = simResults.filter(r => r.firstTrySafe).length;
+      const masteryPct = totS ? (corrS / totS) * 100 : null;
+      const activeNudges = nudgeItems.filter(n => n.on).length;
+      const avgFb = preD.n ? Math.min(100, Math.round(((feedback.safe + feedback.skill + feedback.more) / (3 * preD.n)) * 100)) : 0;
+
+      const lowPost = postScores.filter(v => v <= 3).length;
+      const rfBox = document.getElementById("redFlagBox");
+      if (lowPost > 0) {
+        rfBox.style.display = "block";
+        rfBox.innerHTML = `<strong>⚠️ Wellbeing & Cyber Safety Follow-Up Notice:</strong> ${lowPost} student(s) rated post-session digital control at <b>≤ 3/10</b>. Remain available after class to check quietly for sleep deprivation, gaming distress, or online bullying. Helplines: <b>Cyber Crime 1930</b> | <b>Tele-MANAS 14416</b> | <b>Childline 1098</b>.`;
+      } else { rfBox.style.display = "none"; }
+
+      const metaText = `${school} (${schoolType}) | ${grade} — ${cohort} Cohort | Date: ${dateStr} | Facilitator: ${facilitator}`;
+      document.getElementById("reportMetaBanner").textContent = metaText;
+      document.getElementById("printMetaLine").textContent = metaText;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Batch Sample</div><div class="kpi-val">N = ${preD.n}</div><div class="kpi-sub">${grade} • ${cohort}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Pre Digital Control</div><div class="kpi-val">${preD.mean.toFixed(2)} ± ${preD.sd.toFixed(2)}</div><div class="kpi-sub">Median: ${preD.median.toFixed(1)} | Mode: ${preD.mode.label}</div></div>
+        <div class="kpi-card ${paired && paired.meanDiff > 0 ? 'good' : ''}"><div class="kpi-label">Post Digital Control</div><div class="kpi-val">${postD.n ? postD.mean.toFixed(2) + " ± " + postD.sd.toFixed(2) : "Pending"}</div><div class="kpi-sub">${paired ? `${paired.improvedPct.toFixed(0)}% students improved` : "Complete Stage 5"}</div></div>
+        <div class="kpi-card ${paired && paired.p < 0.05 ? 'good' : ''}"><div class="kpi-label">Paired t-Test & Effect</div><div class="kpi-val">${paired ? "p " + E.formatP(paired.p) : "—"}</div><div class="kpi-sub">${paired ? `d = ${paired.cohenD.toFixed(2)} (${paired.effectLabel})` : "—"}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Cyber Mastery & Nudges</div><div class="kpi-val">${masteryPct !== null ? Math.round(masteryPct) + "%" : "—"}</div><div class="kpi-sub">${activeNudges}/5 phone nudges demoed | Acceptability: ${avgFb ? avgFb + "%" : "—"}</div></div>
+      `;
+
+      E.drawPrePostErrorBarChart(document.getElementById("chartErrorBars"), preD, postD, { preLabel: "Pre-Control", postLabel: "Post-Control", preColor: "#d97706", postColor: "#4338ca" });
+      E.drawDistributionHistogram(document.getElementById("chartHistogram"), preScores, postScores, { preColor: "#d97706", postColor: "#4338ca" });
+      E.drawChiSquareBarChart(document.getElementById("chartCategoryChi"), catSorted, chiRes);
+      E.drawDonutChart(document.getElementById("chartMasteryDonut"), masteryPct || 0, "1st-Try Safe", "Retried", corrS, totS - corrS);
+
+      const fmtRow = (l, d) => d.n ? `<tr><td><strong>${l}</strong></td><td>${d.n}</td><td>${d.mean.toFixed(2)}</td><td>${d.median.toFixed(2)}</td><td>${d.mode.label}</td><td>${d.sd.toFixed(2)}</td><td>${d.variance.toFixed(2)}</td><td>${d.min}–${d.max} (${d.range})</td><td>${d.iqr.toFixed(2)}</td></tr>` : "";
+      document.getElementById("descTableBody").innerHTML = fmtRow("Pre-Session Digital Control (0–10)", preD) + fmtRow("Post-Session Digital Control (0–10)", postD);
+
+      let inf = "";
+      if (paired) inf += `<tr><td><strong>Paired-Samples t-Test (Digital Self-Control)</strong></td><td>t = ${paired.t.toFixed(2)}</td><td>${paired.df}</td><td>${E.formatP(paired.p)}</td><td>d = ${paired.cohenD.toFixed(2)} | 95% CI [${paired.ciLow.toFixed(2)}, ${paired.ciHigh.toFixed(2)}]</td><td>${paired.p < 0.05 ? "Statistically Significant Gain (" + paired.effectLabel + ")" : "Not statistically significant"}</td></tr>`;
+      if (chiRes) inf += `<tr><td><strong>Chi-Square Goodness-of-Fit (Digital Triggers)</strong></td><td>χ² = ${chiRes.chi2.toFixed(2)}</td><td>${chiRes.df}</td><td>${E.formatP(chiRes.p)}</td><td>Expected = ${chiRes.expected.toFixed(1)} (Total = ${chiRes.total})</td><td>${chiRes.significant ? "Primary hook: " + catSorted[0].label : "Evenly distributed"}</td></tr>`;
+      inf += `<tr><td><strong>24-Hr Sleep Displacement &amp; Nudge Demo</strong></td><td>${screenHrs.toFixed(1)} hrs/day</td><td>—</td><td>Bedtime Phone: ${bedtimePhoneOn ? "Yes" : "No"}</td><td>${activeNudges}/5 Olson RCT Nudges Active</td><td>Aligned with IAP (2022) &amp; NCERT CIET Guidelines</td></tr>`;
+      document.getElementById("infTableBody").innerHTML = inf;
+
+      let nar = `<h4 style="margin-bottom:6px;">Automated Session Summary (IAP 2022 / NCERT CIET / NIMHANS SHUT Aligned Record)</h4><p>`;
+      nar += `An evidence-based digital wellbeing workshop (<b>Module 06: Digital Wellbeing &amp; Screen Habits</b>) integrating the <b>IAP (2022) 24-hour sleep/activity balance model</b>, <b>NIMHANS SHUT Clinic MUST domains</b>, <b>Olson et al. (2022) environmental friction nudges</b>, and <b>NCERT CIET cyber safety scenarios</b> was facilitated for <b>${grade} (${cohort} Cohort, N = ${preD.n})</b> at <b>${school}</b>. `;
+      if (paired) {
+        nar += `Student digital self-control confidence rose from <i>M</i> = ${preD.mean.toFixed(2)} (<i>SD</i> = ${preD.sd.toFixed(2)}) to <i>M</i> = ${postD.mean.toFixed(2)} (<i>SD</i> = ${postD.sd.toFixed(2)}), yielding a mean gain of <b>+${paired.meanDiff.toFixed(2)} points</b> (95% CI [${paired.ciLow.toFixed(2)}, ${paired.ciHigh.toFixed(2)}]), <i>t</i>(${paired.df}) = ${paired.t.toFixed(2)}, <i>p</i> ${E.formatP(paired.p)}, Cohen's <i>d</i> = ${paired.cohenD.toFixed(2)} (${paired.effectLabel}), with <b>${paired.improvedPct.toFixed(0)}%</b> of students improving. `;
+      }
+      if (chiRes) nar += `The top screen trigger identified was <b>${catSorted[0].label} (${catSorted[0].count} votes)</b>, χ²(${chiRes.df}) = ${chiRes.chi2.toFixed(2)}, <i>p</i> ${E.formatP(chiRes.p)}. `;
+      if (masteryPct !== null) nar += `In the 6-scenario 'Think Before You Tap' cyber safety &amp; habit lab, the class achieved <b>${Math.round(masteryPct)}% first-try mastery (${corrS}/${totS})</b>.`;
+      nar += `</p>`;
+      document.getElementById("narrativeBox").innerHTML = nar;
+
+      const saveRes = E.saveSession({
+        id: currentSessionId || undefined,
+        moduleId: "06_digital_wellbeing",
+        moduleName: "06 — Digital Wellbeing & Screen Habits",
+        higherIsBetter: true,
+        schoolType, school, classGrade: grade, genderCohort: cohort, facilitator,
+        dateISO: new Date().toISOString().slice(0, 10),
+        preScores: [...preScores], postScores: [...postScores],
+        categories: catSorted, masteryPct, feedback: { ...feedback }
+      });
+      if (saveRes.ok) currentSessionId = saveRes.id;
+
+      currentStage = 6;
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      document.getElementById("stage-6").classList.add("active");
+      for (let i = 1; i <= 6; i++) {
+        const tab = document.getElementById("tab-" + i);
+        tab.classList.toggle("active", i === 6);
+        tab.classList.toggle("done", i < 6);
+      }
+      document.getElementById("prevBtn").style.visibility = "visible";
+      document.getElementById("nextBtn").style.visibility = "hidden";
+      const tnb = document.getElementById("topNextBtn"); if (tnb) tnb.style.display = "none";
+      document.getElementById("stageStatusLabel").textContent = "Stage 6 of 6 • Report Ready";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function exportCurrentCSV() {
+      const school = (document.getElementById("schoolName").value || "EMRS").replace(/,/g, " ");
+      const schoolType = document.getElementById("schoolType").value.replace(/,/g, " ");
+      const grade = document.getElementById("classGrade").value;
+      const dateISO = new Date().toISOString().slice(0, 10);
+      const n = Math.max(preScores.length, postScores.length, 1);
+      const totS = simResults.length, corrS = simResults.filter(r => r.firstTrySafe).length;
+      const masteryPct = totS ? Math.round((corrS / totS) * 100) : "";
+
+      let csv = "session_date,school_type,school,module,class_grade,gender_cohort,student_index,pre_score,post_score,change_score,demo_screen_hrs,mastery_pct\n";
+      for (let i = 0; i < n; i++) {
+        const pre = preScores[i] !== undefined ? preScores[i] : "";
+        const post = postScores[i] !== undefined ? postScores[i] : "";
+        const diff = (pre !== "" && post !== "") ? (post - pre) : "";
+        csv += `${dateISO},"${schoolType}","${school}",06_Digital_Wellbeing,"${grade}",${cohort},${i+1},${pre},${post},${diff},${screenHrs},${masteryPct}\n`;
+      }
+      MindBridgeEngine.triggerDownload(new Blob([csv], { type: "text/csv;charset=utf-8;" }), `MindBridge_DigitalWellbeing_${grade.replace(/\s+/g,"")}_${cohort}_${dateISO}.csv`);
+    }
+
+    // Init
+    updateBudgetWheel();
+    renderThermo("pre");
+    renderThermo("post");
+    renderCategories();
+    renderNudges();
+    renderSimulator();
+  </script>
+</body>
+</html>
