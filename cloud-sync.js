@@ -18,13 +18,13 @@
   // ===========================================================================
   // STEP 1: PASTE YOUR FIREBASE WEB CONFIG BELOW (Replace the "PASTE_..." lines)
   // ===========================================================================
- const FIREBASE_CONFIG = {
-  apiKey: "YOUR_REAL_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSy...",
+  authDomain: "your-project-id.firebaseapp.com",
+  projectId: "your-project-id",
+  storageBucket: "your-project-id.firebasestorage.app",
+  messagingSenderId: "123456789012",
+  appId: "1:123456789012:web:abcdef123456"
 };
 
   const FB_SDK_VER = "10.13.2";
