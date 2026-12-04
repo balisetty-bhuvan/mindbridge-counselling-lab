@@ -15,9 +15,7 @@
 (function (global) {
   "use strict";
 
-  // ===========================================================================
-  // STEP 1: PASTE YOUR FIREBASE WEB CONFIG BELOW (Replace the "PASTE_..." lines)
-  // ===========================================================================
+
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSy...",
   authDomain: "your-project-id.firebaseapp.com",
