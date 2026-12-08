@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session Records &amp; Term Analytics — MindBridge Counselling Lab</title>
+  <style>
+    :root {
+      --bg-base: #fbfaff;
+      --glass: rgba(255, 255, 255, 0.82);
+      --glass-strong: rgba(255, 255, 255, 0.94);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --ink-muted: #64748b;
+      --line: rgba(148, 163, 184, 0.28);
+      --teal-1: #0d9488;
+      --teal-2: #06b6d4;
+      --blue-1: #1d4ed8;
+      --amber-1: #d97706;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", "Noto Sans Devanagari", Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 76px;
+    }
+
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(20, 184, 166, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 92% 18%, rgba(139, 92, 246, 0.15) 0%, transparent 44%),
+        radial-gradient(circle at 82% 72%, rgba(251, 146, 60, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 16% 84%, rgba(56, 189, 248, 0.14) 0%, transparent 44%),
+        linear-gradient(180deg, #faf8ff 0%, #f4fbff 48%, #fffaf5 100%);
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.4;
+      animation: floatOrb 22s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 380px; height: 380px; background: #5eead4; top: 32%; left: -100px; }
+    .orb-2 { width: 420px; height: 420px; background: #c4b5fd; top: 55%; right: -120px; animation-delay: -7s; }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.08); }
+    }
+
+    /* Navbar matching index.html */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(10, 25, 47, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 12px 24px;
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.06rem;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2dd4bf 0%, #38bdf8 55%, #818cf8 100%);
+      color: #082f49;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      color: #f8fafc;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+    .nav-btn.lang-active { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0f172a; border-color: #fbbf24; }
+    .vault-pill {
+      background: linear-gradient(135deg, #2dd4bf, #34d399);
+      color: #042f2e;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 18% 15%, rgba(45, 212, 191, 0.34) 0%, transparent 48%),
+        radial-gradient(ellipse at 85% 20%, rgba(168, 85, 247, 0.36) 0%, transparent 50%),
+        linear-gradient(135deg, #091830 0%, #102a4e 48%, #0f3e4e 100%);
+      color: #fff;
+      padding: 42px 20px 54px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 32px;
+      background: linear-gradient(180deg, transparent, var(--bg-base));
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 980px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #2dd4bf; }
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.8vw, 2.55rem);
+      font-weight: 900;
+      line-height: 1.18;
+      margin-bottom: 12px;
+      background: linear-gradient(95deg, #ffffff 0%, #cffafe 55%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p.hero-sub {
+      font-size: 0.98rem;
+      color: rgba(241, 245, 249, 0.92);
+      max-width: 740px;
+      margin: 0 auto 24px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(110px, 180px));
+      justify-content: center;
+      gap: 12px;
+    }
+    .hero-stat-box {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 12px 14px;
+      backdrop-filter: blur(12px);
+    }
+    .hero-stat-box strong {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #fde68a;
+      line-height: 1.15;
+    }
+    .hero-stat-box span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .container { max-width: 1180px; margin: 22px auto 0; padding: 0 20px; }
+
+    /* 4 Utility Action Cards */
+    .utility-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .utility-card {
+      background: var(--glass-strong);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .utility-card:hover { transform: translateY(-3px); border-color: var(--teal-1); }
+    .utility-card h3 { font-size: 1rem; font-weight: 800; color: var(--ink); margin-bottom: 5px; }
+    .utility-card p { font-size: 0.84rem; color: var(--ink-soft); line-height: 1.48; }
+    .util-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      text-align: center;
+      transition: filter 0.15s ease;
+    }
+    .util-btn:hover { filter: brightness(1.08); }
+    .util-btn.secondary { background: linear-gradient(135deg, #1d4ed8, #4f46e5); }
+    .util-btn.amber { background: linear-gradient(135deg, #d97706, #ea580c); }
+    .util-btn.purple { background: linear-gradient(135deg, #7c3aed, #db2777); }
+
+    .toast-banner {
+      display: none;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      background: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #86efac;
+    }
+    .toast-banner.show { display: block; }
+    .toast-banner.warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+
+    /* Glass Sections */
+    .glass-section {
+      background: var(--glass-strong);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 28px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--teal-1);
+      margin-bottom: 3px;
+    }
+    .section-header h2 { font-size: 1.4rem; font-weight: 900; color: var(--ink); }
+
+    .action-bar { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .primary-btn {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.24);
+    }
+    .primary-btn:hover { filter: brightness(1.07); }
+    .outline-btn {
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid #cbd5e1;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .outline-btn:hover { border-color: var(--teal-1); background: #f8fafc; }
+
+    /* Filters */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .filter-bar select,
+    .filter-bar input {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    /* Vault Table */
+    .table-wrap { overflow-x: auto; border-radius: 14px; border: 1.5px solid #e2e8f0; }
+    table.vault-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      background: #fff;
+    }
+    .vault-table th {
+      background: #0f172a;
+      color: #fff;
+      text-align: left;
+      padding: 11px 12px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+    .vault-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+      color: var(--ink-soft);
+    }
+    .vault-table tr:last-child td { border-bottom: none; }
+    .vault-table tbody tr:hover { background: #f8fafc; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge.pulse { background: #e0f2fe; color: #0369a1; }
+    .badge.matched { background: #dcfce7; color: #166534; }
+    .badge.warn { background: #fef3c7; color: #92400e; }
+    .badge.local { background: #f3e8ff; color: #6b21a8; }
+
+    .row-actions { display: flex; gap: 6px; flex-wrap: nowrap; }
+    .mini-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mini-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .mini-btn.del { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+    .mini-btn.del:hover { background: #fee2e2; }
+
+    .empty-vault {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--ink-muted);
+    }
+    .empty-vault h3 { color: var(--ink); font-size: 1.08rem; margin-bottom: 6px; }
+
+    /* Combined Multi-Batch Report Section */
+    #combinedReportSection { display: none; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+    .kpi-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 15px 16px;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .kpi-val {
+      font-size: 1.48rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .kpi-sub {
+      font-size: 0.79rem;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .chart-box {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .chart-box h4 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .cohort-box {
+      background: linear-gradient(135deg, #f0fdfa, #eff6ff);
+      border: 1.5px solid #99f6e4;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+    .cohort-box h4 { font-size: 0.98rem; font-weight: 900; color: #0f172a; margin-bottom: 6px; }
+
+    footer { text-align: center; margin-top: 42px; padding: 0 20px; color: var(--ink-muted); font-size: 0.85rem; }
+
+    @media print {
+      .navbar, .hero, .utility-grid, #vaultHistorySection, .action-bar, footer, .mb-no-print {
+        display: none !important;
+      }
+      body { background: #fff !important; padding: 0 !important; }
+      .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      #combinedReportSection { display: block !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">M</div>
+        <span data-en="MindBridge Counselling Lab" data-te="మైండ్‌బ్రిడ్జ్ కౌన్సెలింగ్ ల్యాబ్">MindBridge Counselling Lab</span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="nav-btn">🏠 <span data-en="All Modules" data-te="అన్ని మాడ్యూల్స్">All Modules</span></a>
+        <a href="dashboard.html" class="nav-btn" style="background:rgba(45,212,191,0.22); border-color:rgba(45,212,191,0.5);">
+          📊 <span data-en="Session Records" data-te="సెషన్ రికార్డులు">Session Records</span>
+          <span class="vault-pill" id="vaultCountBadge">0</span>
+        </a>
+        <button type="button" class="nav-btn" id="langBtn" onclick="toggleLanguage()">తెలుగు / EN</button>
+        <button type="button" class="nav-btn" id="fsBtn" onclick="MindBridgeEngine.toggleFullscreen()">⛶ <span data-en="Full Screen" data-te="ఫుల్ స్క్రీన్">Full Screen</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot"></span>
+        <span data-en="Offline Local Vault • Zero Personal Identifiers" data-te="ఆఫ్‌లైన్ స్థానిక రికార్డులు • వ్యక్తిగత వివరాలు లేవు">Offline Local Vault • Zero Personal Identifiers</span>
+      </div>
+      <h1 data-en="Session Records &amp; Term Analytics" data-te="సెషన్ రికార్డులు &amp; టర్మ్ విశ్లేషణ">Session Records &amp; Term Analytics</h1>
+      <p class="hero-sub"
+         data-en="Review completed classroom sessions across Modules 01–09, compare Boys and Girls cohorts, import CSV files, and print institutional term reports directly inside your browser."
+         data-te="మాడ్యూల్స్ 01–09 పూర్తి చేసిన తరగతి సెషన్లను సమీక్షించండి, బాలుర &amp; బాలికల బ్యాచ్‌లను పోల్చండి, CSV ఫైళ్లను దిగుమతి చేయండి మరియు సంస్థాగత నివేదికలను ప్రింట్ చేయండి.">
+        Review completed classroom sessions across Modules 01–09, compare Boys and Girls cohorts, import CSV files, and print institutional term reports directly inside your browser.
+      </p>
+
+      <div class="hero-stats" aria-live="polite">
+        <div class="hero-stat-box">
+          <strong id="statTotalSessions">0</strong>
+          <span data-en="Sessions" data-te="సెషన్లు">Sessions</span>
+        </div>
+        <div class="hero-stat-box">
+          <strong id="statTotalStudents">0</strong>
+          <span data-en="Students" data-te="విద్యార్థులు">Students</span>
+        </div>
+        <div class="hero-stat-box">
+          <strong id="statTotalModules">0</strong>
+          <span data-en="Modules" data-te="మాడ్యూల్స్">Modules</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="dashToast" class="toast-banner" role="status" aria-live="polite"></div>
+
+    <!-- 4 DATA PORTABILITY & DEMO UTILITY CARDS -->
+    <section class="utility-grid mb-no-print" aria-label="Vault Backup and Import Tools">
+      <div class="utility-card">
+        <div>
+          <h3 data-en="💾 Save Offline Backup" data-te="💾 ఆఫ్‌లైన్ బ్యాకప్ సేవ్ చేయండి">💾 Save Offline Backup</h3>
+          <p data-en="Download all saved sessions from this smartboard or laptop as a single JSON backup file."
+             data-te="ఈ స్మార్ట్‌బోర్డ్ లేదా ల్యాప్‌టాప్‌లో సేవ్ చేసిన అన్ని సెషన్లను ఒకే JSON బ్యాకప్ ఫైల్‌గా డౌన్‌లోడ్ చేయండి.">
+            Download all saved sessions from this smartboard or laptop as a single JSON backup file.
+          </p>
+        </div>
+        <button type="button" class="util-btn" onclick="MindBridgeEngine.exportVaultJSON()" data-en="Export Backup (.json)" data-te="బ్యాకప్ ఎగుమతి (.json)">Export Backup (.json)</button>
+      </div>
+
+      <div class="utility-card">
+        <div>
+          <h3 data-en="🔄 Restore From Backup" data-te="🔄 బ్యాకప్ నుండి పునరుద్ధరించండి">🔄 Restore From Backup</h3>
+          <p data-en="Load a previously saved JSON backup onto another device without overwriting existing sessions."
+             data-te="ఇప్పటికే ఉన్న సెషన్లను తొలగించకుండా మరొక పరికరంలో సేవ్ చేసిన JSON బ్యాకప్‌ను లోడ్ చేయండి.">
+            Load a previously saved JSON backup onto another device without overwriting existing sessions.
+          </p>
+        </div>
+        <label class="util-btn secondary" for="jsonRestoreInput" style="cursor:pointer;" data-en="Restore Backup (.json)" data-te="బ్యాకప్ లోడ్ (.json)">Restore Backup (.json)</label>
+        <input type="file" id="jsonRestoreInput" accept=".json,application/json" style="display:none;" onchange="handleJSONRestore(event)" />
+      </div>
+
+      <div class="utility-card">
+        <div>
+          <h3 data-en="📂 Import Session CSVs" data-te="📂 సెషన్ CSV ఫైళ్లను దిగుమతి చేయండి">📂 Import Session CSVs</h3>
+          <p data-en="Combine one or more exported session CSV files from other classes or counsellors locally."
+             data-te="ఇతర తరగతులు లేదా కౌన్సెలర్ల నుండి ఎగుమతి చేసిన ఒకటి లేదా అంతకంటే ఎక్కువ CSV ఫైళ్లను కలపండి.">
+            Combine one or more exported session CSV files from other classes or counsellors locally.
+          </p>
+        </div>
+        <label class="util-btn amber" for="csvImportInput" style="cursor:pointer;" data-en="Select CSV Files" data-te="CSV ఫైళ్లను ఎంచుకోండి">Select CSV Files</label>
+        <input type="file" id="csvImportInput" accept=".csv,text/csv" multiple style="display:none;" onchange="handleCSVImport(event)" />
+      </div>
+
+      <div class="utility-card">
+        <div>
+          <h3 data-en="⚡ Instant Preview Demo" data-te="⚡ తక్షణ ప్రివ్యూ డెమో">⚡ Instant Preview Demo</h3>
+          <p data-en="Load sample Class 9 Boys &amp; Girls Stress Lab cohorts to preview Boys vs. Girls statistical reports."
+             data-te="బాలుర vs బాలికల గణాంక నివేదికలను చూడటానికి నమూనా 9వ తరగతి Stress Lab డేటాను లోడ్ చేయండి.">
+            Load sample Class 9 Boys &amp; Girls Stress Lab cohorts to preview Boys vs. Girls statistical reports.
+          </p>
+        </div>
+        <button type="button" class="util-btn purple" onclick="loadDemoCohorts()" data-en="Load Demo Cohorts" data-te="డెమో బ్యాచ్‌లను లోడ్ చేయండి">Load Demo Cohorts</button>
+      </div>
+    </section>
+
+    <!-- SAVED COUNSELLING SESSIONS VAULT -->
+    <section class="glass-section" id="vaultHistorySection">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker" data-en="Local Session History" data-te="స్థానిక సెషన్ చరిత్ర">Local Session History</span>
+          <h2 data-en="Saved Counselling Sessions" data-te="సేవ్ చేసిన కౌన్సెలింగ్ సెషన్లు">Saved Counselling Sessions</h2>
+        </div>
+        <div class="action-bar mb-no-print">
+          <button type="button" class="outline-btn" onclick="selectAllVisible(true)">☑ Select All</button>
+          <button type="button" class="outline-btn" onclick="selectAllVisible(false)">☐ Clear</button>
+          <button type="button" class="primary-btn" onclick="runCombinedAnalysis()" data-en="Analyze Selected Sessions" data-te="ఎంచుకున్న సెషన్లను విశ్లేషించండి">Analyze Selected Sessions</button>
+        </div>
+      </div>
+
+      <div class="filter-bar mb-no-print" aria-label="Filter saved sessions">
+        <select id="filterModule" onchange="renderVaultTable()" aria-label="Filter by module">
+          <option value="all">All Modules (01–09)</option>
+          <option value="01_stress_lab">Module 01 — Stress Lab</option>
+          <option value="02_pocso_shield">Module 02 — POCSO Shield</option>
+          <option value="03_hostel_resilience">Module 03 — Hostel Resilience</option>
+          <option value="04_focus_boundaries_trust">Module 04 — Focus &amp; Boundaries</option>
+          <option value="05_peer_pressure_refusal">Module 05 — Peer Pressure &amp; Refusal</option>
+          <option value="06_digital_wellbeing">Module 06 — Digital Wellbeing</option>
+          <option value="07_exam_readiness_memory">Module 07 — Exam Readiness</option>
+          <option value="08_strengths_career_exploration">Module 08 — Strengths &amp; Career</option>
+          <option value="09_antibullying_upstander">Module 09 — Anti-Bullying</option>
+        </select>
+        <select id="filterCohort" onchange="renderVaultTable()" aria-label="Filter by student cohort">
+          <option value="all">All Cohorts (Boys / Girls / Mixed)</option>
+          <option value="Boys">Boys</option>
+          <option value="Girls">Girls</option>
+          <option value="Mixed">Mixed</option>
+        </select>
+        <select id="filterMode" onchange="renderVaultTable()" aria-label="Filter by data collection mode">
+          <option value="all">All Data Modes</option>
+          <option value="group_pulse">Anonymous Group Pulse</option>
+          <option value="matched_codes">Matched Anonymous Codes</option>
+        </select>
+        <input type="search" id="filterSearch" oninput="renderVaultTable()" placeholder="Search school, class or ID..." aria-label="Search school, class or session ID" />
+      </div>
+
+      <div id="vaultTableContainer"></div>
+    </section>
+
+    <!-- COMBINED MULTI-BATCH OUTCOME REPORT -->
+    <section class="glass-section" id="combinedReportSection" aria-live="polite">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker" data-en="Statistical Analysis &amp; Visuals" data-te="గణాంక విశ్లేషణ &amp; గ్రాఫ్‌లు">Statistical Analysis &amp; Visuals</span>
+          <h2 data-en="Combined Multi-Batch Outcome Report" data-te="ఉమ్మడి బహుళ-బ్యాచ్ ఫలితాల నివేదిక">Combined Multi-Batch Outcome Report</h2>
+          <p id="combSubtitle" style="font-size:0.88rem; color:var(--ink-soft); margin-top:3px;"></p>
+        </div>
+        <div class="action-bar mb-no-print">
+          <button type="button" class="outline-btn" onclick="exportCombinedCSV()" data-en="Export Combined CSV" data-te="ఉమ్మడి CSV ఎగుమతి">Export Combined CSV</button>
+          <button type="button" class="primary-btn" onclick="window.print()" data-en="Print / Save PDF Report" data-te="PDF నివేదిక ప్రింట్ / సేవ్">Print / Save PDF Report</button>
+        </div>
+      </div>
+
+      <!-- MindBridgeEngine automatically injects #mbDashStatBox right above #combKpis -->
+      <div class="kpi-grid" id="combKpis"></div>
+
+      <div id="combMethodNotice"></div>
+
+      <div class="charts-grid">
+        <div class="chart-box">
+          <h4>Group Mean ± 1 SD (Pre vs. Post Check-In)</h4>
+          <div id="combErrorBarChart"></div>
+        </div>
+        <div class="chart-box">
+          <h4>Score Distribution Across 0–10 Scale</h4>
+          <div id="combHistChart"></div>
+        </div>
+      </div>
+
+      <div id="cohortCompareBox"></div>
+
+      <div class="table-wrap" style="margin-top:16px;">
+        <table class="vault-table" id="combBreakdownTable">
+          <thead>
+            <tr>
+              <th>Batch / Module</th>
+              <th>Cohort &amp; Grade</th>
+              <th>Mode</th>
+              <th>Pre (n | M ± SD | Med)</th>
+              <th>Post (n | M ± SD | Med)</th>
+              <th>Group Shift (Post − Pre)</th>
+              <th>Status / Follow-Up</th>
+            </tr>
+          </thead>
+          <tbody id="combBreakdownBody"></tbody>
+        </table>
+      </div>
+
+      <p style="font-size:0.79rem; color:var(--ink-muted); margin-top:14px;">
+        <strong>Methodological &amp; Safeguarding Note:</strong> Generated locally by MindBridge Counselling Lab (v4.1). Single-item 0–10 ratings reflect immediate Tier-1 classroom check-ins (non-diagnostic). Unmatched batches report descriptive summaries only; paired <i>t</i>-test &amp; Wilcoxon signed-rank inference apply solely when verified anonymous code pairs reach <i>n</i> ≥ 10.
+      </p>
+    </section>
+  </main>
+
+  <!-- SINGLE-SESSION INSPECTOR MODAL -->
+  <div class="mb-modal-overlay mb-no-print" id="sessionInspectModal">
+    <div class="mb-modal-box" style="max-width:820px;" role="dialog" aria-modal="true" aria-label="Session Record Details">
+      <div class="mb-modal-head">
+        <h3 id="inspectTitle">📊 Session Summary</h3>
+        <button type="button" class="mb-modal-close" onclick="closeInspectModal()">✕ Close</button>
+      </div>
+      <div class="mb-modal-body" id="inspectBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>MindBridge Counselling Lab (v4.1)</strong> • Offline-Capable Tier-1 School Wellbeing &amp; Psychoeducation Platform • Zero Student PII</p>
+  </footer>
+
+  <script src="mindbridge-engine.js"></script>
+  <script>
+    let pageLang = "en";
+    const selectedSessionIds = new Set();
+    let lastAnalyzedSessions = [];
+
+    const MODULE_LABELS = {
+      "01_stress_lab": "Module 01: Stress Lab",
+      "02_pocso_shield": "Module 02: POCSO & Personal Safety Shield",
+      "03_hostel_resilience": "Module 03: Rooted & Ready (Hostel)",
+      "04_focus_boundaries_trust": "Module 04: Focus & Friendship Boundaries",
+      "05_peer_pressure_refusal": "Module 05: Peer Pressure & Substance Refusal",
+      "06_digital_wellbeing": "Module 06: Digital Wellbeing & Screen Habits",
+      "07_exam_readiness_memory": "Module 07: Exam Readiness & Memory Skills",
+      "08_strengths_career_exploration": "Module 08: Strengths & Career Exploration",
+      "09_antibullying_upstander": "Module 09: Anti-Bullying & Upstander Action"
+    };
+
+    function showToast(msg, isWarn) {
+      const el = document.getElementById("dashToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.className = "toast-banner show" + (isWarn ? " warn" : "");
+      setTimeout(() => { el.classList.remove("show"); }, 4500);
+    }
+
+    function escapeHtml(s) {
+      return String(s === null || s === undefined ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatDateShort(iso) {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso).slice(0, 10);
+      return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function getFilteredSessions() {
+      const all = window.MindBridgeEngine ? MindBridgeEngine.getSessions() : [];
+      const modF = document.getElementById("filterModule").value;
+      const cohF = document.getElementById("filterCohort").value;
+      const modeF = document.getElementById("filterMode").value;
+      const q = (document.getElementById("filterSearch").value || "").trim().toLowerCase();
+
+      return all.filter(s => {
+        if (modF !== "all" && (s.moduleId || "") !== modF) return false;
+        if (cohF !== "all" && (s.cohort || "").toLowerCase() !== cohF.toLowerCase()) return false;
+        const normMode = (s.statMode === "matched_codes" || s.statMode === "paired") ? "matched_codes" : "group_pulse";
+        if (modeF !== "all" && normMode !== modeF) return false;
+        if (q) {
+          const hay = [s.id, s.schoolName, s.classGrade, s.moduleName, s.moduleId, s.facilitator].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function updateHeroCounters() {
+      const all = window.MindBridgeEngine ? MindBridgeEngine.getSessions() : [];
+      const badge = document.getElementById("vaultCountBadge");
+      if (badge) badge.textContent = String(all.length);
+
+      let totalStudents = 0;
+      const mods = new Set();
+      all.forEach(s => {
+        const preN = Array.isArray(s.preScores) ? s.preScores.length : 0;
+        const postN = Array.isArray(s.postScores) ? s.postScores.length : 0;
+        totalStudents += Math.max(preN, postN);
+        if (s.moduleId || s.moduleName) mods.add(s.moduleId || s.moduleName);
+      });
+
+      document.getElementById("statTotalSessions").textContent = String(all.length);
+      document.getElementById("statTotalStudents").textContent = String(totalStudents);
+      document.getElementById("statTotalModules").textContent = String(mods.size);
+    }
+
+    function renderVaultTable() {
+      updateHeroCounters();
+      const rows = getFilteredSessions();
+      const container = document.getElementById("vaultTableContainer");
+      if (!container) return;
+
+      // Auto-select all on initial load if nothing selected yet
+      if (selectedSessionIds.size === 0 && rows.length > 0 && !window._mbDashSelectionInitialized) {
+        rows.forEach(r => selectedSessionIds.add(r.id));
+        window._mbDashSelectionInitialized = true;
+      }
+
+      if (!rows.length) {
+        container.innerHTML = `
+          <div class="empty-vault">
+            <h3>No Saved Sessions Found</h3>
+            <p>Complete Stage 6 in any module (01–09), sign in with <strong>☁️ Sign In</strong> to pull your synced cloud records, restore a <strong>.json</strong> backup, or click <strong>⚡ Load Demo Cohorts</strong> above.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const tbodyHtml = rows.map(s => {
+        const preD = MindBridgeEngine.descriptives(s.preScores || []);
+        const postD = MindBridgeEngine.descriptives(s.postScores || []);
+        const isMatched = (s.statMode === "matched_codes" || s.statMode === "paired") && Array.isArray(s.matchedPairs) && s.matchedPairs.length > 0;
+        const log = s.structuredLog || {};
+        const hasLocalNote = !!(s.localOnlyNote || s.notes);
+        const modTitle = s.moduleName || MODULE_LABELS[s.moduleId] || s.moduleId || "Counselling Module";
+        const checked = selectedSessionIds.has(s.id) ? "checked" : "";
+
+        const preTxt = preD.n > 0 ? `n=${preD.n} • M=${preD.mean.toFixed(1)} (Med ${preD.median.toFixed(1)})` : "—";
+        const postTxt = postD.n > 0 ? `n=${postD.n} • M=${postD.mean.toFixed(1)} (Med ${postD.median.toFixed(1)})` : "Pending";
+
+        return `
+          <tr>
+            <td><input type="checkbox" aria-label="Select session ${escapeHtml(s.id)}" ${checked} onchange="toggleSessionSelect('${escapeHtml(s.id)}', this.checked)" /></td>
+            <td>
+              <strong>${formatDateShort(s.savedAt)}</strong><br/>
+              <span style="font-size:0.74rem; color:#64748b;">${escapeHtml(s.id)}</span>
+            </td>
+            <td><strong>${escapeHtml(modTitle)}</strong></td>
+            <td>
+              ${escapeHtml(s.schoolName || "School Batch")}<br/>
+              <span style="font-size:0.76rem; color:#475569;">${escapeHtml(s.classGrade || "—")} • <b>${escapeHtml(s.cohort || "Mixed")}</b></span>
+            </td>
+            <td>${preTxt}</td>
+            <td>${postTxt}</td>
+            <td>
+              ${isMatched
+                ? `<span class="badge matched">🔑 Matched (${s.matchedPairs.length})</span>`
+                : `<span class="badge pulse">📊 Group Pulse</span>`}
+              ${log.followUpRequired ? `<span class="badge warn">Follow-Up</span>` : ""}
+              ${hasLocalNote ? `<span class="badge local" title="Device-only reflection stored locally">🔒 Local Note</span>` : ""}
+            </td>
+            <td>
+              <div class="row-actions">
+                <button type="button" class="mini-btn" onclick="inspectSession('${escapeHtml(s.id)}')">👁 View</button>
+                <button type="button" class="mini-btn" onclick="downloadSingleCSV('${escapeHtml(s.id)}')">⬇ CSV</button>
+                <button type="button" class="mini-btn del" onclick="removeSingleSession('${escapeHtml(s.id)}')">🗑</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table class="vault-table">
+            <thead>
+              <tr>
+                <th style="width:34px;">✓</th>
+                <th>Date / ID</th>
+                <th>Module</th>
+                <th>School / Grade / Cohort</th>
+                <th>Pre Check-In</th>
+                <th>Post Check-In</th>
+                <th>Design &amp; Governance</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>${tbodyHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+    window.renderVaultTable = renderVaultTable;
+
+    function toggleSessionSelect(id, isChecked) {
+      if (isChecked) selectedSessionIds.add(id);
+      else selectedSessionIds.delete(id);
+    }
+
+    function selectAllVisible(state) {
+      getFilteredSessions().forEach(s => {
+        if (state) selectedSessionIds.add(s.id);
+        else selectedSessionIds.delete(s.id);
+      });
+      renderVaultTable();
+    }
+
+    function removeSingleSession(id) {
+      if (!confirm("Delete this session record from local storage (and from your Firebase cloud account if signed in)?")) return;
+      selectedSessionIds.delete(id);
+      MindBridgeEngine.deleteSession(id);
+      renderVaultTable();
+      showToast("Session deleted.", true);
+    }
+
+    function downloadSingleCSV(id) {
+      const rec = MindBridgeEngine.getSessions().find(s => s.id === id);
+      if (!rec) return;
+      const csv = MindBridgeEngine.buildHonestSessionCSV(rec);
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      MindBridgeEngine.triggerDownload(blob, `${rec.moduleId || "MindBridge"}_${rec.id}.csv`);
+    }
+
+    function inspectSession(id) {
+      const rec = MindBridgeEngine.getSessions().find(s => s.id === id);
+      if (!rec) return;
+      const preD = MindBridgeEngine.descriptives(rec.preScores || []);
+      const postD = MindBridgeEngine.descriptives(rec.postScores || []);
+      const log = rec.structuredLog || {};
+      const localNote = rec.localOnlyNote || rec.notes || "";
+
+      document.getElementById("inspectTitle").textContent = `📊 ${rec.moduleName || MODULE_LABELS[rec.moduleId] || "Session Record"} (${formatDateShort(rec.savedAt)})`;
+      const body = document.getElementById("inspectBody");
+      body.innerHTML = `
+        <p style="margin-bottom:12px; font-size:0.86rem;">
+          <strong>School:</strong> ${escapeHtml(rec.schoolName || "—")} •
+          <strong>Grade:</strong> ${escapeHtml(rec.classGrade || "—")} •
+          <strong>Cohort:</strong> ${escapeHtml(rec.cohort || "—")} •
+          <strong>Facilitator:</strong> ${escapeHtml(rec.facilitator || "—")}
+        </p>
+        <div class="kpi-grid" style="margin:10px 0 14px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Pre-Session (n=${preD.n})</div>
+            <div class="kpi-val">${preD.n ? preD.mean.toFixed(2) : "—"}</div>
+            <div class="kpi-sub">SD: ${preD.n ? preD.sd.toFixed(2) : "—"} • Median: ${preD.n ? preD.median.toFixed(1) : "—"} • IQR: ${preD.n ? preD.iqr.toFixed(1) : "—"}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Post-Session (n=${postD.n})</div>
+            <div class="kpi-val">${postD.n ? postD.mean.toFixed(2) : "—"}</div>
+            <div class="kpi-sub">SD: ${postD.n ? postD.sd.toFixed(2) : "—"} • Median: ${postD.n ? postD.median.toFixed(1) : "—"} • IQR: ${postD.n ? postD.iqr.toFixed(1) : "—"}</div>
+          </div>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-box"><h4>Pre vs. Post Mean ± 1 SD</h4><div id="inspErrChart"></div></div>
+          <div class="chart-box"><h4>0–10 Distribution</h4><div id="inspHistChart"></div></div>
+        </div>
+        <div class="mb-sop-step" style="margin-top:12px;">
+          <h4>Structured Non-PII Documentation</h4>
+          <p style="font-size:0.84rem;">
+            <strong>Status:</strong> ${escapeHtml(log.sessionStatus || "Completed")} •
+            <strong>Engagement:</strong> ${escapeHtml(log.engagementBand || "Moderate")} •
+            <strong>Batch Follow-Up:</strong> ${log.followUpRequired ? "Yes" : "No"} •
+            <strong>Offline Referral Protocol:</strong> ${log.referralInitiated ? "Yes" : "No"}
+          </p>
+          ${Array.isArray(log.observationTags) && log.observationTags.length ? `<p style="font-size:0.82rem; margin-top:4px;"><strong>Tags:</strong> ${escapeHtml(log.observationTags.join(" • "))}</p>` : ""}
+        </div>
+        ${localNote ? `
+          <div class="mb-sop-step legal">
+            <h4>🔒 Device-Only Local Reflection (Never Synced to Cloud)</h4>
+            <p style="font-size:0.85rem; white-space:pre-wrap;">${escapeHtml(localNote)}</p>
+          </div>
+        ` : ""}
+      `;
+      document.getElementById("sessionInspectModal").classList.add("open");
+      MindBridgeEngine.drawPrePostErrorBarChart(document.getElementById("inspErrChart"), preD, postD);
+      MindBridgeEngine.drawDistributionHistogram(document.getElementById("inspHistChart"), rec.preScores || [], rec.postScores || []);
+    }
+
+    function closeInspectModal() {
+      document.getElementById("sessionInspectModal").classList.remove("open");
+    }
+    document.getElementById("sessionInspectModal").addEventListener("click", e => {
+      if (e.target.id === "sessionInspectModal") closeInspectModal();
+    });
+
+    // -------------------------------------------------------------------------
+    // COMBINED MULTI-BATCH OUTCOME ANALYTICS (SCIENTIFICALLY STRICT)
+    // -------------------------------------------------------------------------
+    function runCombinedAnalysis() {
+      const all = MindBridgeEngine.getSessions();
+      const chosen = all.filter(s => selectedSessionIds.has(s.id));
+      if (!chosen.length) {
+        showToast("Select at least one session checkbox from the table first.", true);
+        return;
+      }
+
+      lastAnalyzedSessions = chosen;
+      const sec = document.getElementById("combinedReportSection");
+      sec.style.display = "block";
+
+      const allPre = [];
+      const allPost = [];
+      const verifiedPairs = [];
+      let followUpCount = 0;
+      let referralCount = 0;
+
+      chosen.forEach(s => {
+        (s.preScores || []).forEach(v => { const n = Number(v); if (Number.isFinite(n)) allPre.push(n); });
+        (s.postScores || []).forEach(v => { const n = Number(v); if (Number.isFinite(n)) allPost.push(n); });
+        if ((s.statMode === "matched_codes" || s.statMode === "paired") && Array.isArray(s.matchedPairs)) {
+          s.matchedPairs.forEach(p => {
+            if (p && p.code && Number.isFinite(Number(p.pre)) && Number.isFinite(Number(p.post))) {
+              verifiedPairs.push({ code: `${s.id}:${p.code}`, pre: Number(p.pre), post: Number(p.post) });
+            }
+          });
+        }
+        const log = s.structuredLog || {};
+        if (log.followUpRequired) followUpCount++;
+        if (log.referralInitiated) referralCount++;
+      });
+
+      const preD = MindBridgeEngine.descriptives(allPre);
+      const postD = MindBridgeEngine.descriptives(allPost);
+      const meanShift = (preD.n && postD.n) ? (postD.mean - preD.mean) : NaN;
+      const medShift = (preD.n && postD.n) ? (postD.median - preD.median) : NaN;
+
+      // Determine directionality consistency across selected modules
+      const directions = new Set(chosen.map(s => Boolean(s.higherIsBetter)));
+      const mixedDirection = directions.size > 1;
+      const higherIsBetter = directions.size === 1 ? Array.from(directions)[0] : true;
+
+      const activeStatMode = MindBridgeEngine.getStatMode();
+      const pairedRes = (!mixedDirection && activeStatMode === "matched_codes" && verifiedPairs.length >= MindBridgeEngine.MIN_INFERENTIAL_N)
+        ? MindBridgeEngine.pairedTTest([], [], higherIsBetter, "matched_codes", verifiedPairs)
+        : null;
+
+      document.getElementById("combSubtitle").textContent =
+        `Aggregating ${chosen.length} selected batch(es) • Generated ${new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}`;
+
+      document.getElementById("combKpis").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Selected Batches</div>
+          <div class="kpi-val">${chosen.length}</div>
+          <div class="kpi-sub">Follow-up flagged: ${followUpCount} • Offline referral used: ${referralCount}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Aggregate Pre Check-In</div>
+          <div class="kpi-val">${preD.n ? preD.mean.toFixed(2) : "—"} <span style="font-size:0.9rem;font-weight:700;">± ${preD.n ? preD.sd.toFixed(2) : "—"}</span></div>
+          <div class="kpi-sub">n = ${preD.n} • Median = ${preD.n ? preD.median.toFixed(1) : "—"} • IQR = ${preD.n ? preD.iqr.toFixed(1) : "—"}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Aggregate Post Check-In</div>
+          <div class="kpi-val">${postD.n ? postD.mean.toFixed(2) : "—"} <span style="font-size:0.9rem;font-weight:700;">± ${postD.n ? postD.sd.toFixed(2) : "—"}</span></div>
+          <div class="kpi-sub">n = ${postD.n} • Median = ${postD.n ? postD.median.toFixed(1) : "—"} • Shift: ${Number.isFinite(meanShift) ? (meanShift >= 0 ? "+" : "") + meanShift.toFixed(2) : "—"}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">${pairedRes ? "Verified Matched Inference" : "Statistical Design"}</div>
+          <div class="kpi-val" style="font-size:1.12rem;">${pairedRes ? `t(${pairedRes.df}) = ${pairedRes.t.toFixed(2)}, p ${MindBridgeEngine.formatP(pairedRes.p)}` : "Descriptive Only"}</div>
+          <div class="kpi-sub">${pairedRes ? `Wilcoxon p ${MindBridgeEngine.formatP(pairedRes.wilcoxon.p)} • d_z = ${pairedRes.cohenD.toFixed(2)} (${pairedRes.effectLabel})` : `Verified matched pairs: ${verifiedPairs.length} (need ≥${MindBridgeEngine.MIN_INFERENTIAL_N})`}</div>
+        </div>
+      `;
+
+      const noticeEl = document.getElementById("combMethodNotice");
+      if (mixedDirection) {
+        noticeEl.innerHTML = `<div class="mb-v4-warn">⚠️ <strong>Mixed Scale Polarity Selected:</strong> Your selection mixes modules where <em>lower</em> scores are better (e.g., Module 01 Stress) with modules where <em>higher</em> scores are better (e.g., Modules 02–09 confidence/readiness). Filter by a single module before interpreting aggregate means.</div>`;
+      } else if (pairedRes) {
+        noticeEl.innerHTML = `<div class="mb-v4-method-note matched">✅ <strong>Verified Matched Anonymous Code Inference (n = ${pairedRes.n} matched pairs):</strong> Paired-Samples <i>t</i>(${pairedRes.df}) = ${pairedRes.t.toFixed(2)}, <i>p</i> ${MindBridgeEngine.formatP(pairedRes.p)}, 95% CI [${pairedRes.ciLow.toFixed(2)}, ${pairedRes.ciHigh.toFixed(2)}], Cohen's <i>d<sub>z</sub></i> = ${pairedRes.cohenD.toFixed(2)} (${pairedRes.effectLabel}). Non-parametric Wilcoxon Signed-Rank: <i>W</i> = ${pairedRes.wilcoxon.w.toFixed(1)}, <i>Z</i> = ${pairedRes.wilcoxon.z.toFixed(2)}, <i>p</i> ${MindBridgeEngine.formatP(pairedRes.wilcoxon.p)}, Rank-Biserial <i>r</i> = ${pairedRes.wilcoxon.r.toFixed(2)}.</div>`;
+      } else {
+        noticeEl.innerHTML = `<div class="mb-v4-method-note">📊 <strong>Descriptive Group Pulse Summary:</strong> Group Mean Shift (Post − Pre) = <b>${Number.isFinite(meanShift) ? (meanShift >= 0 ? "+" : "") + meanShift.toFixed(2) : "—"}</b>; Median Shift = <b>${Number.isFinite(medShift) ? (medShift >= 0 ? "+" : "") + medShift.toFixed(1) : "—"}</b>. Because unmatched batch ratings are correlated observations without individual IDs, inferential <i>t</i>-tests are omitted.</div>`;
+      }
+
+      MindBridgeEngine.drawPrePostErrorBarChart(document.getElementById("combErrorBarChart"), preD, postD);
+      MindBridgeEngine.drawDistributionHistogram(document.getElementById("combHistChart"), allPre, allPost);
+
+      // Independent Cohort Comparison (Boys vs. Girls) — valid Welch's t-test across separate cohorts!
+      renderCohortComparison(chosen, mixedDirection);
+
+      // Batch-by-batch breakdown table
+      document.getElementById("combBreakdownBody").innerHTML = chosen.map(s => {
+        const p1 = MindBridgeEngine.descriptives(s.preScores || []);
+        const p2 = MindBridgeEngine.descriptives(s.postScores || []);
+        const diff = (p1.n && p2.n) ? (p2.mean - p1.mean) : NaN;
+        const isM = (s.statMode === "matched_codes" || s.statMode === "paired") && Array.isArray(s.matchedPairs) && s.matchedPairs.length > 0;
+        const log = s.structuredLog || {};
+        return `
+          <tr>
+            <td><strong>${escapeHtml(s.moduleName || MODULE_LABELS[s.moduleId] || s.moduleId || "Module")}</strong><br/><span style="font-size:0.75rem;color:#64748b;">${escapeHtml(s.schoolName || "")}</span></td>
+            <td>${escapeHtml(s.cohort || "Mixed")} • ${escapeHtml(s.classGrade || "—")}</td>
+            <td>${isM ? `Matched (${s.matchedPairs.length})` : "Group Pulse"}</td>
+            <td>${p1.n ? `n=${p1.n} | ${p1.mean.toFixed(2)} ± ${p1.sd.toFixed(1)} | Med ${p1.median.toFixed(1)}` : "—"}</td>
+            <td>${p2.n ? `n=${p2.n} | ${p2.mean.toFixed(2)} ± ${p2.sd.toFixed(1)} | Med ${p2.median.toFixed(1)}` : "—"}</td>
+            <td><strong>${Number.isFinite(diff) ? (diff >= 0 ? "+" : "") + diff.toFixed(2) : "—"}</strong></td>
+            <td>${escapeHtml(log.sessionStatus || "Completed")}${log.followUpRequired ? " • Follow-Up" : ""}</td>
+          </tr>
+        `;
+      }).join("");
+
+      sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    window.runCombinedAnalysis = runCombinedAnalysis;
+
+    function renderCohortComparison(chosen, mixedDirection) {
+      const box = document.getElementById("cohortCompareBox");
+      if (!box) return;
+      if (mixedDirection) { box.innerHTML = ""; return; }
+
+      const boysPre = [], boysPost = [], girlsPre = [], girlsPost = [];
+      chosen.forEach(s => {
+        const c = (s.cohort || "").toLowerCase();
+        if (c === "boys") {
+          (s.preScores || []).forEach(v => boysPre.push(Number(v)));
+          (s.postScores || []).forEach(v => boysPost.push(Number(v)));
+        } else if (c === "girls") {
+          (s.preScores || []).forEach(v => girlsPre.push(Number(v)));
+          (s.postScores || []).forEach(v => girlsPost.push(Number(v)));
+        }
+      });
+
+      const wPre = MindBridgeEngine.welchTTest(boysPre, girlsPre);
+      const wPost = MindBridgeEngine.welchTTest(boysPost, girlsPost);
+      if (!wPre && !wPost) {
+        box.innerHTML = "";
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="cohort-box">
+          <h4>⚖️ Independent Cohort Comparison: Boys vs. Girls Batches (Welch's Independent-Samples <i>t</i>-Test)</h4>
+          <p style="font-size:0.82rem; color:#334155; margin-bottom:8px;">Comparing separate Boys and Girls classrooms meets statistical independence assumptions (minimum <i>n</i> ≥ 5 per cohort).</p>
+          ${wPre ? `<p style="font-size:0.85rem;">• <strong>Pre-Session Baseline:</strong> Boys (n=${wPre.nA}, M=${wPre.mA.toFixed(2)} ± ${wPre.sdA.toFixed(2)}) vs. Girls (n=${wPre.nB}, M=${wPre.mB.toFixed(2)} ± ${wPre.sdB.toFixed(2)}) → <i>t</i>(${wPre.df.toFixed(1)}) = ${wPre.t.toFixed(2)}, <i>p</i> ${MindBridgeEngine.formatP(wPre.p)}, Cohen's <i>d</i> = ${wPre.cohenD.toFixed(2)} (${wPre.effectLabel}).</p>` : ""}
+          ${wPost ? `<p style="font-size:0.85rem; margin-top:4px;">• <strong>Post-Session Check-Out:</strong> Boys (n=${wPost.nA}, M=${wPost.mA.toFixed(2)} ± ${wPost.sdA.toFixed(2)}) vs. Girls (n=${wPost.nB}, M=${wPost.mB.toFixed(2)} ± ${wPost.sdB.toFixed(2)}) → <i>t</i>(${wPost.df.toFixed(1)}) = ${wPost.t.toFixed(2)}, <i>p</i> ${MindBridgeEngine.formatP(wPost.p)}, Cohen's <i>d</i> = ${wPost.cohenD.toFixed(2)} (${wPost.effectLabel}).</p>` : ""}
+        </div>
+      `;
+    }
+
+    function exportCombinedCSV() {
+      if (!lastAnalyzedSessions.length) return;
+      const rows = [
+        ["session_id", "saved_at", "module_id", "module_name", "school_name", "class_grade", "cohort", "mode", "pre_n", "pre_mean", "pre_median", "pre_sd", "post_n", "post_mean", "post_median", "post_sd", "group_shift", "session_status", "follow_up_required", "referral_protocol_used"].join(",")
+      ];
+      lastAnalyzedSessions.forEach(s => {
+        const p1 = MindBridgeEngine.descriptives(s.preScores || []);
+        const p2 = MindBridgeEngine.descriptives(s.postScores || []);
+        const diff = (p1.n && p2.n) ? (p2.mean - p1.mean).toFixed(2) : "";
+        const log = s.structuredLog || {};
+        const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        rows.push([
+          esc(s.id), esc(s.savedAt), esc(s.moduleId || ""), esc(s.moduleName || ""),
+          esc(s.schoolName || ""), esc(s.classGrade || ""), esc(s.cohort || ""),
+          esc(s.statMode || "group_pulse"),
+          p1.n, p1.n ? p1.mean.toFixed(2) : "", p1.n ? p1.median.toFixed(2) : "", p1.n ? p1.sd.toFixed(2) : "",
+          p2.n, p2.n ? p2.mean.toFixed(2) : "", p2.n ? p2.median.toFixed(2) : "", p2.n ? p2.sd.toFixed(2) : "",
+          diff, esc(log.sessionStatus || "Completed"), log.followUpRequired ? "Yes" : "No", log.referralInitiated ? "Yes" : "No"
+        ].join(","));
+      });
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      MindBridgeEngine.triggerDownload(blob, `MindBridge_Combined_Term_Report_${new Date().toISOString().slice(0, 10)}.csv`);
+    }
+
+    // -------------------------------------------------------------------------
+    // BACKUP RESTORE, CSV IMPORT & DEMO COHORTS
+    // -------------------------------------------------------------------------
+    function handleJSONRestore(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const res = MindBridgeEngine.importVaultJSON(String(reader.result || ""));
+          selectAllVisible(true);
+          renderVaultTable();
+          showToast(`Restored ${res.added} new session(s) cleanly (total in vault: ${res.total}).`);
+        } catch (err) {
+          showToast("Could not restore JSON backup: " + err.message, true);
+        }
+        event.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    function handleCSVImport(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      let imported = 0;
+
+      Promise.all(files.map(f => f.text().then(txt => ({ name: f.name, txt })))).then(items => {
+        items.forEach(({ name, txt }) => {
+          const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+          if (lines.length < 2) return;
+
+          // Parse key-value header lines (v4.0+ CSV) or distribution rows
+          const meta = {};
+          const preScores = [];
+          const postScores = [];
+          const matchedPairs = [];
+          let section = "meta";
+
+          lines.forEach(line => {
+            const cols = line.split(",").map(c => c.replace(/^"|"$/g, "").trim());
+            if (cols[0] === "score_0_to_10") { section = "dist"; return; }
+            if (cols[0] === "anonymous_code") { section = "pairs"; return; }
+            if (cols[0] === "student_index") { section = "legacy_rows"; return; }
+
+            if (section === "meta" && cols.length >= 2 && cols[0] !== "field") {
+              meta[cols[0]] = cols[1];
+            } else if (section === "dist" && cols.length >= 3) {
+              const sc = Number(cols[0]), c1 = Number(cols[1]), c2 = Number(cols[2]);
+              if (Number.isFinite(sc) && sc >= 0 && sc <= 10) {
+                for (let i = 0; i < c1; i++) preScores.push(sc);
+                for (let i = 0; i < c2; i++) postScores.push(sc);
+              }
+            } else if (section === "pairs" && cols.length >= 3) {
+              matchedPairs.push({ code: cols[0], pre: Number(cols[1]), post: Number(cols[2]) });
+            } else if (section === "legacy_rows" && cols.length >= 3) {
+              const p1 = Number(cols[1]), p2 = Number(cols[2]);
+              if (Number.isFinite(p1)) preScores.push(p1);
+              if (Number.isFinite(p2)) postScores.push(p2);
+            }
+          });
+
+          if (preScores.length > 0 || postScores.length > 0) {
+            const modLabel = meta.module || name.replace(/\.csv$/i, "");
+            const modIdMatch = Object.keys(MODULE_LABELS).find(k => modLabel.toLowerCase().includes(k.slice(0, 5)));
+            MindBridgeEngine.saveSession({
+              id: meta.session_id || ("MB-CSV-" + Date.now() + "-" + Math.floor(Math.random() * 1000)),
+              savedAt: meta.saved_at || new Date().toISOString(),
+              moduleId: modIdMatch || "01_stress_lab",
+              moduleName: modLabel,
+              schoolName: meta.school_name || "Imported CSV Batch",
+              classGrade: meta.class_grade || "Class 9",
+              cohort: meta.cohort || "Mixed",
+              facilitator: meta.facilitator || "Imported",
+              statMode: matchedPairs.length >= 10 ? "matched_codes" : "group_pulse",
+              higherIsBetter: !(modIdMatch === "01_stress_lab"),
+              preScores,
+              postScores,
+              matchedPairs
+            });
+            imported++;
+          }
+        });
+
+        selectAllVisible(true);
+        renderVaultTable();
+        showToast(`Imported ${imported} CSV session file(s) into local vault.`);
+        event.target.value = "";
+      });
+    }
+
+    function loadDemoCohorts() {
+      const existing = MindBridgeEngine.getSessions();
+      if (existing.some(s => s.id === "MB-DEMO-BOYS-01")) {
+        showToast("Demo cohorts are already loaded in your table below.", true);
+        return;
+      }
+
+      const boysPairs = [
+        { code: "B101", pre: 8, post: 4 }, { code: "B102", pre: 7, post: 3 },
+        { code: "B103", pre: 9, post: 5 }, { code: "B104", pre: 6, post: 3 },
+        { code: "B105", pre: 8, post: 4 }, { code: "B106", pre: 7, post: 4 },
+        { code: "B107", pre: 9, post: 4 }, { code: "B108", pre: 6, post: 2 },
+        { code: "B109", pre: 8, post: 5 }, { code: "B110", pre: 7, post: 3 },
+        { code: "B111", pre: 8, post: 4 }, { code: "B112", pre: 7, post: 3 }
+      ];
+      const girlsPairs = [
+        { code: "G201", pre: 8, post: 3 }, { code: "G202", pre: 9, post: 4 },
+        { code: "G203", pre: 7, post: 3 }, { code: "G204", pre: 8, post: 3 },
+        { code: "G205", pre: 9, post: 4 }, { code: "G206", pre: 7, post: 2 },
+        { code: "G207", pre: 8, post: 3 }, { code: "G208", pre: 8, post: 4 },
+        { code: "G209", pre: 7, post: 3 }, { code: "G210", pre: 9, post: 3 },
+        { code: "G211", pre: 8, post: 3 }, { code: "G212", pre: 7, post: 2 }
+      ];
+
+      MindBridgeEngine.saveSession({
+        id: "MB-DEMO-BOYS-01",
+        savedAt: new Date(Date.now() - 86400000).toISOString(),
+        moduleId: "01_stress_lab",
+        moduleName: "Module 01: Stress Lab",
+        schoolName: "Demo Residential Campus",
+        classGrade: "Class 9",
+        cohort: "Boys",
+        facilitator: "Demo Facilitator",
+        statMode: "matched_codes",
+        higherIsBetter: false,
+        preScores: boysPairs.map(p => p.pre),
+        postScores: boysPairs.map(p => p.post),
+        matchedPairs: boysPairs,
+        structuredLog: {
+          sessionStatus: "Completed",
+          engagementBand: "High",
+          followUpRequired: false,
+          referralInitiated: false,
+          observationTags: ["Active classroom discussion", "Private paper-slip / anonymous-code check-in used"]
+        }
+      });
+
+      MindBridgeEngine.saveSession({
+        id: "MB-DEMO-GIRLS-01",
+        savedAt: new Date().toISOString(),
+        moduleId: "01_stress_lab",
+        moduleName: "Module 01: Stress Lab",
+        schoolName: "Demo Residential Campus",
+        classGrade: "Class 9",
+        cohort: "Girls",
+        facilitator: "Demo Facilitator",
+        statMode: "matched_codes",
+        higherIsBetter: false,
+        preScores: girlsPairs.map(p => p.pre),
+        postScores: girlsPairs.map(p => p.post),
+        matchedPairs: girlsPairs,
+        structuredLog: {
+          sessionStatus: "Completed",
+          engagementBand: "High",
+          followUpRequired: false,
+          referralInitiated: false,
+          observationTags: ["Active classroom discussion", "Private 1-on-1 office hours announced"]
+        }
+      });
+
+      selectedSessionIds.add("MB-DEMO-BOYS-01");
+      selectedSessionIds.add("MB-DEMO-GIRLS-01");
+      renderVaultTable();
+      runCombinedAnalysis();
+      showToast("Loaded Class 9 Boys & Girls Demo Cohorts (with 24 verified anonymous code pairs).");
+    }
+
+    function toggleLanguage() {
+      pageLang = pageLang === "en" ? "te" : "en";
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = el.getAttribute(pageLang === "en" ? "data-en" : "data-te");
+      });
+    }
+    window.toggleLanguage = toggleLanguage;
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", renderVaultTable);
+    } else {
+      renderVaultTable();
+    }
+  </script>
+</body>
+</html>
